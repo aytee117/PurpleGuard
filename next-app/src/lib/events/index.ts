@@ -95,6 +95,9 @@ const manualOverrides: Record<string, ManualOverride> = {
     heroImage: "/events/never-off-duty-page-hero.png",
     cardHeroImage: "/events/never-off-duty-card-hero.png",
   },
+  "the-front-door-managed-waf-for-apps-apis": {
+    heroImage: "/events/the-front-door-hero.png",
+  },
 };
 
 function slugify(input: string): string {
