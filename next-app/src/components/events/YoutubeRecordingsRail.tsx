@@ -1,14 +1,15 @@
 import { PlayCircle } from "lucide-react";
-import { webinarRecordings, WEBINARS_PLAYLIST_URL } from "@/lib/youtube-videos";
+import { getPlaylistVideos, WEBINARS_PLAYLIST_URL } from "@/lib/youtube-videos";
 
-// No-API-key thumbnail convention (i.ytimg.com serves this for any public
-// video without auth) — avoids needing a YouTube Data API key for a simple
-// thumbnail rail.
+// Thumbnails still use the no-auth i.ytimg.com convention even though the
+// video list itself is now a live API pull — no reason to spend API quota
+// on a thumbnail URL that's publicly derivable from the video ID alone.
 function thumbnailUrl(videoId: string): string {
   return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 }
 
-export function YoutubeRecordingsRail() {
+export async function YoutubeRecordingsRail() {
+  const webinarRecordings = await getPlaylistVideos();
   if (webinarRecordings.length === 0) return null;
 
   return (
