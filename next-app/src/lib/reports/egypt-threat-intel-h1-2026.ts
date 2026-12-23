@@ -121,8 +121,8 @@ export const egyptThreatIntelH1_2026: EgyptReportData = {
   // TODO(content): placeholder filenames — no PDF has been supplied yet. The download route
   // will 404 until matching files exist in private-documents/.
   documentFilename: {
-    en: "PurpleGuard - Egypt Threat Intel Report H1 2026 (EN).pdf",
-    ar: "PurpleGuard - Egypt Threat Intel Report H1 2026 (AR).pdf",
+    en: "PurpleGuard - Egypt Threat Intelligence Report 2026 (EN).pdf",
+    ar: "PurpleGuard - Egypt Threat Intelligence Report 2026 (AR).pdf",
   },
 
   vulnerabilityStats: {

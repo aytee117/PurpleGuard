@@ -24,24 +24,24 @@ const CONTENT = {
   en: {
     dir: "ltr" as const,
     hero: {
-      eyebrow: "THREAT INTELLIGENCE · EGYPT · H1 2026",
-      badge: "Bi-annual",
+      eyebrow: "THREAT INTELLIGENCE · EGYPT · 2026",
+      badge: "Coming early 2027",
       titlePrefix: "The Egypt threat landscape, ",
       titleEmphasis: "documented.",
-      body: "Six months of ransomware, breaches, data leaks and dark-web activity targeting Egyptian organizations — plus profiles of the adversary groups behind them. Compiled and confirmed by PurpleGuard's 24/7 SOC.",
+      body: "Ransomware, breaches, data leaks and dark-web activity targeting Egyptian organizations in 2026 — plus profiles of the adversary groups behind them. Compiled and confirmed by PurpleGuard's 24/7 SOC.",
       cta: "Get the report",
       ctaNote: "Free · delivered to your inbox",
     },
     vulnStats: {
       eyebrow: "VULNERABILITY LANDSCAPE",
-      title: "What six months looks like",
+      title: "January to June 2026 in numbers",
       brandsEyebrow: "TOP AFFECTED BRANDS",
-      total: { title: "Total vulnerabilities", hint: "disclosed, H1 2026" },
+      total: { title: "Total vulnerabilities", hint: "disclosed, Jan–Jun 2026" },
       critical: { title: "Critical + High severity", hint: "CVSS 7.9–10" },
       exploited: { title: "Actively exploited", hint: "confirmed in the wild" },
     },
     ranking: {
-      eyebrow: "REGIONAL STANDING · H1 2026",
+      eyebrow: "REGIONAL STANDING · JAN–JUN 2026",
       africaLine: (rank: number) => (
         <>
           {rank === 1 ? "most targeted country" : `#${rank} most targeted country`} in{" "}
@@ -56,18 +56,18 @@ const CONTENT = {
     },
     victims: {
       eyebrow: "CONFIRMED INCIDENTS IN EGYPT",
-      title: "Confirmed victims in Egypt, H1 2026",
+      title: "Confirmed victims in Egypt, January to June 2026",
     },
     actors: {
       eyebrow: "THREAT ACTORS TRACKED",
       title: "The groups behind the activity",
       body: "> Each profile covers background, recent activity, common techniques and objectives — factual, sourced, no speculation.",
-      footnote: "Full profiles for every group active against Egypt this half — in the report.",
+      footnote: "Full profiles for every group active against Egypt in 2026 — in the report.",
     },
     egyptianVictims: {
       eyebrow: "CONFIRMED TARGETS",
       title: "Egyptian Victims",
-      body: "Organizations confirmed compromised this half, grouped by the actor responsible.",
+      body: "Organizations confirmed compromised from January to June 2026, grouped by the actor responsible.",
     },
     disclaimer: {
       lead: "Intelligence sharing, not naming and shaming.",
@@ -77,24 +77,24 @@ const CONTENT = {
   ar: {
     dir: "rtl" as const,
     hero: {
-      eyebrow: "THREAT INTELLIGENCE · EGYPT · H1 2026",
-      badge: "نصف سنوي",
+      eyebrow: "THREAT INTELLIGENCE · EGYPT · 2026",
+      badge: "يصدر مطلع 2027",
       titlePrefix: "مشهد التهديدات في مصر، ",
       titleEmphasis: "موثّقًا.",
-      body: "ستة أشهر من هجمات الفدية والاختراقات وتسريبات البيانات ونشاط الإنترنت المظلم الذي استهدف المؤسسات المصرية — إلى جانب ملفات تعريفية عن المجموعات المهاجمة. جُمعت وتأكّدت عبر مركز عمليات الأمن لدى PurpleGuard على مدار الساعة.",
+      body: "هجمات الفدية والاختراقات وتسريبات البيانات ونشاط الإنترنت المظلم الذي استهدف المؤسسات المصرية في 2026 — إلى جانب ملفات تعريفية عن المجموعات المهاجمة. جُمعت وتأكّدت عبر مركز عمليات الأمن لدى PurpleGuard على مدار الساعة.",
       cta: "احصل على التقرير",
       ctaNote: "مجاني · يصلك عبر البريد الإلكتروني",
     },
     vulnStats: {
       eyebrow: "VULNERABILITY LANDSCAPE",
-      title: "حصاد ستة أشهر",
+      title: "يناير – يونيو 2026 بالأرقام",
       brandsEyebrow: "أكثر العلامات التجارية تأثرًا",
-      total: { title: "إجمالي الثغرات", hint: "مُفصح عنها، النصف الأول 2026" },
+      total: { title: "إجمالي الثغرات", hint: "مُفصح عنها، يناير – يونيو 2026" },
       critical: { title: "حرجة + عالية الخطورة", hint: "CVSS 7.9–10" },
       exploited: { title: "مُستغَلّة فعليًا", hint: "مؤكّدة ميدانيًا" },
     },
     ranking: {
-      eyebrow: "الترتيب الإقليمي · النصف الأول 2026",
+      eyebrow: "الترتيب الإقليمي · يناير – يونيو 2026",
       africaLine: () => (
         <>
           الدولة الأكثر استهدافًا في <strong className="text-white">أفريقيا</strong> بالتهديدات السيبرانية
@@ -108,18 +108,18 @@ const CONTENT = {
     },
     victims: {
       eyebrow: "CONFIRMED INCIDENTS IN EGYPT",
-      title: "ضحايا مؤكّدون في مصر، النصف الأول 2026",
+      title: "ضحايا مؤكّدون في مصر، يناير – يونيو 2026",
     },
     actors: {
       eyebrow: "THREAT ACTORS TRACKED",
       title: "المجموعات وراء النشاط",
       body: "> يغطي كل ملف تعريفي الخلفية والنشاط الأخير والتقنيات الشائعة والأهداف — وقائع موثّقة دون تكهّنات.",
-      footnote: "ملفات كاملة لكل مجموعة نشطة ضد مصر هذا النصف — داخل التقرير.",
+      footnote: "ملفات كاملة لكل مجموعة نشطة ضد مصر في 2026 — داخل التقرير.",
     },
     egyptianVictims: {
       eyebrow: "CONFIRMED TARGETS",
       title: "الضحايا المصريون",
-      body: "المؤسسات المؤكّد اختراقها هذا النصف، مصنّفة حسب الجهة المهاجمة المسؤولة.",
+      body: "المؤسسات المؤكّد اختراقها من يناير إلى يونيو 2026، مصنّفة حسب الجهة المهاجمة المسؤولة.",
     },
     disclaimer: {
       lead: "مشاركة معلومات، لا تشهير.",
