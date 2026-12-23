@@ -1,5 +1,5 @@
 // Fill-in-the-blanks content for the Egypt Threat Intel Report H1 2026 landing page
-// (next-app/app/reports/egypt-threat-intel-h1-2026). Everything in this file is real-world
+// (next-app/app/reports/egypt-threat-report-2026). Everything in this file is real-world
 // report data that changes per edition — as opposed to the surrounding page copy (headlines,
 // section intros, disclaimer text) in EgyptReportLanding.tsx, which is fixed editorial content
 // and doesn't need SOC/marketing sign-off to change.

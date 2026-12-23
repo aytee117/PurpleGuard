@@ -31,11 +31,6 @@
   0%, 100% { transform: translate(0, 0) scale(1); }
   50% { transform: translate(-40px, 18px) scale(1.08); }
 }
-@keyframes pgTickerX {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
 .glow { animation: pgGlowDrift 14s ease-in-out infinite; }
 .glyphRow1 { animation: pgDriftUp 26s ease-in-out infinite alternate; }
 .glyphLine1 { animation: pgGlyphFade 11s ease-in-out infinite; }
@@ -44,7 +39,6 @@
 .spin { animation: pgSpin 8s linear infinite; }
 .ringBreathe { animation: pgRingBreathe 9s ease-in-out infinite; }
 .scanline { animation: pgScanline 12s linear infinite; }
-.tickerTrack { animation: pgTickerX 38s linear infinite; }
 .blip {
   animation: pgBlip 8s ease-out infinite;
   animation-delay: var(--blip-delay, 0s);
@@ -59,7 +53,6 @@
   .spin,
   .ringBreathe,
   .scanline,
-  .tickerTrack,
   .blip {
     animation-duration: 0.01s !important;
     animation-iteration-count: 1 !important;

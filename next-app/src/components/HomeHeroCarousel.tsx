@@ -17,7 +17,7 @@ const hieroglyphs = Noto_Sans_Egyptian_Hieroglyphs({
 });
 
 const CALENDLY_LINK = "https://calendly.com/mmowafy-purpleguard/30min";
-const REPORT_URL = "/reports/egypt-threat-intel-h1-2026";
+const REPORT_URL = "/reports/egypt-threat-report-2026";
 
 // Mobile: fit exactly below the sticky nav (h-16 = 4rem, plus its 1px border-b) within the
 // viewport so the hero never needs a scroll on a phone. `dvh` (not `vh`) tracks the real

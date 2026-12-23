@@ -1,6 +1,6 @@
 import type { BlogPost } from "../types";
 
-const REPORT_URL = "/reports/egypt-threat-intel-h1-2026";
+const REPORT_URL = "/reports/egypt-threat-report-2026";
 const BRIEFING_URL =
   "https://events.teams.microsoft.com/event/edf35b5b-f7ec-42cb-bf35-30f47123fcbd@5373d2ad-cd01-44cb-b751-6edb44d966ee";
 

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   title: { absolute: "Egypt Threat Intelligence Report 2026 | PurpleGuard" },
   description:
     "Ransomware, breaches, data leaks and threat-actor activity targeting Egyptian organizations in 2026, compiled and confirmed by PurpleGuard's 24/7 SOC. Free report, delivered by email.",
-  alternates: { canonical: "https://www.purpleguard.io/reports/egypt-threat-intel-h1-2026" },
+  alternates: { canonical: "https://www.purpleguard.io/reports/egypt-threat-report-2026" },
   openGraph: {
     title: "Egypt Threat Intelligence Report 2026 | PurpleGuard",
     description: "Ransomware, breaches, data leaks and threat-actor activity targeting Egypt — from PurpleGuard's 24/7 SOC.",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 export default function EgyptThreatIntelReportPage() {
   const breadcrumbSchema = breadcrumbJsonLd([
     { name: "Home", url: "/" },
-    { name: "Egypt Threat Intelligence Report 2026", url: "/reports/egypt-threat-intel-h1-2026" },
+    { name: "Egypt Threat Intelligence Report 2026", url: "/reports/egypt-threat-report-2026" },
   ]);
 
   return (

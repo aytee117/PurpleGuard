@@ -29,7 +29,7 @@ const CONTENT = {
       titlePrefix: "The Egypt threat landscape, ",
       titleEmphasis: "documented.",
       body: "Ransomware, breaches, data leaks and dark-web activity targeting Egyptian organizations in 2026 — plus profiles of the adversary groups behind them. Compiled and confirmed by PurpleGuard's 24/7 SOC.",
-      cta: "Get the report",
+      cta: "Join the waitlist",
       ctaNote: "Free · delivered to your inbox",
     },
     vulnStats: {
@@ -82,7 +82,7 @@ const CONTENT = {
       titlePrefix: "مشهد التهديدات في مصر، ",
       titleEmphasis: "موثّقًا.",
       body: "هجمات الفدية والاختراقات وتسريبات البيانات ونشاط الإنترنت المظلم الذي استهدف المؤسسات المصرية في 2026 — إلى جانب ملفات تعريفية عن المجموعات المهاجمة. جُمعت وتأكّدت عبر مركز عمليات الأمن لدى PurpleGuard على مدار الساعة.",
-      cta: "احصل على التقرير",
+      cta: "انضم لقائمة الانتظار",
       ctaNote: "مجاني · يصلك عبر البريد الإلكتروني",
     },
     vulnStats: {

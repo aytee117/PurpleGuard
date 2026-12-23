@@ -205,7 +205,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
 
     {
-      url: `${BASE}/reports/egypt-threat-intel-h1-2026`,
+      url: `${BASE}/reports/egypt-threat-report-2026`,
       lastModified: NOW,
       changeFrequency: "monthly",
       priority: 0.8,

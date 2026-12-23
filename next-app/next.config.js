@@ -4,6 +4,11 @@ const nextConfig = {
   // misdetect the workspace root - pin it explicitly so file tracing (below)
   // resolves paths relative to next-app/, not the repo root.
   outputFileTracingRoot: __dirname,
+  async redirects() {
+    return [
+      { source: "/reports/egypt-threat-intel-h1-2026", destination: "/reports/egypt-threat-report-2026", permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
