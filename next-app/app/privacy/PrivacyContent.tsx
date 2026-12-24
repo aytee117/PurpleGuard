@@ -363,7 +363,7 @@ export default function PrivacyContent() {
                   </a>
                 </li>
                 <li>
-                  <strong className="text-white">Microsoft 365 and Teams</strong> runs our webinars and event registration. Data: name, email and registration details.{" "}
+                  <strong className="text-white">Microsoft 365 and Teams</strong> run our webinars and event registration. Data: name, email and registration details.{" "}
                   <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener noreferrer">
                     Privacy policy<span className="sr-only"> of Microsoft 365 and Teams</span>
                   </a>
