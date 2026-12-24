@@ -37,10 +37,11 @@ function ConsentBridge() {
       if (typeof window.gtag !== "function") return;
       const detail = (event as CustomEvent<{ accepted: boolean }>).detail;
       const granted = detail?.accepted ? "granted" : "denied";
+      // No Google ads: the banner asks about analytics only, so ad consent stays denied.
       window.gtag("consent", "update", {
-        ad_storage: granted,
-        ad_user_data: granted,
-        ad_personalization: granted,
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
         analytics_storage: granted,
       });
       if (detail?.accepted) {
@@ -84,9 +85,9 @@ export default function Analytics() {
           } catch (e) {}
           var granted = stored === 'accepted';
           gtag('consent', 'default', {
-            ad_storage: granted ? 'granted' : 'denied',
-            ad_user_data: granted ? 'granted' : 'denied',
-            ad_personalization: granted ? 'granted' : 'denied',
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
             analytics_storage: granted ? 'granted' : 'denied',
             wait_for_update: 500,
           });
