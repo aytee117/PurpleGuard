@@ -23,12 +23,12 @@ export function PostCard({ post }: { post: BlogPost }) {
         {post.category}
       </Badge>
 
-      <h3 className="mb-3 text-xl font-bold leading-snug text-slate-900">
+      <h2 className="mb-3 text-xl font-bold leading-snug text-slate-900">
         <Link href={`/blog/${post.slug}`} className="transition-colors group-hover:text-[#6633cc]">
           <span className="absolute inset-0" aria-hidden="true" />
           {post.title}
         </Link>
-      </h3>
+      </h2>
 
       <p className="mb-6 flex-1 text-sm leading-relaxed text-slate-600">{post.excerpt}</p>
 

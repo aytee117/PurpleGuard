@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { blogCategories, categoryBySlug, getPostsByCategory } from "@/lib/blog";
+import { blogCategories, categoryBySlug, getPostsByCategory, isCategoryIndexable } from "@/lib/blog";
+import { collectionPageJsonLd } from "@/lib/blog/json-ld";
 import { PostCard } from "@/components/blog/PostCard";
 import { CategoryChips } from "@/components/blog/CategoryChips";
-import { breadcrumbJsonLd } from "@/lib/json-ld";
+import { breadcrumbJsonLd, ogImageUrl } from "@/lib/json-ld";
 
 const BASE = "https://www.purpleguard.io";
 
@@ -22,11 +23,31 @@ export async function generateMetadata({
   if (!category) return {};
 
   const title = `${category.name} — PurpleGuard Insights`;
+  const url = `${BASE}/blog/category/${category.slug}`;
+  const image = {
+    url: ogImageUrl({ title: category.name, subtitle: "PurpleGuard Insights", category: "Blog" }),
+    alt: `${category.name}: PurpleGuard Insights`,
+  };
   return {
     title: { absolute: `${title} | PurpleGuard` },
     description: category.description,
-    alternates: { canonical: `${BASE}/blog/category/${category.slug}` },
-    openGraph: { title: `${title} | PurpleGuard`, description: category.description, url: `${BASE}/blog/category/${category.slug}` },
+    alternates: { canonical: url },
+    ...(isCategoryIndexable(category.name) ? {} : { robots: { index: false, follow: true } }),
+    openGraph: {
+      type: "website",
+      siteName: "PurpleGuard",
+      locale: "en_US",
+      title: `${title} | PurpleGuard`,
+      description: category.description,
+      url,
+      images: [{ ...image, width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | PurpleGuard`,
+      description: category.description,
+      images: [image],
+    },
   };
 }
 
@@ -46,9 +67,21 @@ export default async function BlogCategoryPage({
     { name: category.name, url: `/blog/category/${category.slug}` },
   ]);
 
+  const collection = posts.length
+    ? collectionPageJsonLd({
+        name: `${category.name} — PurpleGuard Insights`,
+        description: category.description,
+        url: `/blog/category/${category.slug}`,
+        posts,
+      })
+    : null;
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      {collection && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collection) }} />
+      )}
 
       <main className="min-h-screen bg-background">
         <header className="border-b border-slate-200 bg-white">
