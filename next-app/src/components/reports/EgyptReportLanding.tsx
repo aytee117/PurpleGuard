@@ -36,7 +36,7 @@ const CONTENT = {
     },
     vulnStats: {
       eyebrow: "VULNERABILITY LANDSCAPE",
-      title: "Vulnerabilities disclosed, January to June 2026",
+      title: "Vulnerabilities disclosed worldwide, January to June 2026",
       brandsEyebrow: "TOP AFFECTED BRANDS",
       total: { title: "Total vulnerabilities", hint: "disclosed, Jan–Jun 2026" },
       critical: { title: "Critical + High severity", hint: "CVSS 7.9–10" },
@@ -81,7 +81,7 @@ const CONTENT = {
       items: [
         { term: "Sources", text: "Several threat-intelligence, SIEM and attack-surface platforms, the live customer environments we monitor, and regional reports from multiple vendors." },
         { term: "Validation", text: "The PurpleGuard SOC team validates, categorizes and reports the data. An organization is listed only after our engineers independently confirm the claim." },
-        { term: "Period", text: "Figures on this page cover January to June 2026. The 2026 report is due in early 2027." },
+        { term: "Period and scope", text: "Figures on this page cover January to June 2026. Vulnerability figures are worldwide; victims and threat actors are filtered to Egypt. The 2026 report is due in early 2027." },
         { term: "Customer data", text: "Used in aggregate only. No customer is named as a source." },
       ],
       authorLabel: "Report author",
@@ -106,7 +106,7 @@ const CONTENT = {
     },
     vulnStats: {
       eyebrow: "VULNERABILITY LANDSCAPE",
-      title: "الثغرات المُفصح عنها، يناير – يونيو 2026",
+      title: "الثغرات المُفصح عنها عالميًا، يناير – يونيو 2026",
       brandsEyebrow: "أكثر العلامات التجارية تأثرًا",
       total: { title: "إجمالي الثغرات", hint: "مُفصح عنها، يناير – يونيو 2026" },
       critical: { title: "حرجة + عالية الخطورة", hint: "CVSS 7.9–10" },
@@ -150,7 +150,7 @@ const CONTENT = {
       items: [
         { term: "المصادر", text: "عدة منصات لاستخبارات التهديدات وإدارة الأحداث الأمنية (SIEM) ورصد سطح الهجوم، وبيئات العملاء الفعلية التي نراقبها، وتقارير إقليمية من عدة مزوّدين." },
         { term: "التحقّق", text: "يتولى فريق مركز عمليات الأمن لدى PurpleGuard التحقّق من البيانات وتصنيفها وإعداد التقرير. ولا تُدرج أي مؤسسة إلا بعد أن يتأكّد مهندسونا من صحة الادعاء بشكل مستقل." },
-        { term: "الفترة", text: "تغطي الأرقام في هذه الصفحة يناير – يونيو 2026. يصدر تقرير 2026 مطلع 2027." },
+        { term: "الفترة والنطاق", text: "تغطي الأرقام في هذه الصفحة يناير – يونيو 2026. أرقام الثغرات عالمية، أما الضحايا والمجموعات المهاجمة فتقتصر على مصر. يصدر تقرير 2026 مطلع 2027." },
         { term: "بيانات العملاء", text: "تُستخدم بشكل مجمّع فقط، ولا يُذكر اسم أي عميل كمصدر." },
       ],
       authorLabel: "مُعدّ التقرير",
