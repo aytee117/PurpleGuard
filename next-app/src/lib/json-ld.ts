@@ -233,3 +233,164 @@ export function ogImageUrl(params: {
   });
   return `/api/og?${p.toString()}`;
 }
+
+const absolute = (url: string) => (url.startsWith("http") ? url : `${BASE}${url}`);
+
+/** Serialised for a script tag: text from Teams cannot close the tag early. */
+export function jsonLdScript(data: object): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+export function eventJsonLd({
+  name,
+  description,
+  url,
+  startDate,
+  endDate,
+  image,
+  performers,
+  upcoming,
+}: {
+  name: string;
+  description: string;
+  url: string;
+  startDate: string;
+  endDate?: string;
+  image: string;
+  performers: string[];
+  upcoming: boolean;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "@id": `${absolute(url)}#event`,
+    name,
+    description,
+    url: absolute(url),
+    startDate,
+    ...(endDate ? { endDate } : {}),
+    eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+    // schema.org has no "completed" status, so a past event stays scheduled.
+    eventStatus: "https://schema.org/EventScheduled",
+    location: { "@type": "VirtualLocation", url: absolute(url) },
+    inLanguage: "ar",
+    image: [absolute(image)],
+    organizer: { "@id": ORG_ID },
+    ...(performers.length > 0 ? { performer: performers.map((person) => ({ "@type": "Person", name: person })) } : {}),
+    ...(upcoming
+      ? {
+          isAccessibleForFree: true,
+          offers: {
+            "@type": "Offer",
+            price: 0,
+            priceCurrency: "USD",
+            availability: "https://schema.org/InStock",
+            url: absolute(url),
+          },
+        }
+      : {}),
+  };
+}
+
+export function recordingJsonLd({
+  name,
+  description,
+  videoId,
+  uploadDate,
+  durationSeconds,
+}: {
+  name: string;
+  description: string;
+  videoId: string;
+  uploadDate: string;
+  durationSeconds: number;
+}) {
+  const hours = Math.floor(durationSeconds / 3600);
+  const minutes = Math.floor((durationSeconds % 3600) / 60);
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name,
+    description,
+    thumbnailUrl: [`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`],
+    uploadDate,
+    duration: `PT${hours}H${minutes}M${durationSeconds % 60}S`,
+    url: `https://www.youtube.com/watch?v=${videoId}`,
+    embedUrl: `https://www.youtube.com/embed/${videoId}`,
+    inLanguage: "ar",
+  };
+}
+
+export function collectionPageJsonLd({
+  name,
+  description,
+  url,
+  items,
+}: {
+  name: string;
+  description: string;
+  url: string;
+  items: { name: string; url: string }[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name,
+    description,
+    url: absolute(url),
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: items.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        url: absolute(item.url),
+      })),
+    },
+  };
+}
+
+/** An in-person conference PurpleGuard attended: the organizer is not us. */
+export function conferenceJsonLd({
+  name,
+  description,
+  url,
+  date,
+  image,
+  venue,
+  organizer,
+}: {
+  name: string;
+  description: string;
+  url: string;
+  date: string;
+  image: string;
+  venue: { name: string; locality: string; region: string; country: string };
+  organizer: { name: string; url: string };
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "@id": `${absolute(url)}#event`,
+    name,
+    description,
+    url: absolute(url),
+    startDate: date,
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventStatus: "https://schema.org/EventScheduled",
+    location: {
+      "@type": "Place",
+      name: venue.name,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: venue.locality,
+        addressRegion: venue.region,
+        addressCountry: venue.country,
+      },
+    },
+    image: [absolute(image)],
+    organizer: { "@type": "Organization", name: organizer.name, url: organizer.url },
+    contributor: { "@id": ORG_ID },
+  };
+}

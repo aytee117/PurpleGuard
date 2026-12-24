@@ -258,7 +258,9 @@ export async function listPublishedWebinars(): Promise<DiscoveredWebinar[]> {
     // Only publicly-visible, published webinars — an "organization"-scoped
     // (internal-only) webinar should never surface on the public site even
     // if published.
-    .filter((w) => w.status === "published" && w.audience !== "organization")
+    // Cancelled ones are returned too, so that a committed record of the same
+    // session is not shown as still on.
+    .filter((w) => (w.status === "published" || w.status === "canceled") && w.audience !== "organization")
     .map((w) => ({
       id: w.id,
       displayName: w.displayName,

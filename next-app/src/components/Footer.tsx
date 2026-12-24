@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { Linkedin, Phone, Mail } from "lucide-react";
 import { CALENDLY_LINK } from "@/lib/services-data";
 import CookiePreferencesLink from "./CookiePreferencesLink";
@@ -14,10 +13,6 @@ const OFFICES = [
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const pathname = usePathname();
-
-  // /webinar is a single-CTA landing page ("one exit") — no site footer.
-  if (pathname?.startsWith("/webinar")) return null;
 
   return (
     <footer className="bg-[#0b0a12] text-white">
