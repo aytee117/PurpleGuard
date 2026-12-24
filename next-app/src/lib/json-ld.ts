@@ -188,7 +188,7 @@ export function egyptReportJsonLd({ name, description, url }: { name: string; de
         "@id": `${page}#figures`,
         name: "Cyber threat figures for Egypt, January to June 2026",
         description:
-          "Confirmed victims in Egypt by incident type, Egypt's regional standing, and vulnerabilities disclosed from January to June 2026, compiled and validated by the PurpleGuard SOC team.",
+          "Confirmed victims in Egypt by incident type, and Egypt's regional standing by cyber threats, from January to June 2026, compiled and validated by the PurpleGuard SOC team.",
         url: page,
         temporalCoverage: "2026-01-01/2026-06-30",
         spatialCoverage: egypt,
@@ -197,9 +197,6 @@ export function egyptReportJsonLd({ name, description, url }: { name: string; de
         variableMeasured: [
           "Confirmed victims by incident type",
           "Regional ranking by cyber threats",
-          "Vulnerabilities disclosed",
-          "Critical and high severity vulnerabilities",
-          "Actively exploited vulnerabilities",
         ],
         isAccessibleForFree: true,
         creator: { "@id": ORG_ID },

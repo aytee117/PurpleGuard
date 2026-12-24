@@ -252,7 +252,7 @@ export const egyptThreatIntelH1_2026: EgyptReportData = {
         { name: "LAMAICA", logo: "/reports/egypt-h1-2026/victim-lamaica.webp" },
         { name: "Future Association for Microfinance", initials: "FA" },
         { name: "INI Investments", logo: "/reports/egypt-h1-2026/victim-ini.png" },
-        { name: "MISR AL MAHABA HOSPITAL", logo: "/reports/egypt-h1-2026/victim-misr-al-mahaba.webp" },
+        { name: "MISR AL MAHABA HOSPITAL", initials: "MM" },
       ],
     },
     {
