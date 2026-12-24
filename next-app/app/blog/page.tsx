@@ -8,10 +8,6 @@ export const metadata: Metadata = {
   title: { absolute: "Cybersecurity Blog — Insights & Resources | PurpleGuard" },
   description:
     "Cybersecurity insights, compliance guides, and threat intelligence from PurpleGuard — your MSSP partner in UAE, Egypt, and KSA.",
-  keywords: [
-    "cybersecurity blog UAE", "MSSP insights", "NCA ECC compliance guide",
-    "TDRA cybersecurity Egypt", "managed security resources", "PurpleGuard blog",
-  ],
   alternates: { canonical: "https://www.purpleguard.io/blog" },
   openGraph: {
     title: "Cybersecurity Blog — Insights & Resources | PurpleGuard",

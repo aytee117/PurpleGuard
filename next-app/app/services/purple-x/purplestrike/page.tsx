@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "Red Team & Breach Attack Simulation Dubai UAE — PurpleStrike | PurpleGuard" },
   description:
     "PurpleStrike: red team & BAS services simulating real-world adversary attacks for UAE, Egypt & KSA. MITRE ATT&CK-aligned. Book a free consult.",
-  keywords: ["red team UAE", "breach attack simulation Dubai", "adversary emulation Egypt", "BAS cybersecurity", "red teaming UAE", "MITRE ATT&CK testing", "NCA ECC red team"],
   alternates: { canonical: "https://www.purpleguard.io/services/purple-x/purplestrike" },
   openGraph: {
     title: "Red Teaming & BAS Dubai UAE — PurpleStrike | PurpleGuard",

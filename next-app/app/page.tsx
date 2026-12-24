@@ -24,11 +24,6 @@ export const metadata: Metadata = {
   title: "Managed Security Services Provider (MSSP) — UAE, Egypt & KSA | PurpleGuard",
   description:
     "PurpleGuard — MSSP delivering 24/7 SOC, MDR, VAPT & managed infrastructure for SMEs in UAE, Egypt & KSA. Subscription-based. Get a free assessment.",
-  keywords: [
-    "MSSP UAE", "managed security services Dubai", "cybersecurity Egypt Cairo", "SOC as a service UAE",
-    "MDR managed detection response", "VAPT penetration testing UAE", "ISO 27001 compliance Egypt",
-    "NCA ECC compliance Saudi Arabia", "EG-CERT compliance", "TDRA cybersecurity UAE",
-  ],
   alternates: { canonical: "https://www.purpleguard.io" },
   openGraph: {
     title: "PurpleGuard — Managed Security Services UAE, Egypt & KSA",

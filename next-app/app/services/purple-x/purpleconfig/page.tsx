@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "Security Configuration Hardening UAE — CIS Benchmarks & PurpleConfig | PurpleGuard" },
   description:
     "PurpleConfig: CIS & NIST security configuration hardening for UAE, Egypt & KSA. Detect misconfigurations, enforce secure baselines. Get started.",
-  keywords: ["security hardening UAE", "CIS benchmarks Dubai", "configuration assessment Egypt", "NIST security controls", "secure baseline UAE", "ISO 27001 hardening", "NCA ECC configuration"],
   alternates: { canonical: "https://www.purpleguard.io/services/purple-x/purpleconfig" },
   openGraph: {
     title: "Security Configuration Hardening UAE — PurpleConfig | PurpleGuard",

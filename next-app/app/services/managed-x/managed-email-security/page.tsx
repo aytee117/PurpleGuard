@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "Managed Email Security Dubai UAE — Phishing & BEC Protection | PurpleGuard" },
   description:
     "Managed Email Security: phishing, BEC & malware protection with DMARC enforcement for UAE, Egypt & KSA. Book a free email security assessment.",
-  keywords: ["managed email security UAE", "phishing protection Dubai", "BEC defence Egypt", "DMARC service UAE", "email threat protection", "business email compromise UAE", "NCA ECC email security"],
   alternates: { canonical: "https://www.purpleguard.io/services/managed-x/managed-email-security" },
   openGraph: {
     title: "Managed Email Security Dubai UAE | PurpleGuard",

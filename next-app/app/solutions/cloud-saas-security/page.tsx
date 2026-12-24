@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "Cloud & SaaS Security Dubai UAE — AWS, Azure, M365 Protection | PurpleGuard" },
   description:
     "PurpleGuard secures AWS, Azure, GCP, M365 & Google Workspace for UAE, Egypt & KSA. CSPM & SSPM managed service. Book a free cloud review.",
-  keywords: ["cloud security UAE", "SaaS security Dubai", "AWS security Egypt", "Azure security UAE", "Microsoft 365 security", "cloud posture management UAE", "NCA CCC cloud compliance"],
   alternates: { canonical: "https://www.purpleguard.io/solutions/cloud-saas-security" },
   openGraph: {
     title: "Cloud & SaaS Security UAE — PurpleGuard",

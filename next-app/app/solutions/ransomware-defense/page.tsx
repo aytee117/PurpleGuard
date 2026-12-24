@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "Ransomware Defense Dubai UAE — Prevention, Detection & Recovery | PurpleGuard" },
   description:
     "Ransomware defense for UAE, Egypt & KSA: layered prevention, real-time detection, automated containment & rapid recovery. Book a free review.",
-  keywords: ["ransomware defense UAE", "ransomware protection Dubai", "ransomware recovery Egypt", "ransomware prevention UAE", "immutable backup UAE", "EDR ransomware", "NCA ECC ransomware"],
   alternates: { canonical: "https://www.purpleguard.io/solutions/ransomware-defense" },
   openGraph: {
     title: "Ransomware Defense UAE — PurpleGuard",

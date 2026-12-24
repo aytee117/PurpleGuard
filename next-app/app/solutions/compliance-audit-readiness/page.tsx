@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "Compliance & Audit Readiness Dubai UAE — ISO 27001, NCA ECC & EG-CERT | PurpleGuard" },
   description:
     "PurpleGuard helps UAE, Egypt & KSA achieve ISO 27001, NCA ECC, SAMA, EG-CERT & SOC 2 compliance with audit-ready documentation. Get started.",
-  keywords: ["ISO 27001 compliance UAE", "NCA ECC compliance Saudi Arabia", "EG-CERT compliance Egypt", "audit readiness Dubai", "SOC 2 UAE", "PCI DSS compliance", "NIST compliance UAE"],
   alternates: { canonical: "https://www.purpleguard.io/solutions/compliance-audit-readiness" },
   openGraph: {
     title: "Compliance & Audit Readiness UAE — PurpleGuard",

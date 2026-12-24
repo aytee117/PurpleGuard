@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "Managed Identity & IAM Dubai UAE — MFA, SSO & Zero Trust | PurpleGuard" },
   description:
     "Managed Identity: IAM with MFA, SSO & zero trust enforcement for UAE, Egypt & KSA. Book a free identity security assessment today.",
-  keywords: ["managed identity UAE", "IAM service Dubai", "MFA managed Egypt", "SSO service UAE", "zero trust identity", "conditional access UAE", "NCA ECC identity management"],
   alternates: { canonical: "https://www.purpleguard.io/services/managed-x/managed-identity" },
   openGraph: {
     title: "Managed Identity & IAM Dubai UAE | PurpleGuard",

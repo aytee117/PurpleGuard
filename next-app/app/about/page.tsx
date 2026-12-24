@@ -27,10 +27,6 @@ export const metadata: Metadata = {
   title: "About PurpleGuard — MSSP for SMEs in UAE, Egypt & KSA",
   description:
     "PurpleGuard is a managed security services provider (MSSP) built for SMEs and mid-market organizations across UAE, Egypt, and Saudi Arabia. Subscription-based, compliance-ready cybersecurity.",
-  keywords: [
-    "About PurpleGuard", "MSSP company UAE", "cybersecurity company Egypt",
-    "managed security provider Saudi Arabia", "SME cybersecurity MSSP",
-  ],
   alternates: { canonical: "https://www.purpleguard.io/about" },
   openGraph: {
     title: "About PurpleGuard — Smarter Security. Stronger Defense.",

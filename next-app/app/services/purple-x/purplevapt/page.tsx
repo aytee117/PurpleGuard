@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "VAPT Services Dubai UAE — Vulnerability Assessment & Penetration Testing | PurpleGuard" },
   description:
     "PurpleVAPT: VAPT for networks, apps, cloud & APIs in UAE, Egypt & KSA. Risk-prioritized, compliance-ready. Book a free VAPT assessment today.",
-  keywords: ["VAPT UAE", "penetration testing Dubai", "vulnerability assessment Egypt", "OWASP testing", "pen test UAE", "ISO 27001 VAPT", "NCA ECC vulnerability assessment"],
   alternates: { canonical: "https://www.purpleguard.io/services/purple-x/purplevapt" },
   openGraph: {
     title: "VAPT Services Dubai UAE — PurpleVAPT | PurpleGuard",

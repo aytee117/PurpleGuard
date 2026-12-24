@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "Managed Detection & Response (MDR) Dubai UAE — PurpleSentinel | PurpleGuard" },
   description:
     "PurpleSentinel MDR/MXDR: deep visibility across endpoints, cloud & network with automated containment for UAE, Egypt & KSA. Book a free demo.",
-  keywords: ["MDR UAE", "managed detection response Dubai", "MXDR Egypt", "endpoint detection response", "threat hunting UAE", "XDR managed service", "NCA ECC MDR"],
   alternates: { canonical: "https://www.purpleguard.io/services/purple-x/purplesentinel" },
   openGraph: {
     title: "MDR Services Dubai UAE — PurpleSentinel | PurpleGuard",

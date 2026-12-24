@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "Threat Intelligence & EASM Dubai UAE — PurpleSentry | PurpleGuard" },
   description:
     "PurpleSentry: external attack surface monitoring & dark web threat intelligence for UAE, Egypt & KSA. Book your free exposure assessment today.",
-  keywords: ["threat intelligence UAE", "EASM Dubai", "external attack surface management Egypt", "dark web monitoring UAE", "digital risk protection", "CTI service", "NCA ECC threat intelligence"],
   alternates: { canonical: "https://www.purpleguard.io/services/purple-x/purplesentry" },
   openGraph: {
     title: "Threat Intelligence & EASM UAE — PurpleSentry | PurpleGuard",
