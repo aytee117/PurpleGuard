@@ -158,7 +158,7 @@ export default function TermsPage() {
 
             <section id="who-we-are" className="prose-section">
               <h2>2. Who we are</h2>
-              <p>PurpleGuard (&quot;PurpleGuard&quot;, &quot;we&quot;, &quot;us&quot;) works through two companies: PurpleGuard FZCO, established in the Dubai Silicon Oasis free zone, UAE, and PurpleGuard Egypt, established in Egypt. PurpleGuard is the managed security services brand of MH-Enterprise, with offices in Dubai and Cairo. You can reach us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>, <a href="tel:+971585159666">+971 58 515 9666</a> (Dubai) or <a href="tel:+201012290303">+20 101 229 0303</a> (Cairo).</p>
+              <p>PurpleGuard (&quot;PurpleGuard&quot;, &quot;we&quot;, &quot;us&quot;) works through two branches: PurpleGuard FZCO, established in the Dubai Silicon Oasis free zone, UAE, and PurpleGuard Egypt, established in Egypt. PurpleGuard is the managed security services brand of MH-Enterprise, with offices in Dubai and Cairo. You can reach us at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>, <a href="tel:+971585159666">+971 58 515 9666</a> (Dubai) or <a href="tel:+201012290303">+20 101 229 0303</a> (Cairo).</p>
             </section>
 
             <section id="the-site-and-our-services" className="prose-section">
@@ -216,7 +216,7 @@ export default function TermsPage() {
 
             <section id="governing-law" className="prose-section">
               <h2>12. Governing law</h2>
-              <p>Each PurpleGuard company works under the law of its own country. If you use the site from Egypt, these terms are between you and PurpleGuard Egypt, Egyptian law applies and the competent courts of Egypt have jurisdiction. If you use it from anywhere else, these terms are between you and PurpleGuard FZCO, the laws of the UAE as they apply in Dubai Silicon Oasis govern them, and the competent courts of the UAE have jurisdiction.</p>
+              <p>Each PurpleGuard branch works under the law of its own country. If you use the site from Egypt, these terms are between you and PurpleGuard Egypt, Egyptian law applies and the competent courts of Egypt have jurisdiction. If you use it from anywhere else, these terms are between you and PurpleGuard FZCO, the laws of the UAE as they apply in Dubai Silicon Oasis govern them, and the competent courts of the UAE have jurisdiction.</p>
             </section>
 
             <section id="contact" className="prose-section">

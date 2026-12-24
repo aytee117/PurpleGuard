@@ -345,7 +345,7 @@ export default function PrivacyContent() {
                   </a>
                 </li>
                 <li>
-                  <strong className="text-white">Cloudflare</strong> delivers and protects the website, checks that form submissions come from people (Turnstile), and gives us page statistics. Data: technical data such as IP address, browser and pages visited.{" "}
+                  <strong className="text-white">Cloudflare</strong> delivers and protects the website, checks on some forms that a person is submitting them (Turnstile), and gives us page statistics. Data: technical data such as IP address, browser and pages visited.{" "}
                   <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">
                     Privacy policy<span className="sr-only"> of Cloudflare</span>
                   </a>
@@ -357,7 +357,7 @@ export default function PrivacyContent() {
                   </a>
                 </li>
                 <li>
-                  <strong className="text-white">Resend</strong> sends the emails you ask for, such as download links and event confirmations. Data: name, email address and the content of the email.{" "}
+                  <strong className="text-white">Resend</strong> sends emails such as event confirmations. Data: name, email address and the content of the email.{" "}
                   <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
                     Privacy policy<span className="sr-only"> of Resend</span>
                   </a>
@@ -369,7 +369,7 @@ export default function PrivacyContent() {
                   </a>
                 </li>
                 <li>
-                  <strong className="text-white">Google Analytics, YouTube and Google Fonts</strong> help us understand site usage in aggregate, show our recordings, and load fonts on some pages. Data: technical data such as IP address, browser and pages visited.{" "}
+                  <strong className="text-white">Google Analytics, YouTube and Google Fonts</strong> help us understand site usage in aggregate, show our recordings, and load fonts and small icons on some pages. Data: technical data such as IP address, browser and pages visited.{" "}
                   <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
                     Privacy policy<span className="sr-only"> of Google Analytics, YouTube and Google Fonts</span>
                   </a>
