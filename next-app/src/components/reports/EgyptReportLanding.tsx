@@ -135,7 +135,7 @@ function scrollToForm() {
   window.scrollTo({ top, behavior: "smooth" });
 }
 
-export function EgyptReportLanding({ hieroglyphClassName }: { hieroglyphClassName?: string }) {
+export function EgyptReportLanding() {
   const [lang, setLang] = useState<Lang>("en");
   const [formVisible, setFormVisible] = useState(false);
   const observedRef = useRef<Element | null>(null);
@@ -195,7 +195,7 @@ export function EgyptReportLanding({ hieroglyphClassName }: { hieroglyphClassNam
 
       {/* HERO */}
       <section className="relative overflow-hidden py-18 pb-16 pt-20 sm:pt-24">
-        <ReportHeroReticle hieroglyphClassName={hieroglyphClassName} mirrored={lang === "ar"} />
+        <ReportHeroReticle mirrored={lang === "ar"} />
         <div className="relative mx-auto flex max-w-3xl flex-col items-start gap-5 px-5">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="pg-eyebrow text-[11.5px] font-medium text-[#b9a3f0]">{c.hero.eyebrow}</span>

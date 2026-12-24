@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_Arabic, Noto_Sans_Egyptian_Hieroglyphs } from "next/font/google";
+import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import { EgyptReportLanding } from "@/components/reports/EgyptReportLanding";
 import { breadcrumbJsonLd, ogImageUrl } from "@/lib/json-ld";
 
@@ -7,14 +7,8 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
   display: "swap",
   variable: "--font-plex-arabic",
+  preload: false, // the page opens in English; loads when Arabic text shows
   weight: ["400", "500", "600", "700"],
-});
-
-const hieroglyphs = Noto_Sans_Egyptian_Hieroglyphs({
-  subsets: ["egyptian-hieroglyphs"],
-  display: "swap",
-  variable: "--font-hieroglyphs",
-  weight: "400",
 });
 
 const OG = ogImageUrl({
@@ -49,9 +43,9 @@ export default function EgyptThreatIntelReportPage() {
   ]);
 
   return (
-    <div className={`${plexArabic.variable} ${hieroglyphs.variable}`}>
+    <div className={plexArabic.variable}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <EgyptReportLanding hieroglyphClassName="font-[family-name:var(--font-hieroglyphs)]" />
+      <EgyptReportLanding />
     </div>
   );
 }

@@ -1,6 +1,17 @@
 import Image from "next/image";
+import localFont from "next/font/local";
 import type { CSSProperties } from "react";
 import styles from "./ReportHeroReticle.module.css";
+
+// Noto Sans Egyptian Hieroglyphs cut down to the 18 signs used below (10 KB; the
+// full font is 270 KB). A new sign needs a new subset. Not preloaded: the signs
+// are faint decoration and only show on large screens.
+const hieroglyphs = localFont({
+  src: "./hieroglyphs-subset.woff2",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+});
 
 const BLIPS = [
   { left: "68.8%", top: "20.8%", size: 10, color: "#e0484d", delay: "-1.4s" },
@@ -29,10 +40,8 @@ const TICKER_ITEMS = [
  * ends up illegible on top of the busy reticle.
  */
 export function ReportHeroReticle({
-  hieroglyphClassName,
   mirrored = false,
 }: {
-  hieroglyphClassName?: string;
   mirrored?: boolean;
 }) {
   return (
@@ -71,7 +80,7 @@ export function ReportHeroReticle({
         }
       >
         <div
-          className={`${hieroglyphClassName ?? ""} ${styles.glyphRow1}`}
+          className={`${hieroglyphs.className} ${styles.glyphRow1}`}
           style={{ display: "flex", flexDirection: "column", gap: "34px" }}
         >
           <div className={`text-2xl tracking-[18px] text-[#8b5cd9] opacity-10 ${styles.glyphLine1}`}>

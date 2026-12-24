@@ -2,19 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Noto_Sans_Egyptian_Hieroglyphs } from "next/font/google";
 import { Calendar, ChevronLeft, ChevronRight, FileText, Mail } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ReportHeroReticle } from "@/components/reports/ReportHeroReticle";
 import { CheckCircle } from "lucide-react";
-
-const hieroglyphs = Noto_Sans_Egyptian_Hieroglyphs({
-  subsets: ["egyptian-hieroglyphs"],
-  display: "swap",
-  variable: "--font-hieroglyphs",
-  weight: "400",
-});
 
 const CALENDLY_LINK = "https://calendly.com/mmowafy-purpleguard/30min";
 const REPORT_URL = "/reports/egypt-threat-intel-h1-2026";
@@ -52,7 +44,7 @@ export function HomeHeroCarousel() {
 
   return (
     <section
-      className={`relative bg-[#0b0a12] overflow-hidden ${hieroglyphs.variable}`}
+      className="relative bg-[#0b0a12] overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -129,7 +121,7 @@ export function HomeHeroCarousel() {
 
         {/* SLIDE 2 — Egypt Threat Intel Report teaser */}
         <div className={`relative flex min-w-0 shrink-0 grow-0 basis-full items-center ${SLIDE_HEIGHT}`}>
-          <ReportHeroReticle hieroglyphClassName="font-[family-name:var(--font-hieroglyphs)]" />
+          <ReportHeroReticle />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 lg:py-24 w-full">
             <div className="max-w-3xl">
               <div className="flex flex-wrap items-center gap-2.5 mb-3 sm:mb-5">
