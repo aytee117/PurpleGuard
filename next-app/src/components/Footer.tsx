@@ -3,9 +3,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Linkedin, Twitter, Youtube, Phone, MapPin, Mail } from "lucide-react";
+import { Linkedin, Phone, Mail } from "lucide-react";
 import { CALENDLY_LINK } from "@/lib/services-data";
 import CookiePreferencesLink from "./CookiePreferencesLink";
+
+const OFFICES = [
+  { city: "Dubai", display: "+971 58 515 9666", tel: "+971585159666" },
+  { city: "Cairo", display: "+20 101 229 0303", tel: "+201012290303" },
+];
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -38,14 +43,15 @@ export default function Footer() {
               PurpleGuard is a managed security services provider (MSSP) focused on SMEs and mid-market organizations. We deliver subscription-based, compliance-ready cybersecurity with 24/7 SOC monitoring and expert support.
             </p>
             <div className="space-y-3 mb-6">
-              <div className="flex items-center gap-2 text-slate-400">
-                <MapPin className="h-4 w-4 text-purple-400" />
-                <span>CAI | DXB</span>
-              </div>
-              <div className="flex items-center gap-2 text-slate-400">
-                <Phone className="h-4 w-4 text-purple-400" />
-                <a href="tel:+971585159666" className="hover:text-white transition-colors">+971 58 515 9666</a>
-              </div>
+              {OFFICES.map((office) => (
+                <div key={office.city} className="flex items-center gap-2 text-slate-400">
+                  <Phone className="h-4 w-4 text-purple-400" aria-hidden="true" />
+                  <span>
+                    {office.city}:{" "}
+                    <a href={`tel:${office.tel}`} className="whitespace-nowrap hover:text-white transition-colors">{office.display}</a>
+                  </span>
+                </div>
+              ))}
               <div className="flex items-center gap-2 text-slate-400">
                 <Mail className="h-4 w-4 text-purple-400" />
                 <a href="mailto:hello@purpleguard.io" className="hover:text-white transition-colors">hello@purpleguard.io</a>
@@ -54,12 +60,6 @@ export default function Footer() {
             <div className="flex space-x-4">
               <a href="https://www.linkedin.com/company/purpleguard" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center hover:bg-purple-600 hover:border-purple-600 transition-colors" aria-label="LinkedIn">
                 <Linkedin className="h-4 w-4 text-white" />
-              </a>
-              <a href="#" className="w-10 h-10 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center hover:bg-purple-600 hover:border-purple-600 transition-colors" aria-label="Twitter">
-                <Twitter className="h-4 w-4 text-white" />
-              </a>
-              <a href="#" className="w-10 h-10 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center hover:bg-purple-600 hover:border-purple-600 transition-colors" aria-label="YouTube">
-                <Youtube className="h-4 w-4 text-white" />
               </a>
             </div>
           </div>
@@ -138,7 +138,7 @@ export default function Footer() {
             <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500 mb-4">Compliance & Trust</h4>
             <ul className="space-y-3">
               <li><Link href="/privacy" className="text-slate-400 hover:text-white transition-colors">Privacy Policy</Link></li>
-              <li><a href="#" className="text-slate-400 hover:text-white transition-colors">Terms of Service</a></li>
+              <li><Link href="/terms" className="text-slate-400 hover:text-white transition-colors">Terms of Service</Link></li>
               <li>
                 <CookiePreferencesLink className="text-slate-400 hover:text-white transition-colors text-left">
                   Cookie Preferences
@@ -149,7 +149,13 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-slate-800 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between">
-          <p className="text-slate-400 text-sm">© {currentYear} PurpleGuard. All rights reserved.</p>
+          <p className="text-slate-400 text-sm text-center md:text-left">
+            © {currentYear} PurpleGuard. All rights reserved.{" "}
+            <span className="whitespace-nowrap">
+              A brand of{" "}
+              <a href="https://www.mh-enterprise.com" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-white transition-colors">MH-Enterprise</a>
+            </span>
+          </p>
           <div className="flex items-center space-x-6 text-sm text-slate-400 mt-4 md:mt-0">
             <span>CIS | NIST | ISO Aligned</span>
             <span>MITRE ATT&CK Operations</span>
