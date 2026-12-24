@@ -232,15 +232,16 @@ export default function PrivacyContent() {
               <p>Company name, industry, and country of operation.</p>
               <hr className="divider" />
 
-              <h3>Event Registration</h3>
+              <h3>Events, Reports &amp; Preferences</h3>
               <p>
-                The events you register for, and your preferred language and time zone.
+                The events, reports and recordings you ask for, the report language you
+                choose, and whether you agreed to hear from us.
               </p>
               <hr className="divider" />
 
               <h3>Technical &amp; Usage</h3>
               <p>
-                IP address, browser type, operating system, pages visited, session
+                IP address, browser type, operating system, country, pages visited, session
                 duration, referring URL, and cookie identifiers.
               </p>
 
@@ -257,8 +258,10 @@ export default function PrivacyContent() {
               <h3>Website Contact Forms</h3>
               <p>
                 When you submit a form on our website, we collect the information you
-                provide directly. It is stored in our database at Supabase. On some
-                forms, Cloudflare Turnstile checks that a person is submitting them.
+                provide directly. Report, recording and event forms store it in our database
+                at Supabase. The SOC questionnaire and the VAPT calculator instead prepare
+                an email in your own email app, and we receive it only if you send it. On
+                some forms, Cloudflare Turnstile checks that a person is submitting them.
               </p>
 
               <h3>Event Registration</h3>
@@ -280,7 +283,7 @@ export default function PrivacyContent() {
                 When you book a meeting via Calendly, the booking and any details you
                 share are processed by Calendly. See{" "}
                 <a
-                  href="https://calendly.com/privacy"
+                  href="https://calendly.com/legal/privacy-notice"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -311,6 +314,12 @@ export default function PrivacyContent() {
                 and protect the site, and Cloudflare gives us page statistics. Some pages
                 also load fonts, small icons or video images from Google and YouTube,
                 which receive your IP address and browser details when they load.
+              </p>
+
+              <h3>Campaign Links</h3>
+              <p>
+                When you open one of our short campaign links, we record the link, the
+                referring page, your browser type and your country in Supabase.
               </p>
             </section>
 
@@ -369,13 +378,13 @@ export default function PrivacyContent() {
                   </a>
                 </li>
                 <li>
-                  <strong className="text-white">Supabase</strong> stores the details you submit through our forms and event registrations. Data: name, email, company, job title and the other details you enter.{" "}
+                  <strong className="text-white">Supabase</strong> stores report, recording and event requests, and visits to our campaign links. Data: the details you enter, such as name, email, company and job title, and for campaign links the referring page, browser and country.{" "}
                   <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">
                     Privacy policy<span className="sr-only"> of Supabase</span>
                   </a>
                 </li>
                 <li>
-                  <strong className="text-white">Resend</strong> sends emails such as event confirmations. Data: name, email address and the content of the email.{" "}
+                  <strong className="text-white">Resend</strong> sends emails such as event confirmations. Data: your email address and the content of the email.{" "}
                   <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
                     Privacy policy<span className="sr-only"> of Resend</span>
                   </a>
@@ -422,15 +431,21 @@ export default function PrivacyContent() {
               <h3>Strictly Necessary</h3>
               <p>
                 Required for the website to function (e.g. session, security). These
-                cannot be disabled. If you register for an event, we set a cookie that
-                remembers your registration, including your email address, for up to 180
-                days. Cloudflare may also set security cookies to protect the site.
+                cannot be disabled. Cloudflare may also set security cookies to protect the
+                site.
+              </p>
+
+              <h3>Event Registration</h3>
+              <p>
+                If you register for an event, we set a cookie that remembers your
+                registration, including your email address, for up to 180 days.
               </p>
 
               <h3>Analytics</h3>
               <p>
                 Google Analytics cookies that help us understand site usage in aggregate.
-                They are stored only if you accept analytics cookies.
+                They are stored only if you accept analytics cookies. Accepting also allows
+                Google to use this data for advertising and personalisation.
               </p>
 
               <h3>Other Websites</h3>
