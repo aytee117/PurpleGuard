@@ -444,8 +444,8 @@ export default function PrivacyContent() {
               <h3>Analytics</h3>
               <p>
                 Google Analytics cookies that help us understand site usage in aggregate.
-                They are stored only if you accept analytics cookies. Accepting also allows
-                Google to use this data for advertising and personalisation.
+                They are stored only if you accept analytics cookies. We do not allow
+                Google to use this data for advertising.
               </p>
 
               <h3>Other Websites</h3>
