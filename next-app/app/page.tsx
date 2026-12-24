@@ -10,7 +10,7 @@ import {
   ShieldCheck, Cpu, FileCheck, Handshake, AlertTriangle,
   Cloud, Radar, KeyRound, MapPin, Calculator
 } from "lucide-react";
-import { faqJsonLd, ogImageUrl, websiteJsonLd } from "@/lib/json-ld";
+import { faqJsonLd, ogImageUrl } from "@/lib/json-ld";
 import { HomeHeroCarousel } from "@/components/HomeHeroCarousel";
 
 const OG = ogImageUrl({
@@ -110,14 +110,9 @@ const homeFaqs = [
 
 export default function HomePage() {
   const faqSchema = faqJsonLd(homeFaqs);
-  const siteSchema = websiteJsonLd();
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

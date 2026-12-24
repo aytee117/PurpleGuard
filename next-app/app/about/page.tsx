@@ -9,7 +9,7 @@ import {
   KeyRound, Cloud, Stethoscope, Landmark, Code, Briefcase, Factory,
   CheckCircle,
 } from "lucide-react";
-import { breadcrumbJsonLd, ogImageUrl } from "@/lib/json-ld";
+import { breadcrumbJsonLd, ogImageUrl, ORG_ID, WEBSITE_ID } from "@/lib/json-ld";
 
 const CALENDLY_LINK = "https://calendly.com/mmowafy-purpleguard/30min";
 const EMAIL = "hello@purpleguard.io";
@@ -140,13 +140,8 @@ export default function AboutPage() {
     url: "https://www.purpleguard.io/about",
     description:
       "PurpleGuard is a managed security services provider (MSSP) built for SMEs and mid-market organizations across UAE, Egypt, and Saudi Arabia.",
-    mainEntity: {
-      "@type": "Organization",
-      name: "PurpleGuard",
-      url: "https://www.purpleguard.io",
-      email: EMAIL,
-      telephone: PHONE_TEL,
-    },
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: { "@id": ORG_ID },
   };
 
   return (
