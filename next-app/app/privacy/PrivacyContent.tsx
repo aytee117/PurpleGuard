@@ -68,7 +68,7 @@ export default function PrivacyContent() {
             Your data. Your rights. Our commitment.
           </p>
           <p className="text-sm text-slate-400 mb-6">
-            Effective Date: April 2026 · Last Updated: April 2026
+            Effective Date: April 2026 · Last Updated: December 2026
           </p>
           <p className="text-base text-slate-300 max-w-3xl leading-relaxed">
             PurpleGuard is committed to protecting your personal data in accordance with
@@ -333,46 +333,68 @@ export default function PrivacyContent() {
 
             <section id="third-party" className="prose-section">
               <h2>6. Third-Party Services</h2>
-
-              <h3>Google Analytics</h3>
               <p>
-                We share pseudonymous usage data (IP, browser, pages viewed) with Google
-                to understand site performance and improve content. See{" "}
-                <a
-                  href="https://policies.google.com/privacy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Google's Privacy Policy
-                </a>
-                .
+                We use the services below to run this website and respond to you. Each one
+                handles data under its own privacy policy.
               </p>
+              <ul>
+                <li>
+                  <strong className="text-white">Vercel</strong> hosts the website and runs its forms. Data: technical data such as IP address, browser and pages requested.{" "}
+                  <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">
+                    Privacy policy<span className="sr-only"> of Vercel</span>
+                  </a>
+                </li>
+                <li>
+                  <strong className="text-white">Cloudflare</strong> delivers and protects the website, checks that form submissions come from people (Turnstile), and gives us page statistics. Data: technical data such as IP address, browser and pages visited.{" "}
+                  <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">
+                    Privacy policy<span className="sr-only"> of Cloudflare</span>
+                  </a>
+                </li>
+                <li>
+                  <strong className="text-white">Supabase</strong> stores the details you submit through our forms and event registrations. Data: name, email, company, job title and the other details you enter.{" "}
+                  <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">
+                    Privacy policy<span className="sr-only"> of Supabase</span>
+                  </a>
+                </li>
+                <li>
+                  <strong className="text-white">Resend</strong> sends the emails you ask for, such as download links and event confirmations. Data: name, email address and the content of the email.{" "}
+                  <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
+                    Privacy policy<span className="sr-only"> of Resend</span>
+                  </a>
+                </li>
+                <li>
+                  <strong className="text-white">Microsoft 365 and Teams</strong> runs our webinars and event registration. Data: name, email and registration details.{" "}
+                  <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener noreferrer">
+                    Privacy policy<span className="sr-only"> of Microsoft 365 and Teams</span>
+                  </a>
+                </li>
+                <li>
+                  <strong className="text-white">Google Analytics, YouTube and Google Fonts</strong> help us understand site usage in aggregate, show our recordings, and load fonts on some pages. Data: technical data such as IP address, browser and pages visited.{" "}
+                  <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+                    Privacy policy<span className="sr-only"> of Google Analytics, YouTube and Google Fonts</span>
+                  </a>
+                </li>
+                <li>
+                  <strong className="text-white">Calendly</strong> schedules calls when you book a meeting. Data: name, email and meeting details.{" "}
+                  <a href="https://calendly.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">
+                    Privacy policy<span className="sr-only"> of Calendly</span>
+                  </a>
+                </li>
+                <li>
+                  <strong className="text-white">WhatsApp (Meta)</strong> carries the chat when you message us through the WhatsApp button. Data: phone number and the messages you send.{" "}
+                  <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
+                    Privacy policy<span className="sr-only"> of WhatsApp (Meta)</span>
+                  </a>
+                </li>
+              </ul>
 
-              <h3>Calendly</h3>
+              <h3>Responsibility for third-party services</h3>
               <p>
-                When booking via Calendly, your name, email, and meeting details are
-                processed by Calendly to schedule the call. See{" "}
-                <a
-                  href="https://calendly.com/privacy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Calendly's Privacy Policy
-                </a>
-                .
-              </p>
-
-              <h3>WhatsApp / Meta</h3>
-              <p>
-                Messages you send via WhatsApp are processed by Meta. See{" "}
-                <a
-                  href="https://www.whatsapp.com/legal/privacy-policy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  WhatsApp's Privacy Policy
-                </a>
-                .
+                These providers are responsible for the security of their own systems. As far
+                as the law allows, PurpleGuard is not liable for loss that results from a
+                breach, outage or misuse of data on a provider&apos;s side. This does not
+                remove any duty we have under data protection law, including any duty to
+                notify you or the authorities if a breach affects your data.
               </p>
             </section>
 
