@@ -77,7 +77,7 @@ export const MOWAFY: EventSpeaker = {
   linkedinUrl: "https://www.linkedin.com/in/mohamed-mowafy/",
 };
 
-const YARA: EventSpeaker = { name: "Yara Hamdi", title: "Cybersecurity Engineer" };
+export const YARA: EventSpeaker = { name: "Yara Hamdy", title: "Cybersecurity Engineer" };
 
 export const EVENT_RECORDS: EventRecord[] = [
   {
@@ -240,7 +240,7 @@ export const EVENT_RECORDS: EventRecord[] = [
       durationSeconds: 5298,
     },
     service: { href: "/services/purple-x/purplesoc", label: "PurpleSOC" },
-    speakers: [],
+    speakers: [MOWAFY, YARA],
     image: {
       src: "/events/never-off-duty-page-hero.png",
       cardSrc: "/events/never-off-duty-card-hero.png",
@@ -267,7 +267,7 @@ export const EVENT_RECORDS: EventRecord[] = [
       "How to evaluate a WAF before you sign anything",
     ],
     service: { href: "/services/managed-x/managed-waf", label: "Managed WAF" },
-    speakers: [{ name: "Yara Hamdi", title: "" }],
+    speakers: [MOWAFY, YARA],
     image: {
       src: "/events/the-front-door-hero.png",
       alt: "The Front Door, Managed WAF for apps and APIs: online webinar banner for Tuesday 29 December, 11:00am to 12:30pm Cairo, with a portrait of Mohamed Mowafy",
@@ -312,7 +312,7 @@ export const EVENT_RECORDS: EventRecord[] = [
     metaDescription:
       "PurpleGuard's debut with CYSEC GLOBAL in Egypt: our booth, live demos, a video from the floor and CYSEC's interview with our Marketing Manager.",
     summary:
-      "PurpleGuard made its debut with CYSEC GLOBAL at the Egypt chapter of the conference, held at The St. Regis New Administrative Capital in Cairo.",
+      "PurpleGuard made its debut with CYSEC GLOBAL as an exhibitor at the Egypt chapter of the conference, held at The St. Regis New Administrative Capital in Cairo.",
     coveredHeading: "At the conference",
     covered: [
       "A PurpleGuard booth on the floor, with live demos",

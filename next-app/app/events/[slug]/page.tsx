@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, Clock, ExternalLink, Globe, MapPin, User } from "lucide-react";
 import { getAllEvents, getEventBySlug, hasEnded, isUpcoming, type EventItem } from "@/lib/events";
-import { MOWAFY, type EventSpeaker } from "@/lib/events/archive";
+import { MOWAFY, YARA, type EventSpeaker } from "@/lib/events/archive";
 import { eventDescription } from "@/lib/events/meta";
 import { EventRegistrationForm } from "@/components/events/EventRegistrationForm";
 import { EventHeroImage } from "@/components/events/EventHeroImage";
@@ -68,14 +68,14 @@ export async function generateMetadata({
   };
 }
 
-// A finished session with a committed record names the speakers from it. Others
-// are read live from Teams, falling back to the record when Graph isn't
-// configured, fails or returns nobody. Never throws.
+// Speakers in the committed record are confirmed, so they win over Teams, whose
+// presenter list can be incomplete. Events without them are read live from
+// Teams. Never throws.
 async function resolveSpeakers(event: EventItem): Promise<EventSpeaker[]> {
   const recorded = event.record?.speakers ?? [];
-  if ((event.record && hasEnded(event)) || !event.graphWebinarId) return recorded;
+  if (recorded.length > 0 || (event.record && hasEnded(event)) || !event.graphWebinarId) return recorded;
 
-  const known = [MOWAFY, ...recorded];
+  const known = [MOWAFY, YARA];
   const normalize = (s: string) => s.trim().toLowerCase().replace("hamdy", "hamdi");
   try {
     const presenters = (await listWebinarPresenters(event.graphWebinarId))
