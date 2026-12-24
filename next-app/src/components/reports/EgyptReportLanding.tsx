@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -24,24 +26,25 @@ const CONTENT = {
   en: {
     dir: "ltr" as const,
     hero: {
-      eyebrow: "THREAT INTELLIGENCE · EGYPT · H1 2026",
-      badge: "Bi-annual",
-      titlePrefix: "The Egypt threat landscape, ",
-      titleEmphasis: "documented.",
-      body: "Six months of ransomware, breaches, data leaks and dark-web activity targeting Egyptian organizations — plus profiles of the adversary groups behind them. Compiled and confirmed by PurpleGuard's 24/7 SOC.",
-      cta: "Get the report",
+      eyebrow: "THREAT INTELLIGENCE · EGYPT · 2026",
+      badge: "Coming early 2027",
+      titlePrefix: "Egypt Threat Intelligence ",
+      titleEmphasis: "Report 2026",
+      body: "A free Egypt cyber threat report: the ransomware, breaches, data leaks and dark-web activity that targeted Egyptian organizations in 2026, and the groups behind them. Compiled and confirmed by PurpleGuard's 24/7 SOC. The report is due in early 2027; the figures on this page cover January to June 2026.",
+      cta: "Join the waitlist",
       ctaNote: "Free · delivered to your inbox",
     },
     vulnStats: {
       eyebrow: "VULNERABILITY LANDSCAPE",
-      title: "What six months looks like",
+      title: "Vulnerabilities disclosed, January to June 2026",
       brandsEyebrow: "TOP AFFECTED BRANDS",
-      total: { title: "Total vulnerabilities", hint: "disclosed, H1 2026" },
+      total: { title: "Total vulnerabilities", hint: "disclosed, Jan–Jun 2026" },
       critical: { title: "Critical + High severity", hint: "CVSS 7.9–10" },
       exploited: { title: "Actively exploited", hint: "confirmed in the wild" },
     },
     ranking: {
-      eyebrow: "REGIONAL STANDING · H1 2026",
+      eyebrow: "REGIONAL STANDING · JAN–JUN 2026",
+      title: "How targeted is Egypt?",
       africaLine: (rank: number) => (
         <>
           {rank === 1 ? "most targeted country" : `#${rank} most targeted country`} in{" "}
@@ -56,18 +59,34 @@ const CONTENT = {
     },
     victims: {
       eyebrow: "CONFIRMED INCIDENTS IN EGYPT",
-      title: "Confirmed victims in Egypt, H1 2026",
+      title: "Cyber attacks in Egypt, January to June 2026",
+      caption: "Confirmed victims",
+      link: "How to defend against ransomware",
     },
     actors: {
       eyebrow: "THREAT ACTORS TRACKED",
-      title: "The groups behind the activity",
+      title: "Threat actors targeting Egypt",
       body: "> Each profile covers background, recent activity, common techniques and objectives — factual, sourced, no speculation.",
-      footnote: "Full profiles for every group active against Egypt this half — in the report.",
+      footnote: "Full profiles for every group active against Egypt in 2026 — in the report.",
     },
     egyptianVictims: {
       eyebrow: "CONFIRMED TARGETS",
-      title: "Egyptian Victims",
-      body: "Organizations confirmed compromised this half, grouped by the actor responsible.",
+      title: "Egyptian organizations confirmed compromised",
+      body: "January to June 2026, grouped by the actor responsible.",
+    },
+    source: { text: "Compiled by the PurpleGuard SOC, January to June 2026.", link: "How the data is gathered" },
+    method: {
+      eyebrow: "METHODOLOGY",
+      title: "How the data is gathered",
+      items: [
+        { term: "Sources", text: "Several threat-intelligence, SIEM and attack-surface platforms, the live customer environments we monitor, and regional reports from multiple vendors." },
+        { term: "Validation", text: "The PurpleGuard SOC team validates, categorizes and reports the data. An organization is listed only after our engineers independently confirm the claim." },
+        { term: "Period", text: "Figures on this page cover January to June 2026. The 2026 report is due in early 2027." },
+        { term: "Customer data", text: "Used in aggregate only. No customer is named as a source." },
+      ],
+      authorLabel: "Report author",
+      authorName: "Mohamed Mowafy",
+      authorRole: "Co-Founder and CEO, PurpleGuard",
     },
     disclaimer: {
       lead: "Intelligence sharing, not naming and shaming.",
@@ -77,24 +96,25 @@ const CONTENT = {
   ar: {
     dir: "rtl" as const,
     hero: {
-      eyebrow: "THREAT INTELLIGENCE · EGYPT · H1 2026",
-      badge: "نصف سنوي",
-      titlePrefix: "مشهد التهديدات في مصر، ",
-      titleEmphasis: "موثّقًا.",
-      body: "ستة أشهر من هجمات الفدية والاختراقات وتسريبات البيانات ونشاط الإنترنت المظلم الذي استهدف المؤسسات المصرية — إلى جانب ملفات تعريفية عن المجموعات المهاجمة. جُمعت وتأكّدت عبر مركز عمليات الأمن لدى PurpleGuard على مدار الساعة.",
-      cta: "احصل على التقرير",
+      eyebrow: "THREAT INTELLIGENCE · EGYPT · 2026",
+      badge: "يصدر مطلع 2027",
+      titlePrefix: "تقرير استخبارات التهديدات — ",
+      titleEmphasis: "مصر 2026",
+      body: "تقرير مجاني عن التهديدات السيبرانية في مصر: هجمات الفدية والاختراقات وتسريبات البيانات ونشاط الإنترنت المظلم الذي استهدف المؤسسات المصرية في 2026، والمجموعات التي تقف وراءه. جُمعت البيانات وتأكّدت عبر مركز عمليات الأمن لدى PurpleGuard على مدار الساعة. يصدر التقرير مطلع 2027، والأرقام في هذه الصفحة تغطي يناير – يونيو 2026.",
+      cta: "انضم لقائمة الانتظار",
       ctaNote: "مجاني · يصلك عبر البريد الإلكتروني",
     },
     vulnStats: {
       eyebrow: "VULNERABILITY LANDSCAPE",
-      title: "حصاد ستة أشهر",
+      title: "الثغرات المُفصح عنها، يناير – يونيو 2026",
       brandsEyebrow: "أكثر العلامات التجارية تأثرًا",
-      total: { title: "إجمالي الثغرات", hint: "مُفصح عنها، النصف الأول 2026" },
+      total: { title: "إجمالي الثغرات", hint: "مُفصح عنها، يناير – يونيو 2026" },
       critical: { title: "حرجة + عالية الخطورة", hint: "CVSS 7.9–10" },
       exploited: { title: "مُستغَلّة فعليًا", hint: "مؤكّدة ميدانيًا" },
     },
     ranking: {
-      eyebrow: "الترتيب الإقليمي · النصف الأول 2026",
+      eyebrow: "الترتيب الإقليمي · يناير – يونيو 2026",
+      title: "ما مدى استهداف مصر؟",
       africaLine: () => (
         <>
           الدولة الأكثر استهدافًا في <strong className="text-white">أفريقيا</strong> بالتهديدات السيبرانية
@@ -108,18 +128,34 @@ const CONTENT = {
     },
     victims: {
       eyebrow: "CONFIRMED INCIDENTS IN EGYPT",
-      title: "ضحايا مؤكّدون في مصر، النصف الأول 2026",
+      title: "الهجمات السيبرانية في مصر، يناير – يونيو 2026",
+      caption: "ضحايا مؤكّدون",
+      link: "كيف تحمي مؤسستك من هجمات الفدية (بالإنجليزية)",
     },
     actors: {
       eyebrow: "THREAT ACTORS TRACKED",
-      title: "المجموعات وراء النشاط",
+      title: "المجموعات التي تستهدف مصر",
       body: "> يغطي كل ملف تعريفي الخلفية والنشاط الأخير والتقنيات الشائعة والأهداف — وقائع موثّقة دون تكهّنات.",
-      footnote: "ملفات كاملة لكل مجموعة نشطة ضد مصر هذا النصف — داخل التقرير.",
+      footnote: "ملفات كاملة لكل مجموعة نشطة ضد مصر في 2026 — داخل التقرير.",
     },
     egyptianVictims: {
       eyebrow: "CONFIRMED TARGETS",
-      title: "الضحايا المصريون",
-      body: "المؤسسات المؤكّد اختراقها هذا النصف، مصنّفة حسب الجهة المهاجمة المسؤولة.",
+      title: "مؤسسات مصرية تأكّد اختراقها",
+      body: "من يناير إلى يونيو 2026، مصنّفة حسب الجهة المهاجمة المسؤولة.",
+    },
+    source: { text: "جمعها مركز عمليات الأمن لدى PurpleGuard، يناير – يونيو 2026.", link: "كيف جُمعت البيانات" },
+    method: {
+      eyebrow: "المنهجية",
+      title: "كيف جُمعت البيانات",
+      items: [
+        { term: "المصادر", text: "عدة منصات لاستخبارات التهديدات وإدارة الأحداث الأمنية (SIEM) ورصد سطح الهجوم، وبيئات العملاء التي نراقبها، وتقارير إقليمية من عدة جهات." },
+        { term: "التحقّق", text: "يتولى فريق مركز عمليات الأمن لدى PurpleGuard التحقّق من البيانات وتصنيفها وإعداد التقرير. ولا تُدرج أي مؤسسة إلا بعد أن يتأكّد مهندسونا من صحة الادعاء بشكل مستقل." },
+        { term: "الفترة", text: "تغطي الأرقام في هذه الصفحة يناير – يونيو 2026. يصدر تقرير 2026 مطلع 2027." },
+        { term: "بيانات العملاء", text: "تُستخدم بشكل مجمّع فقط، ولا يُذكر اسم أي عميل كمصدر." },
+      ],
+      authorLabel: "مُعدّ التقرير",
+      authorName: "Mohamed Mowafy",
+      authorRole: "الشريك المؤسس والرئيس التنفيذي، PurpleGuard",
     },
     disclaimer: {
       lead: "مشاركة معلومات، لا تشهير.",
@@ -141,6 +177,14 @@ export function EgyptReportLanding() {
   const observedRef = useRef<Element | null>(null);
   const c = CONTENT[lang];
   const data = egyptThreatIntelH1_2026;
+  const sourceLine = (linkClass: string) => (
+    <p className="text-[13px] opacity-90">
+      {c.source.text}{" "}
+      <a href="#methodology" className={`underline underline-offset-2 ${linkClass}`}>
+        {c.source.link}
+      </a>
+    </p>
+  );
 
   useEffect(() => {
     const target = document.getElementById(FORM_ID);
@@ -234,6 +278,7 @@ export function EgyptReportLanding() {
               brandsEyebrow: c.vulnStats.brandsEyebrow,
             }}
           />
+          <div className="text-muted-foreground">{sourceLine("text-primary")}</div>
         </div>
       </section>
 
@@ -247,6 +292,7 @@ export function EgyptReportLanding() {
         />
         <div className="relative mx-auto max-w-[880px] px-5">
           <RegionalRanking ranking={data.regionalRanking} lang={lang} copy={c.ranking} />
+          <div className="mt-7 text-slate-300">{sourceLine("text-[#b9a3f0]")}</div>
         </div>
       </section>
 
@@ -259,7 +305,13 @@ export function EgyptReportLanding() {
               {c.victims.title}
             </h2>
           </div>
-          <VictimsDonut data={data.victimsDonut} lang={lang} caption={c.victims.title} />
+          <VictimsDonut data={data.victimsDonut} lang={lang} caption={c.victims.caption} />
+          <div className="flex flex-col gap-2 text-muted-foreground">
+            {sourceLine("text-primary")}
+            <Link href="/solutions/ransomware-defense" className="w-fit text-[14.5px] font-medium text-primary underline underline-offset-2">
+              {c.victims.link}
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -301,6 +353,47 @@ export function EgyptReportLanding() {
             <p className="text-[14.5px] leading-relaxed text-muted-foreground">{c.egyptianVictims.body}</p>
           </div>
           <EgyptianVictims groups={data.egyptianVictims} />
+        </div>
+      </section>
+
+      {/* METHODOLOGY */}
+      <section id="methodology" className="scroll-mt-20 bg-muted/30 py-14">
+        <div className="mx-auto flex max-w-[880px] flex-col gap-6 px-5">
+          <div className="flex flex-col gap-2">
+            <span className="pg-eyebrow text-[11.5px] font-medium text-primary">{c.method.eyebrow}</span>
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              {c.method.title}
+            </h2>
+          </div>
+          <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+            {c.method.items.map((item) => (
+              <div key={item.term} className="flex flex-col gap-1">
+                <dt className="text-[14.5px] font-semibold text-foreground">{item.term}</dt>
+                <dd className="text-[14.5px] leading-relaxed text-muted-foreground">{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="flex items-center gap-3.5 border-t border-border pt-5">
+            <Image
+              src="/events/mohamed-mowafy.webp"
+              alt={c.method.authorName}
+              width={56}
+              height={56}
+              className="h-14 w-14 flex-none rounded-full object-cover"
+            />
+            <div className="flex flex-col">
+              <span className="text-[13px] text-muted-foreground">{c.method.authorLabel}</span>
+              <a
+                href="https://www.linkedin.com/in/mohamed-mowafy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-fit font-semibold text-foreground underline underline-offset-2"
+              >
+                {c.method.authorName}
+              </a>
+              <span className="text-[13px] text-muted-foreground">{c.method.authorRole}</span>
+            </div>
+          </div>
         </div>
       </section>
 

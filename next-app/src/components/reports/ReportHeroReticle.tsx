@@ -20,14 +20,6 @@ const BLIPS = [
   { left: "27.3%", top: "24.6%", size: 7, color: "#d99423", delay: "-3.1s" },
 ];
 
-const TICKER_ITEMS = [
-  "MEAN TIME TO RESPOND · 11 MIN",
-  "EVENTS ANALYZED · 4.2B / 24H",
-  "CAMPAIGNS TRACKED · 312",
-  "ACTIVE CVES · 1,847",
-  "SOC COVERAGE · 24/7",
-];
-
 /**
  * Ambient, infinite-loop hero background — reticle sweep with the PurpleGuard
  * mark glowing at its core. Ported from the "2a" option in the design's
@@ -140,6 +132,7 @@ export function ReportHeroReticle({
             src="/mark-purple.png"
             alt=""
             fill
+            sizes="(min-width: 1024px) 177px, (min-width: 640px) 123px, 75px"
             className={styles.ringBreathe}
             style={{ objectFit: "contain", filter: "drop-shadow(0 0 28px rgba(102,51,204,0.55))" }}
           />
@@ -185,17 +178,6 @@ export function ReportHeroReticle({
           ].join(", "),
         }}
       />
-
-      {/* bottom ticker */}
-      <div className="absolute inset-x-0 bottom-0 overflow-hidden border-t border-white/10 bg-[#0b0a12]/70 backdrop-blur-md">
-        <div className={`flex w-max gap-16 whitespace-nowrap px-4 py-3 ${styles.tickerTrack}`}>
-          {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, i) => (
-            <span key={i} className="pg-eyebrow text-[11px] text-[#5e5775]">
-              {item}
-            </span>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }

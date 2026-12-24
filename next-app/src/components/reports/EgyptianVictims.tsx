@@ -14,13 +14,12 @@ export function EgyptianVictims({ groups }: EgyptianVictimsProps) {
           <div className="mb-1.5 flex w-fit items-center gap-2.5">
             <Image
               src={group.actorAvatar}
-              alt={group.actorName}
+              alt=""
               width={28}
               height={28}
               className="h-7 w-7 flex-none rounded-full object-cover"
-              unoptimized
             />
-            <span className="font-display text-sm font-bold text-foreground">{group.actorName}</span>
+            <h3 className="font-display text-sm font-bold text-foreground">{group.actorName}</h3>
           </div>
           {group.victims.map((victim, i) => (
             <div
@@ -32,7 +31,6 @@ export function EgyptianVictims({ groups }: EgyptianVictimsProps) {
               <LogoBadge
                 name={victim.name}
                 logo={victim.logo}
-                faviconDomain={victim.faviconDomain}
                 initials={victim.initials}
                 bg={victim.bg}
                 fit={victim.fit}

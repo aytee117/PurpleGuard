@@ -53,7 +53,7 @@ const JOB_TITLES_AR: Record<string, string> = {
 const COPY = {
   en: {
     eyebrow: "GET THE REPORT",
-    title: "Egypt Threat Intelligence Report — H1 2026",
+    title: "Egypt Threat Intelligence Report 2026",
     subtitle: "Delivered by email, in the language you pick below.",
     emailLabel: "Email address",
     emailPlaceholder: "you@company.com",
@@ -79,7 +79,7 @@ const COPY = {
   },
   ar: {
     eyebrow: "GET THE REPORT",
-    title: "تقرير استخبارات التهديدات — مصر، النصف الأول 2026",
+    title: "تقرير استخبارات التهديدات — مصر 2026",
     subtitle: "يصلك عبر البريد الإلكتروني، وباللغة التي تختارها أدناه.",
     emailLabel: "البريد الإلكتروني",
     emailPlaceholder: "you@company.com",

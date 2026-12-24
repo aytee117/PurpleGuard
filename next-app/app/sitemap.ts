@@ -43,7 +43,7 @@ const PAGES: Record<string, string> = {
   "/about": "2026-12-24",
   "/privacy": "2026-12-24",
   "/terms": "2026-12-24",
-  "/reports/egypt-threat-intel-h1-2026": "2026-07-19",
+  "/reports/egypt-threat-report-2026": "2026-12-24",
   "/webinar": "2026-08-11",
 };
 

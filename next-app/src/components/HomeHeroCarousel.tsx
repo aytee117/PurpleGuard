@@ -9,7 +9,7 @@ import { ReportHeroReticle } from "@/components/reports/ReportHeroReticle";
 import { CheckCircle } from "lucide-react";
 
 const CALENDLY_LINK = "https://calendly.com/mmowafy-purpleguard/30min";
-const REPORT_URL = "/reports/egypt-threat-intel-h1-2026";
+const REPORT_URL = "/reports/egypt-threat-report-2026";
 
 // Mobile: fit exactly below the sticky nav (h-16 = 4rem, plus its 1px border-b) within the
 // viewport so the hero never needs a scroll on a phone. `dvh` (not `vh`) tracks the real
@@ -126,15 +126,15 @@ export function HomeHeroCarousel() {
             <div className="max-w-3xl">
               <div className="flex flex-wrap items-center gap-2.5 mb-3 sm:mb-5">
                 <span className="pg-eyebrow text-[11.5px] font-medium text-[#b9a3f0]">
-                  THREAT INTELLIGENCE · EGYPT · H1 2026
+                  THREAT INTELLIGENCE · EGYPT · 2026
                 </span>
-                <Badge className="border-purple-400/40 bg-purple-500/20 text-purple-200">Bi-annual</Badge>
+                <Badge className="border-purple-400/40 bg-purple-500/20 text-purple-200">Coming early 2027</Badge>
               </div>
               <h1 className="font-display text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-3 sm:mb-6 tracking-tight">
                 The Egypt threat landscape, <span className="text-[#b9a3f0]">documented.</span>
               </h1>
               <p className="max-w-[52ch] text-base sm:text-xl md:text-2xl text-slate-300 mb-4 sm:mb-8 leading-relaxed">
-                Six months of ransomware, breaches, data leaks and dark-web activity targeting Egyptian organizations — plus profiles of the adversary groups behind them.
+                Ransomware, breaches, data leaks and dark-web activity targeting Egyptian organizations in 2026 — plus profiles of the adversary groups behind them.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                 <Link href={REPORT_URL}>
