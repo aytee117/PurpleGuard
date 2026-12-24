@@ -53,7 +53,7 @@ export default function PrivacyContent() {
     <main className="min-h-screen bg-slate-950 text-white">
       {/* Header */}
       <section className="relative bg-gradient-to-br from-[#0b0a12] via-slate-900 to-[#0b0a12] border-b border-white/[0.06]">
-        <div className="absolute inset-0 opacity-20">
+        <div className="absolute inset-0 overflow-hidden opacity-20">
           <div className="absolute top-10 left-1/4 w-72 h-72 bg-purple-500 rounded-full blur-3xl" />
         </div>
         <div className="relative max-w-6xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
@@ -232,6 +232,12 @@ export default function PrivacyContent() {
               <p>Company name, industry, and country of operation.</p>
               <hr className="divider" />
 
+              <h3>Event Registration</h3>
+              <p>
+                The events you register for, and your preferred language and time zone.
+              </p>
+              <hr className="divider" />
+
               <h3>Technical &amp; Usage</h3>
               <p>
                 IP address, browser type, operating system, pages visited, session
@@ -251,7 +257,15 @@ export default function PrivacyContent() {
               <h3>Website Contact Forms</h3>
               <p>
                 When you submit a form on our website, we collect the information you
-                provide directly.
+                provide directly. It is stored in our database at Supabase. On some
+                forms, Cloudflare Turnstile checks that a person is submitting them.
+              </p>
+
+              <h3>Event Registration</h3>
+              <p>
+                When you register for an event, we store your registration in Supabase,
+                pass your details to Microsoft Teams to set up your access, and send your
+                confirmation email through Resend.
               </p>
 
               <h3>Email Correspondence</h3>
@@ -289,10 +303,14 @@ export default function PrivacyContent() {
                 .
               </p>
 
-              <h3>Automatically via Google Analytics</h3>
+              <h3>Automatically When You Visit</h3>
               <p>
                 We use Google Analytics to collect aggregated, pseudonymous usage data
-                about how visitors interact with the website.
+                about how visitors interact with the website. Vercel and Cloudflare
+                process technical data, such as your IP address and browser, to deliver
+                and protect the site, and Cloudflare gives us page statistics. Some pages
+                also load fonts, small icons or video images from Google and YouTube,
+                which receive your IP address and browser details when they load.
               </p>
             </section>
 
@@ -404,12 +422,21 @@ export default function PrivacyContent() {
               <h3>Strictly Necessary</h3>
               <p>
                 Required for the website to function (e.g. session, security). These
-                cannot be disabled.
+                cannot be disabled. If you register for an event, we set a cookie that
+                remembers your registration, including your email address, for up to 180
+                days. Cloudflare may also set security cookies to protect the site.
               </p>
 
               <h3>Analytics</h3>
               <p>
                 Google Analytics cookies that help us understand site usage in aggregate.
+                They are stored only if you accept analytics cookies.
+              </p>
+
+              <h3>Other Websites</h3>
+              <p>
+                Calendly, WhatsApp, YouTube and Microsoft Teams open on their own websites
+                or apps, and may set their own cookies there under their own policies.
               </p>
 
               <h3>Your Choice</h3>
@@ -440,8 +467,10 @@ export default function PrivacyContent() {
               <h2>9. International Data Transfers</h2>
               <p>
                 Data may be accessed by our teams across the UAE, Egypt, and Saudi
-                Arabia. Some third-party processors (such as Google and Calendly) may
-                process data in the United States or other jurisdictions. Where
+                Arabia. The third-party services listed in{" "}
+                <a href="#third-party">section 6</a> (Vercel, Cloudflare, Supabase, Resend,
+                Microsoft, Google, Calendly and Meta) may process data in the United States
+                or other jurisdictions. Where
                 cross-border transfers occur, we apply appropriate safeguards consistent
                 with applicable data protection laws.
               </p>
