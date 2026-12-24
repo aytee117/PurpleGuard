@@ -26,7 +26,7 @@ async function main() {
   }
 
   const event = await getEventBySlug(slug);
-  if (!event) {
+  if (!event || !event.graphWebinarId) {
     console.error(`No published webinar found with slug "${slug}" (events are auto-discovered from Graph — run npm run dev/build and check /events to see the current slug list).`);
     process.exit(1);
   }

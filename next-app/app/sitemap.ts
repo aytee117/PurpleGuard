@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts, blogCategories, isCategoryIndexable } from "@/lib/blog";
 import { getAllEvents } from "@/lib/events";
+import { EVENT_RECORDS } from "@/lib/events/archive";
 
 const BASE = "https://www.purpleguard.io";
 
@@ -44,8 +45,10 @@ const PAGES: Record<string, string> = {
   "/privacy": "2026-12-24",
   "/terms": "2026-12-24",
   "/reports/egypt-threat-report-2026": "2026-12-24",
-  "/webinar": "2026-08-11",
 };
+
+// The hub and the pages built from src/lib/events/archive.ts.
+const EVENTS_UPDATED = "2026-12-24";
 
 // No date is better than a wrong one: missing and future dates are left out.
 function entry(path: string, date?: string): MetadataRoute.Sitemap[number] {
@@ -72,8 +75,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ),
     ...posts.map((post) => entry(`/blog/${post.slug}`, postDate(post))),
 
-    // Teams gives no last-edited date for a webinar, and its start date is not one.
-    entry("/events"),
-    ...events.map((event) => entry(`/events/${event.slug}`)),
+    // Teams gives no last-edited date for a webinar, and its start date is not
+    // one, so only events with a committed record carry a date.
+    entry("/events", EVENTS_UPDATED),
+    ...events.map((event) =>
+      entry(`/events/${event.slug}`, EVENT_RECORDS.some((r) => r.slug === event.slug) ? EVENTS_UPDATED : undefined),
+    ),
   ];
 }
