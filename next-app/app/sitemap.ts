@@ -1,236 +1,76 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts, blogCategories } from "@/lib/blog";
-import { getAllEvents, isUpcoming } from "@/lib/events";
+import { getAllEvents } from "@/lib/events";
 
 const BASE = "https://www.purpleguard.io";
-const NOW = new Date().toISOString();
+
+// Date (YYYY-MM-DD) each page's content last changed: its text, links or
+// structured data. Update it in the same commit as the content change. Do not
+// touch it for site-wide or cosmetic edits (colours, headers, footer): Google
+// stops trusting lastmod when it moves without a real change. The build cannot
+// read these from git, because Vercel clones only the latest commits.
+const PAGES: Record<string, string> = {
+  "": "2026-12-24",
+  "/services": "2026-03-29",
+  "/services/purple-x": "2026-03-29",
+  "/services/managed-x": "2026-03-29",
+  "/solutions": "2026-03-29",
+
+  "/services/purple-x/purplevapt": "2026-04-10",
+  "/services/purple-x/purplesoc": "2026-07-09",
+  "/services/purple-x/purplesentinel": "2026-03-29",
+  "/services/purple-x/purplesentry": "2026-03-29",
+  "/services/purple-x/purplestrike": "2026-03-29",
+  "/services/purple-x/purpleconfig": "2026-03-29",
+  "/services/purple-x/purplereveal": "2026-03-29",
+
+  "/services/managed-x/managed-endpoint": "2026-03-29",
+  "/services/managed-x/managed-edr": "2026-03-29",
+  "/services/managed-x/managed-firewall": "2026-03-29",
+  "/services/managed-x/managed-waf": "2026-03-29",
+  "/services/managed-x/managed-email-security": "2026-03-29",
+  "/services/managed-x/managed-backup-bcdr": "2026-03-29",
+  "/services/managed-x/managed-identity": "2026-03-29",
+  "/services/managed-x/managed-sase-ztna": "2026-03-29",
+
+  "/solutions/compliance-audit-readiness": "2026-03-29",
+  "/solutions/ransomware-defense": "2026-03-29",
+  "/solutions/cloud-saas-security": "2026-03-29",
+  "/solutions/external-attack-surface-management": "2026-03-29",
+  "/solutions/zero-trust-secure-remote-access": "2026-03-29",
+
+  "/pricing": "2026-03-29",
+  "/about": "2026-12-24",
+  "/privacy": "2026-12-24",
+  "/terms": "2026-12-24",
+  "/reports/egypt-threat-intel-h1-2026": "2026-07-19",
+  "/webinar": "2026-08-11",
+};
+
+// No date is better than a wrong one: missing and future dates are left out.
+function entry(path: string, date?: string): MetadataRoute.Sitemap[number] {
+  const url = `${BASE}${path}`;
+  return date && new Date(date).getTime() <= Date.now() ? { url, lastModified: date } : { url };
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const blogPosts: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
-    url: `${BASE}/blog/${post.slug}`,
-    lastModified: new Date(post.updatedAt ?? post.publishedAt).toISOString(),
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
+  const posts = getAllPosts();
+  const postDate = (post: (typeof posts)[number]) => post.updatedAt ?? post.publishedAt;
+  const newest = (list: typeof posts) => list.map(postDate).sort().at(-1);
 
-  const allEvents = await getAllEvents();
-  const eventPages: MetadataRoute.Sitemap = allEvents.map((event) => ({
-    url: `${BASE}/events/${event.slug}`,
-    lastModified: new Date(event.startsAt).toISOString(),
-    changeFrequency: isUpcoming(event) ? "weekly" : "yearly",
-    priority: isUpcoming(event) ? 0.7 : 0.4,
-  }));
-
-  const blogCategoryPages: MetadataRoute.Sitemap = blogCategories.map((cat) => ({
-    url: `${BASE}/blog/category/${cat.slug}`,
-    lastModified: NOW,
-    changeFrequency: "weekly",
-    priority: 0.5,
-  }));
+  const events = await getAllEvents();
 
   return [
-    { url: BASE, lastModified: NOW, changeFrequency: "weekly", priority: 1.0 },
+    ...Object.entries(PAGES).map(([path, date]) => entry(path, date)),
 
-    {
-      url: `${BASE}/services`,
-      lastModified: NOW,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE}/services/purple-x`,
-      lastModified: NOW,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE}/services/managed-x`,
-      lastModified: NOW,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE}/solutions`,
-      lastModified: NOW,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
+    entry("/blog", newest(posts)),
+    ...blogCategories.map((cat) =>
+      entry(`/blog/category/${cat.slug}`, newest(posts.filter((post) => post.category === cat.name))),
+    ),
+    ...posts.map((post) => entry(`/blog/${post.slug}`, postDate(post))),
 
-    {
-      url: `${BASE}/services/purple-x/purplevapt`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/services/purple-x/purplesoc`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/services/purple-x/purplesentinel`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/services/purple-x/purplesentry`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/services/purple-x/purplestrike`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/services/purple-x/purpleconfig`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/services/purple-x/purplereveal`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-
-    {
-      url: `${BASE}/services/managed-x/managed-endpoint`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/services/managed-x/managed-edr`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/services/managed-x/managed-firewall`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/services/managed-x/managed-waf`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/services/managed-x/managed-email-security`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/services/managed-x/managed-backup-bcdr`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/services/managed-x/managed-identity`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/services/managed-x/managed-sase-ztna`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-
-    {
-      url: `${BASE}/solutions/compliance-audit-readiness`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/solutions/ransomware-defense`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/solutions/cloud-saas-security`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/solutions/external-attack-surface-management`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/solutions/zero-trust-secure-remote-access`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-
-    {
-      url: `${BASE}/pricing`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE}/about`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${BASE}/privacy`,
-      lastModified: NOW,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${BASE}/terms`,
-      lastModified: NOW,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${BASE}/blog`,
-      lastModified: NOW,
-      changeFrequency: "weekly",
-      priority: 0.6,
-    },
-
-    {
-      url: `${BASE}/reports/egypt-threat-intel-h1-2026`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/webinar`,
-      lastModified: NOW,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/events`,
-      lastModified: NOW,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-
-    ...blogCategoryPages,
-    ...blogPosts,
-    ...eventPages,
+    // Teams gives no last-edited date for a webinar, and its start date is not one.
+    entry("/events"),
+    ...events.map((event) => entry(`/events/${event.slug}`)),
   ];
 }
