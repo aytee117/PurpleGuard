@@ -37,6 +37,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // The old campaign landing page. Exact path only: /webinar/* files are not matched.
+      { source: "/webinar", destination: "/events/ai-e-mail-protection-e-mail-under-attack", permanent: true },
       { source: "/reports/egypt-threat-intel-h1-2026", destination: "/reports/egypt-threat-report-2026", permanent: true },
     ];
   },

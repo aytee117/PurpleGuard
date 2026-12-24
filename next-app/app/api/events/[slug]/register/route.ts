@@ -73,6 +73,11 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ slu
     return NextResponse.json({ error: "Registration for this event is closed." }, { status: 409 });
   }
 
+  // Shown from the committed record while Teams cannot be reached.
+  if (!event.graphWebinarId) {
+    return NextResponse.json({ error: GENERIC_GRAPH_ERROR }, { status: 503 });
+  }
+
   const email = body.email.trim().toLowerCase();
   const supabase = getSupabaseAdmin();
 
