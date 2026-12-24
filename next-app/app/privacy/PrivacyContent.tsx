@@ -53,7 +53,7 @@ export default function PrivacyContent() {
     <main className="min-h-screen bg-slate-950 text-white">
       {/* Header */}
       <section className="relative bg-gradient-to-br from-[#0b0a12] via-slate-900 to-[#0b0a12] border-b border-white/[0.06]">
-        <div className="absolute inset-0 opacity-20">
+        <div className="absolute inset-0 overflow-hidden opacity-20">
           <div className="absolute top-10 left-1/4 w-72 h-72 bg-purple-500 rounded-full blur-3xl" />
         </div>
         <div className="relative max-w-6xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
@@ -68,7 +68,7 @@ export default function PrivacyContent() {
             Your data. Your rights. Our commitment.
           </p>
           <p className="text-sm text-slate-400 mb-6">
-            Effective Date: April 2026 · Last Updated: April 2026
+            Effective Date: April 2026 · Last Updated: December 2026
           </p>
           <p className="text-base text-slate-300 max-w-3xl leading-relaxed">
             PurpleGuard is committed to protecting your personal data in accordance with
@@ -232,9 +232,16 @@ export default function PrivacyContent() {
               <p>Company name, industry, and country of operation.</p>
               <hr className="divider" />
 
+              <h3>Events, Reports &amp; Preferences</h3>
+              <p>
+                The events, reports and recordings you ask for, the report language you
+                choose, and whether you agreed to hear from us.
+              </p>
+              <hr className="divider" />
+
               <h3>Technical &amp; Usage</h3>
               <p>
-                IP address, browser type, operating system, pages visited, session
+                IP address, browser type, operating system, country, pages visited, session
                 duration, referring URL, and cookie identifiers.
               </p>
 
@@ -251,7 +258,17 @@ export default function PrivacyContent() {
               <h3>Website Contact Forms</h3>
               <p>
                 When you submit a form on our website, we collect the information you
-                provide directly.
+                provide directly. Report, recording and event forms store it in our database
+                at Supabase. The SOC questionnaire and the VAPT calculator instead prepare
+                an email in your own email app, and we receive it only if you send it. On
+                some forms, Cloudflare Turnstile checks that a person is submitting them.
+              </p>
+
+              <h3>Event Registration</h3>
+              <p>
+                When you register for an event, we store your registration in Supabase,
+                pass your details to Microsoft Teams to set up your access, and send your
+                confirmation email through Resend.
               </p>
 
               <h3>Email Correspondence</h3>
@@ -266,7 +283,7 @@ export default function PrivacyContent() {
                 When you book a meeting via Calendly, the booking and any details you
                 share are processed by Calendly. See{" "}
                 <a
-                  href="https://calendly.com/privacy"
+                  href="https://calendly.com/legal/privacy-notice"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -289,10 +306,20 @@ export default function PrivacyContent() {
                 .
               </p>
 
-              <h3>Automatically via Google Analytics</h3>
+              <h3>Automatically When You Visit</h3>
               <p>
                 We use Google Analytics to collect aggregated, pseudonymous usage data
-                about how visitors interact with the website.
+                about how visitors interact with the website. Vercel and Cloudflare
+                process technical data, such as your IP address and browser, to deliver
+                and protect the site, and Cloudflare gives us page statistics. Some pages
+                also load fonts, small icons or video images from Google and YouTube,
+                which receive your IP address and browser details when they load.
+              </p>
+
+              <h3>Campaign Links</h3>
+              <p>
+                When you open one of our short campaign links, we record the link, the
+                referring page, your browser type and your country in Supabase.
               </p>
             </section>
 
@@ -333,46 +360,68 @@ export default function PrivacyContent() {
 
             <section id="third-party" className="prose-section">
               <h2>6. Third-Party Services</h2>
-
-              <h3>Google Analytics</h3>
               <p>
-                We share pseudonymous usage data (IP, browser, pages viewed) with Google
-                to understand site performance and improve content. See{" "}
-                <a
-                  href="https://policies.google.com/privacy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Google's Privacy Policy
-                </a>
-                .
+                We use the services below to run this website and respond to you. Each one
+                handles data under its own privacy policy.
               </p>
+              <ul>
+                <li>
+                  <strong className="text-white">Vercel</strong> hosts the website and runs its forms. Data: technical data such as IP address, browser and pages requested, and the details you submit through forms.{" "}
+                  <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">
+                    Privacy policy<span className="sr-only"> of Vercel</span>
+                  </a>
+                </li>
+                <li>
+                  <strong className="text-white">Cloudflare</strong> delivers and protects the website, checks on some forms that a person is submitting them (Turnstile), and gives us page statistics. Data: technical data such as IP address, browser and pages visited.{" "}
+                  <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">
+                    Privacy policy<span className="sr-only"> of Cloudflare</span>
+                  </a>
+                </li>
+                <li>
+                  <strong className="text-white">Supabase</strong> stores report, recording and event requests, and visits to our campaign links. Data: the details you enter, such as name, email, company and job title, and for campaign links the referring page, browser and country.{" "}
+                  <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">
+                    Privacy policy<span className="sr-only"> of Supabase</span>
+                  </a>
+                </li>
+                <li>
+                  <strong className="text-white">Resend</strong> sends emails such as event confirmations. Data: your email address and the content of the email.{" "}
+                  <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
+                    Privacy policy<span className="sr-only"> of Resend</span>
+                  </a>
+                </li>
+                <li>
+                  <strong className="text-white">Microsoft 365 and Teams</strong> run our webinars and event registration. Data: name, email and registration details.{" "}
+                  <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener noreferrer">
+                    Privacy policy<span className="sr-only"> of Microsoft 365 and Teams</span>
+                  </a>
+                </li>
+                <li>
+                  <strong className="text-white">Google Analytics, YouTube and Google Fonts</strong> help us understand site usage in aggregate, show our recordings, and load fonts and small icons on some pages. Data: technical data such as IP address, browser and pages visited.{" "}
+                  <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+                    Privacy policy<span className="sr-only"> of Google Analytics, YouTube and Google Fonts</span>
+                  </a>
+                </li>
+                <li>
+                  <strong className="text-white">Calendly</strong> schedules calls when you book a meeting. Data: name, email and meeting details.{" "}
+                  <a href="https://calendly.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">
+                    Privacy policy<span className="sr-only"> of Calendly</span>
+                  </a>
+                </li>
+                <li>
+                  <strong className="text-white">WhatsApp (Meta)</strong> carries the chat when you message us through the WhatsApp button. Data: phone number and the messages you send.{" "}
+                  <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
+                    Privacy policy<span className="sr-only"> of WhatsApp (Meta)</span>
+                  </a>
+                </li>
+              </ul>
 
-              <h3>Calendly</h3>
+              <h3>Responsibility for third-party services</h3>
               <p>
-                When booking via Calendly, your name, email, and meeting details are
-                processed by Calendly to schedule the call. See{" "}
-                <a
-                  href="https://calendly.com/privacy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Calendly's Privacy Policy
-                </a>
-                .
-              </p>
-
-              <h3>WhatsApp / Meta</h3>
-              <p>
-                Messages you send via WhatsApp are processed by Meta. See{" "}
-                <a
-                  href="https://www.whatsapp.com/legal/privacy-policy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  WhatsApp's Privacy Policy
-                </a>
-                .
+                These providers are responsible for the security of their own systems. As far
+                as the law allows, PurpleGuard is not liable for loss that results from a
+                breach, outage or misuse of data on a provider&apos;s side. This does not
+                remove any duty we have under data protection law, including any duty to
+                notify you or the authorities if a breach affects your data.
               </p>
             </section>
 
@@ -381,13 +430,28 @@ export default function PrivacyContent() {
 
               <h3>Strictly Necessary</h3>
               <p>
-                Required for the website to function (e.g. session, security). These
-                cannot be disabled.
+                Required for the website to function (e.g. security). These
+                cannot be disabled. Cloudflare may also set security cookies to protect the
+                site.
+              </p>
+
+              <h3>Event Registration</h3>
+              <p>
+                If you register for an event, we set a cookie that remembers your
+                registration, including your email address, for up to 180 days.
               </p>
 
               <h3>Analytics</h3>
               <p>
                 Google Analytics cookies that help us understand site usage in aggregate.
+                They are stored only if you accept analytics cookies. Accepting also allows
+                Google to use this data for advertising and personalisation.
+              </p>
+
+              <h3>Other Websites</h3>
+              <p>
+                Calendly, WhatsApp, YouTube and Microsoft Teams open on their own websites
+                or apps, and may set their own cookies there under their own policies.
               </p>
 
               <h3>Your Choice</h3>
@@ -418,8 +482,10 @@ export default function PrivacyContent() {
               <h2>9. International Data Transfers</h2>
               <p>
                 Data may be accessed by our teams across the UAE, Egypt, and Saudi
-                Arabia. Some third-party processors (such as Google and Calendly) may
-                process data in the United States or other jurisdictions. Where
+                Arabia. The third-party services listed in{" "}
+                <a href="#third-party">section 6</a> (Vercel, Cloudflare, Supabase, Resend,
+                Microsoft, Google, Calendly and Meta) may process data in the United States
+                or other jurisdictions. Where
                 cross-border transfers occur, we apply appropriate safeguards consistent
                 with applicable data protection laws.
               </p>
