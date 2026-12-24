@@ -29,6 +29,7 @@ export function siteGraphJsonLd() {
         logo: { "@type": "ImageObject", url: `${BASE}/logo.png`, width: 589, height: 213 },
         description:
           "PurpleGuard is a managed security services provider (MSSP) delivering subscription-based cybersecurity for SMEs and mid-market organizations in UAE, Egypt, and KSA.",
+        foundingDate: "2024",
         parentOrganization: {
           "@type": "Organization",
           name: "MH-Enterprise",
