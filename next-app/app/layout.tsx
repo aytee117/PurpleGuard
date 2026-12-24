@@ -1,27 +1,28 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
 
-const plexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
+// Font files live in src/fonts, so builds do not download them from Google.
+const plexSans = localFont({
+  src: "../src/fonts/ibm-plex-sans.woff2",
+  weight: "400 700",
   display: "swap",
   variable: "--font-plex-sans",
-  weight: ["400", "500", "600", "700"],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
+const spaceGrotesk = localFont({
+  src: "../src/fonts/space-grotesk.woff2",
+  weight: "400 700",
   display: "swap",
   variable: "--font-space-grotesk",
-  weight: ["400", "500", "600", "700"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrainsMono = localFont({
+  src: "../src/fonts/jetbrains-mono.woff2",
+  weight: "100 800",
   display: "swap",
   variable: "--font-mono-jetbrains",
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
 });
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";

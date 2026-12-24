@@ -312,7 +312,7 @@ export default function PrivacyContent() {
                 about how visitors interact with the website. Vercel and Cloudflare
                 process technical data, such as your IP address and browser, to deliver
                 and protect the site, and Cloudflare gives us page statistics. Some pages
-                also load fonts, small icons or video images from Google and YouTube,
+                also load small icons or video images from Google and YouTube,
                 which receive your IP address and browser details when they load.
               </p>
 
@@ -396,9 +396,9 @@ export default function PrivacyContent() {
                   </a>
                 </li>
                 <li>
-                  <strong className="text-white">Google Analytics, YouTube and Google Fonts</strong> help us understand site usage in aggregate, show our recordings, and load fonts and small icons on some pages. Data: technical data such as IP address, browser and pages visited.{" "}
+                  <strong className="text-white">Google Analytics and YouTube</strong> help us understand site usage in aggregate, show our recordings, and load small icons on some pages. Data: technical data such as IP address, browser and pages visited.{" "}
                   <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
-                    Privacy policy<span className="sr-only"> of Google Analytics, YouTube and Google Fonts</span>
+                    Privacy policy<span className="sr-only"> of Google Analytics and YouTube</span>
                   </a>
                 </li>
                 <li>
