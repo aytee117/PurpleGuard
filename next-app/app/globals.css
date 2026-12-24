@@ -82,11 +82,12 @@
 }
 
 [dir="rtl"] {
-  /* Space Grotesk and JetBrains Mono have no Arabic letters: Arabic falls through to
-     IBM Plex Sans Arabic. The inner fallback covers elements outside the report page,
+  /* IBM Plex Sans Arabic goes first: it only covers Arabic characters, so Latin still
+     uses Space Grotesk and JetBrains Mono. After them, their Arial fallback would take
+     the Arabic letters. The inner fallback covers elements outside the report page,
      where --font-plex-arabic is not defined. */
-  --font-display: var(--font-space-grotesk), var(--font-plex-arabic, var(--font-plex-sans)), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono-jetbrains), var(--font-plex-arabic, var(--font-plex-sans)), ui-monospace, monospace;
+  --font-display: var(--font-plex-arabic, var(--font-space-grotesk)), var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-arabic, var(--font-mono-jetbrains)), var(--font-mono-jetbrains), ui-monospace, monospace;
   font-family: var(--font-plex-arabic, var(--font-sans)), var(--font-sans);
 }
 

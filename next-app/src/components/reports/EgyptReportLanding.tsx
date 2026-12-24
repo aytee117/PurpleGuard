@@ -329,7 +329,7 @@ export function EgyptReportLanding() {
             <h2 className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
               {c.actors.title}
             </h2>
-            <p dir="ltr" className="max-w-[62ch] font-mono text-[13px] leading-relaxed text-[#8AF0B0]">
+            <p className="max-w-[62ch] font-mono text-[13px] leading-relaxed text-[#8AF0B0]">
               {c.actors.body}
             </p>
           </div>
