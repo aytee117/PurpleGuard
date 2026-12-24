@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "Managed Backup & BCDR Dubai UAE — Business Continuity & Disaster Recovery | PurpleGuard" },
   description:
     "Managed Backup & BCDR: immutable storage, ransomware recovery & continuity testing for UAE, Egypt & KSA. Book a free data protection review.",
-  keywords: ["managed backup UAE", "BCDR service Dubai", "business continuity Egypt", "ransomware recovery UAE", "disaster recovery service", "immutable backup UAE", "NCA ECC backup"],
   alternates: { canonical: "https://www.purpleguard.io/services/managed-x/managed-backup-bcdr" },
   openGraph: {
     title: "Managed Backup & BCDR Dubai UAE | PurpleGuard",

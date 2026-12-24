@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "Network Detection & Response (NDR) Dubai UAE — PurpleReveal | PurpleGuard" },
   description:
     "PurpleReveal NDR: deep network traffic inspection & behavioural threat detection for UAE, Egypt & KSA. 24/7 managed service. Book a free demo.",
-  keywords: ["NDR UAE", "network detection response Dubai", "NTA Egypt", "network traffic analysis UAE", "lateral movement detection", "managed NDR", "NCA ECC network monitoring"],
   alternates: { canonical: "https://www.purpleguard.io/services/purple-x/purplereveal" },
   openGraph: {
     title: "NDR Services Dubai UAE — PurpleReveal | PurpleGuard",

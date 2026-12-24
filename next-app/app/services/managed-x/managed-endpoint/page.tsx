@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "Managed Endpoint Security Dubai UAE — Patching & Compliance Monitoring | PurpleGuard" },
   description:
     "Managed Endpoint: centralized patching, health monitoring & compliance posture for UAE, Egypt & KSA. Book a free endpoint security assessment.",
-  keywords: ["managed endpoint UAE", "endpoint management Dubai", "patch management Egypt", "endpoint compliance UAE", "Windows Linux patching", "TDRA compliance", "NCA ECC endpoint"],
   alternates: { canonical: "https://www.purpleguard.io/services/managed-x/managed-endpoint" },
   openGraph: {
     title: "Managed Endpoint Security Dubai UAE | PurpleGuard",

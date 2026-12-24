@@ -13,7 +13,6 @@ export const metadata: Metadata = {
   title: { absolute: "Managed SOC Dubai UAE — 24/7 Security Operations Center | PurpleGuard" },
   description:
     "PurpleSOC: 24/7 managed SOC for UAE, Egypt & KSA. SIEM-powered threat detection, alert triage & incident response. Book a free SOC assessment.",
-  keywords: ["managed SOC UAE", "SOC as a service Dubai", "24/7 security monitoring Egypt", "SIEM managed service", "incident response UAE", "SOC 2 compliance", "NCA ECC SOC"],
   alternates: { canonical: "https://www.purpleguard.io/services/purple-x/purplesoc" },
   openGraph: {
     title: "Managed SOC Dubai UAE — PurpleSOC | PurpleGuard",

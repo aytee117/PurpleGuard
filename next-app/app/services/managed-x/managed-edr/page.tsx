@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "Managed EDR Dubai UAE — Endpoint Threat Detection & Response | PurpleGuard" },
   description:
     "Managed EDR: behavioural threat detection, automated containment & SOC-backed investigation for UAE, Egypt & KSA. Book a free endpoint review.",
-  keywords: ["managed EDR UAE", "endpoint detection response Dubai", "EDR service Egypt", "behavioural threat detection", "endpoint security UAE", "MITRE ATT&CK EDR", "NCA ECC EDR"],
   alternates: { canonical: "https://www.purpleguard.io/services/managed-x/managed-edr" },
   openGraph: {
     title: "Managed EDR Dubai UAE | PurpleGuard",

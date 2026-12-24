@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "Managed SASE & ZTNA Dubai UAE — Zero Trust Secure Access | PurpleGuard" },
   description:
     "Managed SASE & ZTNA: cloud-delivered zero trust replacing VPNs for UAE, Egypt & KSA. Book a free secure access assessment today.",
-  keywords: ["managed SASE UAE", "ZTNA service Dubai", "zero trust network access Egypt", "CASB managed UAE", "secure web gateway UAE", "VPN replacement", "NCA ECC ZTNA"],
   alternates: { canonical: "https://www.purpleguard.io/services/managed-x/managed-sase-ztna" },
   openGraph: {
     title: "Managed SASE & ZTNA Dubai UAE | PurpleGuard",

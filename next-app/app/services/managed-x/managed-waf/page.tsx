@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "Managed WAF Dubai UAE — Web Application & API Security Service | PurpleGuard" },
   description:
     "Managed WAF: OWASP Top 10 protection, bot mitigation & API security for UAE, Egypt & KSA. Fully managed, 24/7. Book a free assessment.",
-  keywords: ["managed WAF UAE", "web application firewall Dubai", "API security Egypt", "OWASP protection UAE", "DDoS mitigation", "bot management UAE", "NCA ECC WAF"],
   alternates: { canonical: "https://www.purpleguard.io/services/managed-x/managed-waf" },
   openGraph: {
     title: "Managed WAF Dubai UAE | PurpleGuard",

@@ -13,7 +13,6 @@ export const metadata: Metadata = {
   title: { absolute: "Cybersecurity Solutions Dubai UAE — Compliance, Ransomware & Cloud Security | PurpleGuard" },
   description:
     "Outcome-focused security solutions for UAE, Egypt & KSA: compliance, ransomware defense, cloud security, EASM & zero trust. Book a consult.",
-  keywords: ["cybersecurity solutions UAE", "compliance readiness Dubai", "ransomware defense Egypt", "cloud security UAE", "EASM service", "zero trust UAE", "NCA ECC solutions"],
   alternates: { canonical: "https://www.purpleguard.io/solutions" },
   openGraph: {
     title: "Cybersecurity Solutions UAE — PurpleGuard",

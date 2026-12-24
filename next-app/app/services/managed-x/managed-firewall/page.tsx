@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "Managed Firewall Dubai UAE — NGFW & Perimeter Security Service | PurpleGuard" },
   description:
     "Managed Firewall: fully managed NGFW with IDS/IPS & 24/7 monitoring for UAE, Egypt & KSA. Book a free network security assessment today.",
-  keywords: ["managed firewall UAE", "NGFW service Dubai", "firewall management Egypt", "network security UAE", "SD-WAN managed", "IDS IPS monitoring", "NCA ECC firewall"],
   alternates: { canonical: "https://www.purpleguard.io/services/managed-x/managed-firewall" },
   openGraph: {
     title: "Managed Firewall Dubai UAE | PurpleGuard",

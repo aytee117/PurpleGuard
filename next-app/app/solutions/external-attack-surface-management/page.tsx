@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "External Attack Surface Management (EASM) Dubai UAE — PurpleSentry | PurpleGuard" },
   description:
     "EASM: continuous discovery & monitoring of your internet-facing attack surface for UAE, Egypt & KSA. Book a free exposure report today.",
-  keywords: ["EASM UAE", "attack surface management Dubai", "digital risk protection Egypt", "external attack surface UAE", "internet-facing assets", "domain monitoring UAE", "NCA ECC EASM"],
   alternates: { canonical: "https://www.purpleguard.io/solutions/external-attack-surface-management" },
   openGraph: {
     title: "EASM Dubai UAE — PurpleGuard",

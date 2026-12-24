@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: { absolute: "Cybersecurity Pricing Dubai UAE — MSSP Pricing Explained | PurpleGuard" },
   description:
     "PurpleGuard MSSP pricing: subscription-based, no lock-ins. Quotes in AED & EGP for UAE, Egypt & KSA. Book a free scoping call today.",
-  keywords: ["cybersecurity pricing UAE", "MSSP pricing Dubai", "managed security cost Egypt", "SOC pricing UAE", "VAPT cost", "MDR subscription UAE", "security services pricing"],
   alternates: { canonical: "https://www.purpleguard.io/pricing" },
   openGraph: {
     title: "Cybersecurity Pricing Dubai UAE | PurpleGuard",
