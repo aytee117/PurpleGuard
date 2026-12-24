@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { breadcrumbJsonLd, ogImageUrl } from "@/lib/json-ld";
 import QuestionnaireClient from "./QuestionnaireClient";
 import "./questionnaire.css";
@@ -8,6 +9,27 @@ const OG = ogImageUrl({
   subtitle: "Size your SOC in 5 minutes — LDS, EPS, storage & pricing.",
   category: "PurpleSOC",
   color: "purple",
+});
+
+const syne = localFont({
+  src: "../../../../../src/fonts/syne.woff2",
+  weight: "400 700",
+  display: "swap",
+  variable: "--font-syne",
+});
+
+const dmSans = localFont({
+  src: "../../../../../src/fonts/dm-sans.woff2",
+  weight: "400 500",
+  display: "swap",
+  variable: "--font-dm-sans",
+});
+
+const dmMono = localFont({
+  src: "../../../../../src/fonts/dm-mono.woff2",
+  weight: "500",
+  display: "swap",
+  variable: "--font-dm-mono",
 });
 
 export const metadata: Metadata = {
@@ -47,17 +69,13 @@ export default function QuestionnairePage() {
 
   return (
     <>
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-      <link
-        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@400;500&family=DM+Mono:wght@500&display=swap"
-        rel="stylesheet"
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
       />
-      <QuestionnaireClient />
+      <div className={`${syne.variable} ${dmSans.variable} ${dmMono.variable}`}>
+        <QuestionnaireClient />
+      </div>
     </>
   );
 }

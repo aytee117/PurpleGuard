@@ -28,7 +28,7 @@
 
   background: var(--pg-bg);
   color: var(--pg-text);
-  font-family: 'DM Sans', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-family: var(--font-dm-sans), system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   min-height: 100vh;
 }
 
@@ -79,14 +79,14 @@
   filter: brightness(0) invert(1);
 }
 .pgsoc-root .logo-text {
-  font-family: 'Syne', 'DM Sans', sans-serif;
+  font-family: var(--font-syne), var(--font-dm-sans), sans-serif;
   font-weight: 700;
   font-size: 16px;
   color: #fff;
   line-height: 1.1;
 }
 .pgsoc-root .logo-sub {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-dm-mono), monospace;
   font-size: 10px;
   color: var(--pg-purple-2);
   text-transform: uppercase;
@@ -96,7 +96,7 @@
 
 .pgsoc-root .nav-group { margin-bottom: 22px; }
 .pgsoc-root .nav-group-title {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-dm-mono), monospace;
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -137,7 +137,7 @@
 .pgsoc-root .site-nav-item.active .nav-dot { background: var(--pg-purple-2); }
 .pgsoc-root .nav-label { flex: 1; }
 .pgsoc-root .site-nav-lds {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-dm-mono), monospace;
   font-size: 10px;
   color: var(--pg-purple-2);
   background: var(--pg-purple-soft);
@@ -161,7 +161,7 @@
   margin-bottom: 8px;
 }
 .pgsoc-root .lds-total {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-syne), sans-serif;
   font-weight: 700;
   font-size: 32px;
   color: #fff;
@@ -193,7 +193,7 @@
   font-size: 11px; color: var(--pg-text-soft);
 }
 .pgsoc-root .lds-site-row span:last-child {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-dm-mono), monospace;
   color: var(--pg-purple-2);
 }
 
@@ -211,7 +211,7 @@
 .pgsoc-root .page.active { display: block; }
 
 .pgsoc-root .step-eyebrow {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-dm-mono), monospace;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -219,7 +219,7 @@
   margin-bottom: 8px;
 }
 .pgsoc-root .step-title {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-syne), sans-serif;
   font-weight: 700;
   font-size: 32px;
   color: #fff;
@@ -243,7 +243,7 @@
   box-shadow: var(--pg-shadow);
 }
 .pgsoc-root .card-title {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-syne), sans-serif;
   font-weight: 600;
   font-size: 16px;
   color: #fff;
@@ -362,7 +362,7 @@
   margin-bottom: 8px;
 }
 .pgsoc-root .soc-title {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-syne), sans-serif;
   font-weight: 600;
   color: #fff;
   font-size: 15px;
@@ -535,7 +535,7 @@
   gap: 10px;
   padding: 0 4px 8px;
   border-bottom: 1px solid var(--pg-border);
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-dm-mono), monospace;
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -591,7 +591,7 @@
   border-radius: 999px;
   background: var(--pg-purple);
   color: #fff;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-dm-mono), monospace;
   font-size: 12px;
   font-weight: 600;
   text-align: center;
@@ -611,7 +611,7 @@
   box-shadow: 0 20px 50px -20px rgba(102, 51, 204, 0.6);
 }
 .pgsoc-root .hero-card h2 {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-syne), sans-serif;
   font-weight: 700;
   font-size: 24px;
   color: #fff;
@@ -643,7 +643,7 @@
   margin-bottom: 6px;
 }
 .pgsoc-root .hero-metric-value {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-syne), sans-serif;
   font-weight: 700;
   font-size: 28px;
   color: #fff;
@@ -663,7 +663,7 @@
   margin-bottom: 16px;
 }
 .pgsoc-root .res-card-title {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-syne), sans-serif;
   font-weight: 600;
   font-size: 15px;
   color: #fff;
@@ -691,7 +691,7 @@
   border-radius: 999px;
   font-size: 11px;
   font-weight: 600;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-dm-mono), monospace;
 }
 .pgsoc-root .badge-p { background: var(--pg-purple-soft); color: #ad8ce6; border: 1px solid var(--pg-purple-border); }
 .pgsoc-root .badge-g { background: rgba(16,185,129,0.15); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); }
@@ -705,7 +705,7 @@
 .pgsoc-root .site-table th {
   text-align: left;
   padding: 10px 12px;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-dm-mono), monospace;
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -722,7 +722,7 @@
   color: #fff;
   background: var(--pg-purple-soft);
 }
-.pgsoc-root .res-td-num { font-family: 'DM Mono', monospace; text-align: right; }
+.pgsoc-root .res-td-num { font-family: var(--font-dm-mono), monospace; text-align: right; }
 .pgsoc-root .res-td-purple { color: var(--pg-purple-2); }
 
 .pgsoc-root .cta-card {
@@ -738,7 +738,7 @@
   margin: 24px 0 16px;
 }
 .pgsoc-root .cta-card h3 {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-syne), sans-serif;
   font-weight: 600;
   color: #fff;
   margin: 0 0 4px;
