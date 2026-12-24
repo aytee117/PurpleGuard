@@ -116,7 +116,7 @@ export async function GET(req: NextRequest) {
         {/* Bottom: trust strip + domain */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", zIndex: 1 }}>
           <div style={{ display: "flex", gap: 24 }}>
-            {["MSSP", "UAE · Egypt · KSA", "ISO 27001 · NIST · SOC 2"].map((item) => (
+            {["MSSP", "UAE · Egypt · KSA", "Aligned to ISO 27001, NIST, SOC 2"].map((item) => (
               <div
                 key={item}
                 style={{
