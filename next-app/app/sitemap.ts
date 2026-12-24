@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllPosts, blogCategories } from "@/lib/blog";
+import { getAllPosts, blogCategories, isCategoryIndexable } from "@/lib/blog";
 import { getAllEvents } from "@/lib/events";
 
 const BASE = "https://www.purpleguard.io";
@@ -63,10 +63,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...Object.entries(PAGES).map(([path, date]) => entry(path, date)),
 
-    entry("/blog", newest(posts)),
-    ...blogCategories.map((cat) =>
-      entry(`/blog/category/${cat.slug}`, newest(posts.filter((post) => post.category === cat.name))),
-    ),
+    // The blog index has its own text, so it can be newer than the newest post.
+    entry("/blog", ["2026-12-24", newest(posts) ?? ""].sort().at(-1)),
+    ...blogCategories
+      .filter((cat) => isCategoryIndexable(cat.name))
+      .map((cat) =>
+        entry(`/blog/category/${cat.slug}`, newest(posts.filter((post) => post.category === cat.name))),
+      ),
     ...posts.map((post) => entry(`/blog/${post.slug}`, postDate(post))),
 
     // Teams gives no last-edited date for a webinar, and its start date is not one.

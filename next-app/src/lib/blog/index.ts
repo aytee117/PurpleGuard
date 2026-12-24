@@ -7,10 +7,11 @@ export { getAuthor } from "./authors";
 /**
  * Blog categories (primary taxonomy — one per post).
  *
- * PROPOSED — not yet wired into navigation or archive pages. The category
- * archive URL is `/blog/category/{slug}`. Keep this list authoritative: every
- * post's `category` must match one of these `name`s, so category pages, filter
- * chips, and the future CMS all read from a single source of truth.
+ * The category archive URL is `/blog/category/{slug}`. Keep this list
+ * authoritative: every post's `category` must match one of these `name`s, so
+ * category pages, filter chips, and the future CMS all read from a single source
+ * of truth. `description` is both the meta description (130-155 characters) and
+ * the intro shown on the category page.
  */
 export interface BlogCategory {
   slug: string;
@@ -23,24 +24,25 @@ export const blogCategories: BlogCategory[] = [
     slug: "threat-intelligence",
     name: "Threat Intelligence",
     description:
-      "Regional threat landscape, threat-actor profiles, active campaigns, and PurpleGuard's Egypt Threat Watch briefings.",
+      "Threat intelligence from PurpleGuard for IT and security managers in the UAE, Egypt and Saudi Arabia: the cyber threats facing regional organisations.",
   },
   {
     slug: "compliance-regulations",
     name: "Compliance & Regulations",
     description:
-      "TDRA, EG-CERT, NCA, SAMA, PDPL and ISO 27001 — what regional frameworks mean for SMEs and how to stay audit-ready.",
+      "The PurpleGuard blog category for security work aligned to regulatory frameworks in the UAE, Egypt and Saudi Arabia, for IT and security managers.",
   },
   {
     slug: "security-guidance",
     name: "Security Guidance",
     description:
-      "Practical hardening, tooling and best-practice guides — Zero Trust, EDR selection, VAPT, and defending mid-market environments.",
+      "The PurpleGuard blog category for practical security guidance, written for IT and security managers in the UAE, Egypt and Saudi Arabia who defend them.",
   },
   {
     slug: "company-product-news",
     name: "Company & Product News",
-    description: "PurpleGuard announcements, service launches, events, and behind-the-scenes from the SOC.",
+    description:
+      "The PurpleGuard blog category for company and product news: announcements about our services and events in the UAE, Egypt and Saudi Arabia.",
   },
 ];
 
@@ -67,6 +69,13 @@ export function getPostBySlug(slug: string): BlogPost | undefined {
 
 export function getPostsByCategory(name: string): BlogPost[] {
   return getAllPosts().filter((p) => p.category === name);
+}
+
+/** A category with fewer posts is `noindex, follow` and left out of the sitemap. */
+const MIN_POSTS_TO_INDEX = 3;
+
+export function isCategoryIndexable(name: string): boolean {
+  return getPostsByCategory(name).length >= MIN_POSTS_TO_INDEX;
 }
 
 /** Section headings → table-of-contents entries. */

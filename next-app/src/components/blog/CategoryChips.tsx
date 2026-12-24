@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { blogCategories } from "@/lib/blog";
+import { blogCategories, getPostsByCategory } from "@/lib/blog";
 
 /**
  * Category filter chips. Server-rendered as links (each category is a crawlable
- * archive URL) rather than client-side filtering. `active` is a category slug,
- * or "all" for the main index.
+ * archive URL) rather than client-side filtering. Only categories with a post are
+ * listed. `active` is a category slug, or "all" for the main index.
  */
 export function CategoryChips({ active }: { active: string }) {
   const chip = (isActive: boolean) =>
@@ -19,7 +19,7 @@ export function CategoryChips({ active }: { active: string }) {
       <Link href="/blog" className={chip(active === "all")}>
         All
       </Link>
-      {blogCategories.map((cat) => (
+      {blogCategories.filter((cat) => getPostsByCategory(cat.name).length > 0).map((cat) => (
         <Link key={cat.slug} href={`/blog/category/${cat.slug}`} className={chip(active === cat.slug)}>
           {cat.name}
         </Link>
