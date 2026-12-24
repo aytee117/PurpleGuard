@@ -1,113 +1,75 @@
 const BASE = "https://www.purpleguard.io";
 
-export function organizationJsonLd() {
+/** Stable node ids: every page's markup refers to these instead of repeating the company. */
+export const ORG_ID = `${BASE}/#organization`;
+export const WEBSITE_ID = `${BASE}/#website`;
+
+// Cities only until the street addresses are confirmed, so the offices are Places, not LocalBusiness.
+const OFFICES = [
+  { id: "office-dubai", city: "Dubai", country: "AE", telephone: "+971585159666", areaServed: ["AE", "SA"] },
+  { id: "office-cairo", city: "Cairo", country: "EG", telephone: "+201012290303", areaServed: ["EG"] },
+];
+
+const postalAddress = (office: (typeof OFFICES)[number]) => ({
+  "@type": "PostalAddress",
+  addressLocality: office.city,
+  addressCountry: office.country,
+});
+
+/** The one site-wide block (root layout): Organization with both offices, and WebSite. */
+export function siteGraphJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "PurpleGuard",
-    url: BASE,
-    logo: `${BASE}/logo.png`,
-    description:
-      "PurpleGuard is a managed security services provider (MSSP) delivering subscription-based cybersecurity for SMEs and mid-market organizations in UAE, Egypt, and KSA.",
-    email: "hello@purpleguard.io",
-    telephone: "+971585159666",
-    sameAs: ["https://purpleguard.io"],
-    contactPoint: [
+    "@graph": [
       {
-        "@type": "ContactPoint",
-        telephone: "+971585159666",
-        contactType: "sales",
-        areaServed: ["AE", "EG", "SA"],
-        availableLanguage: ["English", "Arabic"],
+        "@type": "Organization",
+        "@id": ORG_ID,
+        name: "PurpleGuard",
+        url: BASE,
+        logo: { "@type": "ImageObject", url: `${BASE}/logo.png`, width: 589, height: 213 },
+        description:
+          "PurpleGuard is a managed security services provider (MSSP) delivering subscription-based cybersecurity for SMEs and mid-market organizations in UAE, Egypt, and KSA.",
+        foundingDate: "2007",
+        parentOrganization: {
+          "@type": "Organization",
+          name: "MH-Enterprise",
+          url: "https://www.mh-enterprise.com",
+        },
+        email: "hello@purpleguard.io",
+        telephone: OFFICES.map((office) => office.telephone),
+        address: OFFICES.map(postalAddress),
+        location: OFFICES.map((office) => ({
+          "@type": "Place",
+          "@id": `${BASE}/#${office.id}`,
+          name: `PurpleGuard ${office.city}`,
+          telephone: office.telephone,
+          address: postalAddress(office),
+        })),
+        contactPoint: OFFICES.map((office) => ({
+          "@type": "ContactPoint",
+          contactType: "sales",
+          telephone: office.telephone,
+          email: "hello@purpleguard.io",
+          areaServed: office.areaServed,
+          availableLanguage: ["English", "Arabic"],
+        })),
+        areaServed: [
+          { "@type": "Country", name: "United Arab Emirates" },
+          { "@type": "Country", name: "Egypt" },
+          { "@type": "Country", name: "Saudi Arabia" },
+        ],
       },
-    ],
-    address: [
       {
-        "@type": "PostalAddress",
-        addressLocality: "Dubai",
-        addressCountry: "AE",
-      },
-      {
-        "@type": "PostalAddress",
-        addressLocality: "Cairo",
-        addressCountry: "EG",
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        name: "PurpleGuard",
+        url: BASE,
+        description: "Managed security services provider for SMEs in UAE, Egypt, and KSA.",
+        inLanguage: "en",
+        publisher: { "@id": ORG_ID },
       },
     ],
   };
-}
-
-export function localBusinessJsonLd() {
-  return [
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "@id": `${BASE}#localbusiness-dubai`,
-      name: "PurpleGuard — Dubai",
-      url: BASE,
-      image: `${BASE}/logo.png`,
-      email: "hello@purpleguard.io",
-      telephone: "+971585159666",
-      description:
-        "Managed security services provider (MSSP) in Dubai, UAE. 24/7 SOC, MDR, VAPT, and managed infrastructure for SMEs in UAE, Egypt, and Saudi Arabia.",
-      priceRange: "$$",
-      openingHours: "Mo-Su 00:00-24:00",
-      areaServed: [
-        { "@type": "Country", name: "United Arab Emirates" },
-        { "@type": "Country", name: "Saudi Arabia" },
-      ],
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Dubai",
-        addressRegion: "Dubai",
-        addressCountry: "AE",
-      },
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Managed Security Services",
-        itemListElement: [
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "PurpleSOC — 24/7 Managed SOC" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "PurpleVAPT — Vulnerability Assessment & Penetration Testing" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "PurpleSentinel — Managed Detection & Response" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Managed EDR" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Managed Firewall" } },
-        ],
-      },
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "@id": `${BASE}#localbusiness-cairo`,
-      name: "PurpleGuard — Cairo",
-      url: BASE,
-      image: `${BASE}/logo.png`,
-      email: "hello@purpleguard.io",
-      telephone: "+971585159666",
-      description:
-        "Managed security services provider (MSSP) in Cairo, Egypt. 24/7 SOC, MDR, VAPT, and managed infrastructure aligned to EG-CERT, NTRA, and Egyptian Central Bank (CBE) requirements.",
-      priceRange: "$$",
-      openingHours: "Mo-Su 00:00-24:00",
-      areaServed: [
-        { "@type": "Country", name: "Egypt" },
-      ],
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Cairo",
-        addressRegion: "Cairo",
-        addressCountry: "EG",
-      },
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Managed Security Services",
-        itemListElement: [
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "PurpleSOC — 24/7 Managed SOC" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "PurpleVAPT — Vulnerability Assessment & Penetration Testing" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "PurpleSentinel — Managed Detection & Response" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Managed EDR" } },
-          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Managed Firewall" } },
-        ],
-      },
-    },
-  ];
 }
 
 export function serviceJsonLd({
@@ -129,11 +91,7 @@ export function serviceJsonLd({
     name,
     description,
     url: `${BASE}${url}`,
-    provider: {
-      "@type": "Organization",
-      name: "PurpleGuard",
-      url: BASE,
-    },
+    provider: { "@id": ORG_ID },
     areaServed: [
       { "@type": "Country", name: "United Arab Emirates" },
       { "@type": "Country", name: "Egypt" },
@@ -184,12 +142,11 @@ export function articleJsonLd({
     url: `${BASE}${url}`,
     datePublished,
     dateModified: dateModified ?? datePublished,
-    author: { "@type": "Organization", name: authorName, url: BASE },
-    publisher: {
-      "@type": "Organization",
-      name: "PurpleGuard",
-      logo: { "@type": "ImageObject", url: `${BASE}/logo.png` },
-    },
+    inLanguage: "en",
+    // The author stays an Organization until a named person is set.
+    author: { "@type": "Organization", name: authorName, url: BASE, parentOrganization: { "@id": ORG_ID } },
+    publisher: { "@id": ORG_ID },
+    isPartOf: { "@id": WEBSITE_ID },
     ...(section ? { articleSection: section } : {}),
     ...(image ? { image: [image.startsWith("http") ? image : `${BASE}${image}`] } : {}),
   };
@@ -203,23 +160,8 @@ export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: `${BASE}${item.url}`,
+      item: item.url === "/" ? BASE : `${BASE}${item.url}`,
     })),
-  };
-}
-
-export function websiteJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "PurpleGuard",
-    url: BASE,
-    description: "Managed security services provider for SMEs in UAE, Egypt, and KSA.",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: { "@type": "EntryPoint", urlTemplate: `${BASE}/services?q={search_term_string}` },
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
