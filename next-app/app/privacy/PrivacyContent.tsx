@@ -366,7 +366,7 @@ export default function PrivacyContent() {
               </p>
               <ul>
                 <li>
-                  <strong className="text-white">Vercel</strong> hosts the website and runs its forms. Data: technical data such as IP address, browser and pages requested.{" "}
+                  <strong className="text-white">Vercel</strong> hosts the website and runs its forms. Data: technical data such as IP address, browser and pages requested, and the details you submit through forms.{" "}
                   <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">
                     Privacy policy<span className="sr-only"> of Vercel</span>
                   </a>
@@ -430,7 +430,7 @@ export default function PrivacyContent() {
 
               <h3>Strictly Necessary</h3>
               <p>
-                Required for the website to function (e.g. session, security). These
+                Required for the website to function (e.g. security). These
                 cannot be disabled. Cloudflare may also set security cookies to protect the
                 site.
               </p>
