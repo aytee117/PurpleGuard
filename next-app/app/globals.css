@@ -82,7 +82,13 @@
 }
 
 [dir="rtl"] {
-  font-family: var(--font-plex-arabic), var(--font-sans);
+  /* IBM Plex Sans Arabic goes first: it only covers Arabic characters, so Latin still
+     uses Space Grotesk and JetBrains Mono. After them, their Arial fallback would take
+     the Arabic letters. The inner fallback covers elements outside the report page,
+     where --font-plex-arabic is not defined. */
+  --font-display: var(--font-plex-arabic, var(--font-space-grotesk)), var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-arabic, var(--font-mono-jetbrains)), var(--font-mono-jetbrains), ui-monospace, monospace;
+  font-family: var(--font-plex-arabic, var(--font-sans)), var(--font-sans);
 }
 
 /* Smooth in-page anchor navigation (e.g. blog table-of-contents jumps),
@@ -113,5 +119,9 @@
   .pg-eyebrow {
     font-family: var(--font-mono);
     letter-spacing: 0.14em;
+  }
+  /* Letter spacing breaks the joins between Arabic letters */
+  [dir="rtl"] :is(h1, h2, h3, .pg-eyebrow) {
+    letter-spacing: 0;
   }
 }

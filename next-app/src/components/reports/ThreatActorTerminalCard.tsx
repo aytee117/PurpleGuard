@@ -30,14 +30,13 @@ export function ThreatActorTerminalCard({ actor, lang }: ThreatActorTerminalCard
         <div className="flex items-center gap-3">
           <Image
             src={actor.avatar}
-            alt={actor.name}
+            alt={`${actor.name} group avatar`}
             width={46}
             height={46}
             className="h-[46px] w-[46px] flex-none rounded-lg border border-white/15 object-cover"
-            unoptimized
           />
           <div className="flex flex-col gap-1">
-            <span className="font-display text-[17px] font-bold tracking-[-0.01em] text-white">{actor.name}</span>
+            <h3 className="font-display text-[17px] font-bold tracking-[-0.01em] text-white">{actor.name}</h3>
             <Badge className="w-fit border-red-400/40 bg-red-500/15 text-red-400">{t.badge}</Badge>
           </div>
         </div>

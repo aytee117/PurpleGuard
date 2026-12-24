@@ -1,5 +1,5 @@
 // Fill-in-the-blanks content for the Egypt Threat Intel Report H1 2026 landing page
-// (next-app/app/reports/egypt-threat-intel-h1-2026). Everything in this file is real-world
+// (next-app/app/reports/egypt-threat-report-2026). Everything in this file is real-world
 // report data that changes per edition — as opposed to the surrounding page copy (headlines,
 // section intros, disclaimer text) in EgyptReportLanding.tsx, which is fixed editorial content
 // and doesn't need SOC/marketing sign-off to change.
@@ -65,9 +65,7 @@ export interface EgyptianVictim {
   name: string;
   /** Local asset path under /public/reports/egypt-h1-2026/, if a real logo exists */
   logo?: string;
-  /** Domain to resolve via Google's favicon service, if no local logo exists */
-  faviconDomain?: string;
-  /** 2-3 letter fallback badge if neither logo nor faviconDomain is set */
+  /** 2-3 letter fallback badge if there is no logo */
   initials?: string;
   /** Override the logo tile's white background — matches the source design for a couple of dark-on-transparent logos */
   bg?: string;
@@ -121,8 +119,8 @@ export const egyptThreatIntelH1_2026: EgyptReportData = {
   // TODO(content): placeholder filenames — no PDF has been supplied yet. The download route
   // will 404 until matching files exist in private-documents/.
   documentFilename: {
-    en: "PurpleGuard - Egypt Threat Intel Report H1 2026 (EN).pdf",
-    ar: "PurpleGuard - Egypt Threat Intel Report H1 2026 (AR).pdf",
+    en: "PurpleGuard - Egypt Threat Intelligence Report 2026 (EN).pdf",
+    ar: "PurpleGuard - Egypt Threat Intelligence Report 2026 (AR).pdf",
   },
 
   vulnerabilityStats: {
@@ -232,12 +230,12 @@ export const egyptThreatIntelH1_2026: EgyptReportData = {
       actorAvatar: "/reports/egypt-h1-2026/actor-the-gentlemen.jpg",
       actorInitials: "TG",
       victims: [
-        { name: "Ebny Development", faviconDomain: "ebny.com.eg" },
+        { name: "Ebny Development", logo: "/reports/egypt-h1-2026/victim-ebny.webp" },
         { name: "Misr Chemical Industries", logo: "/reports/egypt-h1-2026/victim-mci.png" },
         { name: "EEC Group", logo: "/reports/egypt-h1-2026/victim-eec.png" },
         { name: "ACE Consulting Engineers", logo: "/reports/egypt-h1-2026/victim-ace.png", fit: "cover" },
         { name: "Nile Air", logo: "/reports/egypt-h1-2026/victim-nileair.png", bg: "#0b1d3a", fit: "cover" },
-        { name: "Smart Glass", faviconDomain: "smartglassegypt.com" },
+        { name: "Smart Glass", logo: "/reports/egypt-h1-2026/victim-smartglass.webp" },
         { name: "Bouri Group", logo: "/reports/egypt-h1-2026/victim-bouri.png" },
       ],
     },
@@ -251,10 +249,10 @@ export const egyptThreatIntelH1_2026: EgyptReportData = {
         { name: "basatamfi", initials: "BA" },
         { name: "Papa John's Egypt", logo: "/reports/egypt-h1-2026/victim-papajohns.svg" },
         { name: "Rawaj Consumer Finance", logo: "/reports/egypt-h1-2026/victim-rawaj.png" },
-        { name: "LAMAICA", faviconDomain: "lamaica.com" },
+        { name: "LAMAICA", logo: "/reports/egypt-h1-2026/victim-lamaica.webp" },
         { name: "Future Association for Microfinance", initials: "FA" },
         { name: "INI Investments", logo: "/reports/egypt-h1-2026/victim-ini.png" },
-        { name: "MISR AL MAHABA HOSPITAL", faviconDomain: "care4needycopts.org" },
+        { name: "MISR AL MAHABA HOSPITAL", initials: "MM" },
       ],
     },
     {
@@ -263,8 +261,8 @@ export const egyptThreatIntelH1_2026: EgyptReportData = {
       actorAvatar: "/reports/egypt-h1-2026/actor-payload.jpg",
       actorInitials: "PL",
       victims: [
-        { name: "Oriental Weavers", faviconDomain: "orientalweavers.com" },
-        { name: "United Finance Egypt", faviconDomain: "uf-eg.com" },
+        { name: "Oriental Weavers", initials: "OW" },
+        { name: "United Finance Egypt", logo: "/reports/egypt-h1-2026/victim-united-finance.webp" },
         { name: "SODIC", logo: "/reports/egypt-h1-2026/victim-sodic.png" },
         { name: "Grid Fine Finishes", logo: "/reports/egypt-h1-2026/victim-grid.png" },
         { name: "El Wastani Petroleum Company", logo: "/reports/egypt-h1-2026/victim-wastani.png" },

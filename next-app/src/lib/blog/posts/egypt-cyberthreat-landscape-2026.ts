@@ -1,20 +1,20 @@
 import type { BlogPost } from "../types";
 
-const REPORT_URL = "/reports/egypt-threat-intel-h1-2026";
-const BRIEFING_URL =
-  "https://events.teams.microsoft.com/event/edf35b5b-f7ec-42cb-bf35-30f47123fcbd@5373d2ad-cd01-44cb-b751-6edb44d966ee";
+const REPORT_URL = "/reports/egypt-threat-report-2026";
+const WEBINAR_URL = "/events/egypt-threat-watch-webinar";
 
 export const egyptCyberthreatLandscape2026: BlogPost = {
   slug: "egypt-cyberthreat-landscape-2026",
   title: "The cyberthreat landscape for Egypt has taken a fast turn in 2026",
   dek: "For decades, Egyptian organizations felt safe with a basic cybersecurity posture. The first half of 2026 makes clear those days are over.",
   excerpt:
-    "Egypt is now the #1 targeted country in Africa and #2 in MENA. PurpleGuard's SOC breaks down 92 confirmed incidents from H1 2026 and why the threat landscape has changed.",
+    "Egypt is now the #1 targeted country in Africa and #2 in MENA. PurpleGuard's SOC breaks down 92 confirmed incidents from the first half of 2026 and why the threat landscape has changed.",
   category: "Threat Intelligence",
   tags: ["Egypt", "Threat Intelligence", "Ransomware", "Data Breach", "Egypt Threat Watch"],
   regions: ["Egypt"],
   authorId: "purpleguard-soc",
   publishedAt: "2026-07-22",
+  updatedAt: "2026-12-24",
   intro: [
     {
       type: "paragraph",
@@ -104,7 +104,7 @@ export const egyptCyberthreatLandscape2026: BlogPost = {
     },
     {
       id: "h1-2026-in-numbers",
-      heading: "Egypt Threat Watch — H1 2026 in numbers",
+      heading: "Egypt Threat Watch — January to June 2026 in numbers",
       blocks: [
         {
           type: "paragraph",
@@ -133,14 +133,14 @@ export const egyptCyberthreatLandscape2026: BlogPost = {
         {
           type: "paragraph",
           content: [
-            "The report is being made available for download, for free, for the sake of intel sharing and posture hardening. We are giving cybersecurity professionals a bi-annual digest, with the intent of rising together as a community.",
+            "The Egypt Threat Intelligence Report 2026 will be released in early 2027, for free, for the sake of intel sharing and posture hardening. We are giving it to cybersecurity professionals with the intent of rising together as a community.",
           ],
         },
         {
           type: "paragraph",
           content: [
-            "You can find the download link for the report ",
-            { text: "here", href: REPORT_URL },
+            "Until then, you can see the January to June 2026 figures ",
+            { text: "on the report page", href: REPORT_URL },
             ".",
           ],
         },
@@ -153,9 +153,9 @@ export const egyptCyberthreatLandscape2026: BlogPost = {
         {
           type: "paragraph",
           content: [
-            "We're sharing the full Egypt Threat Intelligence Report H1 2026 in two ways: a live SOC briefing on July 30, and the full written report shipping August 1. ",
-            { text: "Register for the briefing through this link", href: BRIEFING_URL },
-            ", or ",
+            "The first-half findings were the topic of ",
+            { text: "our Egypt Threat Watch webinar on July 30, 2026", href: WEBINAR_URL },
+            ". The full 2026 report follows in early 2027: ",
             { text: "join the waitlist to get the report the moment it's ready", href: REPORT_URL },
             ".",
           ],

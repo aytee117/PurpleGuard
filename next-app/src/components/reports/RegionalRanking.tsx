@@ -6,6 +6,7 @@ interface RegionalRankingProps {
   lang: "en" | "ar";
   copy: {
     eyebrow: string;
+    title: string;
     africaLine: (rank: number) => React.ReactNode;
     menaLine: (rank: number, behind: string) => React.ReactNode;
   };
@@ -21,9 +22,11 @@ export function RegionalRanking({ ranking, lang, copy }: RegionalRankingProps) {
           width={72}
           height={48}
           className="h-auto w-[72px] flex-none rounded border border-white/25 shadow-lg"
-          unoptimized
         />
-        <span className="pg-eyebrow text-[11px] font-medium text-[#b9a3f0]">{copy.eyebrow}</span>
+        <div className="flex flex-col gap-1.5">
+          <span className="pg-eyebrow text-[11px] font-medium text-[#b9a3f0]">{copy.eyebrow}</span>
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">{copy.title}</h2>
+        </div>
       </div>
       <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">

@@ -153,6 +153,59 @@ export function articleJsonLd({
   };
 }
 
+/**
+ * Egypt 2026 threat report: the report, and the first-half figures shown on its page.
+ * datePublished is left out until the report is released; add the real date then.
+ */
+export function egyptReportJsonLd({ name, description, url }: { name: string; description: string; url: string }) {
+  const page = `${BASE}${url}`;
+  const egypt = { "@type": "Country", name: "Egypt" };
+  const author = {
+    "@type": "Person",
+    name: "Mohamed Mowafy",
+    jobTitle: "Co-Founder and CEO",
+    worksFor: { "@id": ORG_ID },
+    sameAs: "https://www.linkedin.com/in/mohamed-mowafy/",
+  };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Report",
+        "@id": `${page}#report`,
+        name,
+        description,
+        url: page,
+        about: [{ "@type": "Thing", name: "Cyber threats targeting Egyptian organizations" }, egypt],
+        inLanguage: ["en", "ar"],
+        isAccessibleForFree: true,
+        author,
+        publisher: { "@id": ORG_ID },
+        isPartOf: { "@id": WEBSITE_ID },
+      },
+      {
+        "@type": "Dataset",
+        "@id": `${page}#figures`,
+        name: "Cyber threat figures for Egypt, January to June 2026",
+        description:
+          "Confirmed victims in Egypt by incident type, and Egypt's regional standing by cyber threats, from January to June 2026, compiled and validated by the PurpleGuard SOC team.",
+        url: page,
+        temporalCoverage: "2026-01-01/2026-06-30",
+        spatialCoverage: egypt,
+        measurementTechnique:
+          "Aggregated from threat-intelligence, SIEM and attack-surface platforms, monitored customer environments and regional vendor reports, then validated and categorized by the PurpleGuard SOC team.",
+        variableMeasured: [
+          "Confirmed victims by incident type",
+          "Regional ranking by cyber threats",
+        ],
+        isAccessibleForFree: true,
+        creator: { "@id": ORG_ID },
+        publisher: { "@id": ORG_ID },
+      },
+    ],
+  };
+}
+
 export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
   return {
     "@context": "https://schema.org",

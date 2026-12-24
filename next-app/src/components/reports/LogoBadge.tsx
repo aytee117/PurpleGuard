@@ -3,7 +3,6 @@ import Image from "next/image";
 interface LogoBadgeProps {
   name: string;
   logo?: string;
-  faviconDomain?: string;
   initials?: string;
   size?: number;
   /** Override the tile's white background — for logos that need a dark backdrop to read correctly */
@@ -12,7 +11,7 @@ interface LogoBadgeProps {
   fit?: "contain" | "cover";
 }
 
-export function LogoBadge({ name, logo, faviconDomain, initials, size = 40, bg, fit = "contain" }: LogoBadgeProps) {
+export function LogoBadge({ name, logo, initials, size = 40, bg, fit = "contain" }: LogoBadgeProps) {
   const style = { width: size, height: size, ...(bg ? { background: bg } : {}) };
 
   if (logo) {
@@ -23,27 +22,10 @@ export function LogoBadge({ name, logo, faviconDomain, initials, size = 40, bg, 
       >
         <Image
           src={logo}
-          alt={name}
+          alt={`${name} logo`}
           width={size}
           height={size}
           className={`h-full w-full ${fit === "cover" ? "rounded object-cover" : "object-contain"}`}
-          unoptimized
-        />
-      </div>
-    );
-  }
-
-  if (faviconDomain) {
-    return (
-      <div
-        className="flex flex-none items-center justify-center rounded-lg border border-border bg-white p-1.5"
-        style={style}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`https://www.google.com/s2/favicons?domain=${faviconDomain}&sz=128`}
-          alt={name}
-          className="h-full w-full object-contain"
         />
       </div>
     );
