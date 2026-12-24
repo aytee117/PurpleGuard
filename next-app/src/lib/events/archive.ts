@@ -121,7 +121,7 @@ export const EVENT_RECORDS: EventRecord[] = [
       "How the protection deploys alongside Microsoft 365 with no MX change",
     ],
     note: {
-      text: "34% of organizations experience an account takeover every month, account takeover grew by more than 60% year on year, and an attacker needs five minutes to escalate once inside.",
+      text: "34% of organizations experience an account takeover every month, account takeover grew 60% year on year, and an attacker needs five minutes to escalate once inside.",
       source: "Source: Barracuda H1 2026 threat data.",
     },
     recording: {
