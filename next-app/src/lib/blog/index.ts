@@ -36,7 +36,7 @@ export const blogCategories: BlogCategory[] = [
     slug: "security-guidance",
     name: "Security Guidance",
     description:
-      "The PurpleGuard blog category for practical security guidance, written for IT and security managers in the UAE, Egypt and Saudi Arabia who defend them.",
+      "The PurpleGuard blog category for practical security guidance, written for IT and security managers in the UAE, Egypt and Saudi Arabia.",
   },
   {
     slug: "company-product-news",
