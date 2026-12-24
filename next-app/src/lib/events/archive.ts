@@ -318,7 +318,6 @@ export const EVENT_RECORDS: EventRecord[] = [
       "A PurpleGuard booth on the floor, with live demos",
       "Conversations with visitors to the booth",
       "Discussions about new partnerships",
-      "On-stage sessions from the conference programme",
     ],
     video: {
       src: "/events/cysec-egypt-2026.mp4",

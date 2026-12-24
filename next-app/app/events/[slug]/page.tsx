@@ -189,11 +189,21 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                   </span>
                   <span className="flex items-center gap-1.5">
                     <Globe className="h-4 w-4 text-[#6633cc]" />
-                    Delivered in Arabic
+                    Delivered in Arabic{upcoming && ", free to attend"}
                   </span>
                 </>
               )}
             </div>
+
+            {/* On phones the form comes after the whole description. */}
+            {upcoming && (
+              <a
+                href="#register"
+                className="mt-6 inline-flex min-h-[44px] items-center rounded-lg bg-[#6633cc] px-5 text-sm font-semibold text-white hover:bg-[#5528ad] lg:hidden"
+              >
+                Register
+              </a>
+            )}
           </div>
         </header>
 
@@ -330,7 +340,11 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
           </div>
 
           <div className="flex min-w-0 flex-col gap-5">
-            {upcoming && <EventRegistrationForm eventSlug={event.slug} eventTitle={event.title} />}
+            {upcoming && (
+              <div id="register" className="scroll-mt-24">
+                <EventRegistrationForm eventSlug={event.slug} eventTitle={event.title} />
+              </div>
+            )}
             {!upcoming && !ended && (
               <div className={panel}>
                 <p className="text-slate-600">Registration for this session has closed.</p>
