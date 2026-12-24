@@ -261,7 +261,7 @@ export const egyptThreatIntelH1_2026: EgyptReportData = {
       actorAvatar: "/reports/egypt-h1-2026/actor-payload.jpg",
       actorInitials: "PL",
       victims: [
-        { name: "Oriental Weavers", logo: "/reports/egypt-h1-2026/victim-oriental-weavers.webp" },
+        { name: "Oriental Weavers", initials: "OW" },
         { name: "United Finance Egypt", logo: "/reports/egypt-h1-2026/victim-united-finance.webp" },
         { name: "SODIC", logo: "/reports/egypt-h1-2026/victim-sodic.png" },
         { name: "Grid Fine Finishes", logo: "/reports/egypt-h1-2026/victim-grid.png" },
