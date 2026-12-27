@@ -147,7 +147,7 @@ export default function FreeExposureReportPage() {
             ["What you see", "Findings across nine areas, rated by severity", "Often old breaches that are already public"],
             ["Who reviews the results", "An analyst", "Nobody triages them for you"],
             ["What to do about it", "Steps to fix each finding", "Usually left to you"],
-            ["How you receive them", "Explained in a meeting", "A screen or a list"],
+            ["How you receive them", "Explained in a meeting, with a copy to keep", "A screen or a list"],
           ]}
         />
       </Section>
@@ -172,8 +172,12 @@ export default function FreeExposureReportPage() {
             answer: <p>No. A domain name is enough.</p>,
           },
           {
+            question: "Do we get a copy of the report?",
+            answer: <p>Yes. We go through the findings with you in the meeting, and you get a copy to share with your team.</p>,
+          },
+          {
             question: "Will you send leaked passwords by email?",
-            answer: <p>No. We show findings in the meeting, with passwords masked.</p>,
+            answer: <p>No. Passwords are masked, both in the meeting and in your copy of the report.</p>,
           },
           {
             question: "Is the report a penetration test?",

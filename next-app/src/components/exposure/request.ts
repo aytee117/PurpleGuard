@@ -16,7 +16,7 @@ export const MARKETING_TEXT = "Tell me about PurpleGuard events and reports by e
 export const NEXT_STEPS = [
   { title: "You send your domain", text: "Your company's website address is enough to identify what to look for." },
   { title: "We confirm and arrange a meeting", text: "We confirm the request with you and agree a time." },
-  { title: "We show you the findings", text: "We go through them with you in a 30-minute meeting." },
+  { title: "We show you the findings", text: "We go through them with you in a 30-minute meeting, and you get a copy of the report." },
   { title: "You decide what happens next", text: "We suggest what to fix first and, if it helps, which service fits." },
 ];
 
