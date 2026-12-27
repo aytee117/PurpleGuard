@@ -59,7 +59,7 @@ export function HomeHeroCarousel() {
                 Managed security services provider for detection, testing and monitoring
               </h1>
               <p className="text-base sm:text-xl text-slate-300 mb-4 sm:mb-6 leading-relaxed">
-                PurpleGuard (often written Purple Guard) is the managed security services brand of MH-Enterprise. We run
+                PurpleGuard is the managed security services brand of MH-Enterprise. We run
                 security operations, endpoint protection, external risk monitoring, penetration testing and security
                 controls from our offices in Dubai and Cairo, for organisations in the UAE, Egypt and Saudi Arabia.
               </p>

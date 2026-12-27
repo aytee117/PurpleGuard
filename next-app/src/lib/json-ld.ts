@@ -25,6 +25,7 @@ export function siteGraphJsonLd() {
         "@type": "Organization",
         "@id": ORG_ID,
         name: "PurpleGuard",
+        alternateName: "Purple Guard",
         url: BASE,
         logo: { "@type": "ImageObject", url: `${BASE}/logo.png`, width: 589, height: 213 },
         description:
@@ -64,6 +65,7 @@ export function siteGraphJsonLd() {
         "@type": "WebSite",
         "@id": WEBSITE_ID,
         name: "PurpleGuard",
+        alternateName: "Purple Guard",
         url: BASE,
         description: "Managed security services for organisations in the UAE, Egypt and Saudi Arabia.",
         inLanguage: "en",

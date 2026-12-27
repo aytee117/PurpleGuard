@@ -47,7 +47,7 @@ export default function ContactPage() {
 
       <Section title="PurpleGuard contact numbers" wide>
         <p className="max-w-3xl">
-          There is a Purple Guard contact number for each office. Call the Dubai number from the
+          There is a contact number for each office. Call the Dubai number from the
           United Arab Emirates and the Cairo number from Egypt.
         </p>
         <OfficeCards saudi={false} />

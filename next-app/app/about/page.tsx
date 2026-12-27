@@ -53,7 +53,7 @@ export default function AboutPage() {
 
       <Section title="What is PurpleGuard?">
         <p>
-          PurpleGuard, sometimes written Purple Guard, runs cyber security for organisations: a managed SOC, endpoint
+          PurpleGuard runs cyber security for organisations: a managed SOC, endpoint
           protection, external risk monitoring, penetration testing, managed security controls and implementation
           projects. See <PageLink href="/services">our cybersecurity services</PageLink>.
         </p>
