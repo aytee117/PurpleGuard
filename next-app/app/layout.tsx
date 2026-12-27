@@ -27,6 +27,7 @@ const jetbrainsMono = localFont({
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Analytics from "@/components/Analytics";
+import { VisitSource } from "@/components/VisitSource";
 import CookieConsent from "@/components/CookieConsent";
 import { Toaster } from "@/components/ui/toaster";
 import { siteGraphJsonLd } from "@/lib/json-ld";
@@ -76,6 +77,7 @@ export default function RootLayout({
     <html lang="en" className={`${plexSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <body>
         <Analytics />
+        <VisitSource />
         <Navigation />
         {children}
         <Footer />

@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { CheckCircle2, AlertCircle } from "lucide-react";
 import { Turnstile } from "@/components/Turnstile";
+import { getVisitSource } from "@/lib/visit-source";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -90,6 +91,7 @@ export function EventRegistrationForm({ eventSlug, eventTitle }: EventRegistrati
           consent,
           website,
           turnstileToken,
+          visit: getVisitSource() ?? undefined,
         }),
       });
       const data = await res.json();

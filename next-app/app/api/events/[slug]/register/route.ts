@@ -20,6 +20,16 @@ const GENERIC_GRAPH_ERROR =
 // `website` (not `company`) is the honeypot here — unlike every other form
 // in this repo, this one has a genuine `company` field, so it can't double
 // as the bait field.
+const tag = z.string().trim().max(100).regex(/^[\w .:/+-]*$/).catch("");
+const visitSchema = z.object({
+  source: tag,
+  medium: tag,
+  campaign: tag,
+  content: tag,
+  referrerHost: tag,
+  landingPath: z.string().trim().max(200).startsWith("/").catch(""),
+});
+
 const registerBodySchema = z.object({
   email: z.string().trim().email(),
   firstName: z.string().trim().min(1).max(100),
@@ -31,6 +41,7 @@ const registerBodySchema = z.object({
   preferredTimezone: z.string().trim().max(100).optional(),
   turnstileToken: z.string().min(1),
   website: z.string().max(0).optional(),
+  visit: visitSchema.optional().catch(undefined),
 });
 
 interface EventRegistrationRow {
@@ -119,6 +130,24 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ slu
     if (upsertError) {
       console.error("event_registrations upsert failed:", upsertError);
       return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 502 });
+    }
+
+    // Saved on its own: a problem here is logged and never stops a registration.
+    if (body.visit?.source) {
+      const { error: sourceError } = await supabase
+        .from("event_registrations")
+        .update({
+          source: body.visit.source,
+          medium: body.visit.medium || null,
+          campaign: body.visit.campaign || null,
+          content: body.visit.content || null,
+          referrer_host: body.visit.referrerHost || null,
+          landing_path: body.visit.landingPath || null,
+        })
+        .eq("event_slug", slug)
+        .eq("email", email)
+        .is("source", null);
+      if (sourceError) console.error("event_registrations source not saved:", sourceError.code);
     }
 
     const result = await registerAttendeeAndResolveJoinUrl({
