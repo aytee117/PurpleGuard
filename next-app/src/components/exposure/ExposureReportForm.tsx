@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Turnstile } from "@/components/Turnstile";
+import { track } from "@/lib/track";
 import {
   AUTHORISATION_TEXT,
   CONTACT_FALLBACK,
@@ -86,6 +87,7 @@ export function ExposureReportForm() {
       if (res.ok) {
         setConfirmationSent(!!data.confirmationSent);
         setStatus("done");
+        track("report_request");
         return;
       }
       setMessage(data.error || `Something went wrong. ${CONTACT_FALLBACK}`);

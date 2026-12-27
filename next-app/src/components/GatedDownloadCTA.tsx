@@ -11,6 +11,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Download, CheckCircle2 } from "lucide-react";
+import { track } from "@/lib/track";
 
 interface GatedDownloadCTAProps {
   documentSlug: string;
@@ -53,6 +54,7 @@ export function GatedDownloadCTA({
       }
 
       setStatus("success");
+      track("document_request", { document: documentSlug });
     } catch {
       setErrorMessage("Something went wrong. Please try again.");
       setStatus("error");

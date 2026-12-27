@@ -582,6 +582,7 @@ window.goToFirstSite = function() {
 }
 
 window.showResults = function() {
+  window.dispatchEvent(new CustomEvent('pg-track', {detail:'questionnaire_complete'}));
   var company = document.getElementById('f-company').value || '';
   document.getElementById('res-title').textContent = (company?company+"'s ":'Your ')+'SOC sizing';
 
@@ -638,6 +639,7 @@ window.showResults = function() {
 }
 
 window.openQuote = function() {
+  window.dispatchEvent(new CustomEvent('pg-track', {detail:'quote_request'}));
   var company  = document.getElementById('f-company').value  || '—';
   var name     = document.getElementById('f-name').value     || '—';
   var email    = document.getElementById('f-email').value    || '—';
