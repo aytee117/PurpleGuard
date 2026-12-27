@@ -1,142 +1,118 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
-import { Shield, Lock, Cloud, Globe, FileCheck, Calendar, ChevronRight, CheckCircle } from "lucide-react";
-import { solutions } from "@/lib/services-data";
-import { breadcrumbJsonLd, ogImageUrl } from "@/lib/json-ld";
+import {
+  CompareTable, ExposureCta, FaqSection, PageHero, PageJsonLd, PageLink, Section, pageMetadata,
+} from "@/components/page";
+import { collectionPageJsonLd } from "@/lib/json-ld";
 
-const OG = ogImageUrl({ title: "Security Solutions UAE & Egypt", subtitle: "Compliance · Ransomware Defense · Cloud Security · EASM · Zero Trust", category: "Solutions", color: "orange" });
+const path = "/solutions";
+const description =
+  "Start from your problem: ransomware, audit evidence, cloud security or unknown exposure. Find the service that fits, or get a free exposure report.";
 
-export const metadata: Metadata = {
-  title: { absolute: "Cybersecurity Solutions Dubai UAE — Compliance, Ransomware & Cloud Security | PurpleGuard" },
-  description:
-    "Outcome-focused security solutions for UAE, Egypt & KSA: compliance, ransomware defense, cloud security, EASM & zero trust. Book a consult.",
-  alternates: { canonical: "https://www.purpleguard.io/solutions" },
-  openGraph: {
-    title: "Cybersecurity Solutions UAE — PurpleGuard",
-    description: "Compliance, ransomware, cloud security & EASM solutions for UAE, Egypt & KSA.",
-    images: [{ url: OG, width: 1200, height: 630, alt: "PurpleGuard Cybersecurity Solutions" }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Security Solutions UAE & Egypt | PurpleGuard",
-      description: "Compliance, ransomware defense, cloud security & zero trust for UAE, Egypt & KSA.",
-      images: [OG],
-    },
-  };
+export const metadata = pageMetadata({
+  path,
+  title: "Cybersecurity Solutions by Problem | PurpleGuard",
+  description,
+  ogTitle: "Cybersecurity solutions",
+  ogSubtitle: "Start from the problem you have",
+  category: "Solutions",
+});
 
-const CALENDLY_LINK = "https://calendly.com/mmowafy-purpleguard/30min";
+const crumbs = [
+  { name: "Home", url: "/" },
+  { name: "Solutions", url: path },
+];
 
-const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  "compliance-audit-readiness": FileCheck,
-  "ransomware-defense": Shield,
-  "cloud-saas-security": Cloud,
-  "external-attack-surface-management": Globe,
-  "zero-trust-secure-remote-access": Lock,
-};
+const problems = [
+  { problem: "Ransomware could stop our business", helps: "Prevention, detection and recovery, planned together", href: "/solutions/ransomware-defense", name: "Ransomware protection" },
+  { problem: "An auditor or regulator wants evidence", helps: "Monitoring records and mapped test reports", href: "/solutions/compliance-audit-readiness", name: "Compliance and audit readiness" },
+  { problem: "Our work runs on Microsoft 365 and cloud apps", helps: "Protection for email, sign-ins, data and logs", href: "/solutions/cloud-saas-security", name: "Cloud and SaaS security" },
+  { problem: "Nobody watches our alerts at night", helps: "A security operations centre run as a monthly service", href: "/services/managed-soc", name: "Managed SOC" },
+  { problem: "Staff passwords may be for sale", helps: "Watching leaks, the dark web and Telegram", href: "/services/digital-risk-protection/dark-web-monitoring", name: "Dark web monitoring" },
+  { problem: "Fake sites or profiles use our name", helps: "Finding impersonation and requesting takedowns", href: "/services/digital-risk-protection/brand-protection", name: "Brand protection" },
+  { problem: "We don’t know what we expose to the internet", helps: "Monitoring of internet-facing assets", href: "/services/digital-risk-protection/attack-surface-management", name: "Attack surface management" },
+  { problem: "We need to know if someone could break in", helps: "Authorised testing by our in-house team", href: "/services/penetration-testing", name: "Penetration testing" },
+  { problem: "Remote staff still use an old VPN", helps: "Managed secure remote access", href: "/services/managed-infrastructure/sase-ztna", name: "Managed SASE and ZTNA" },
+  { problem: "We are a small office with no security team", helps: "A managed firewall and endpoint protection in one bundle", href: "/services/managed-infrastructure/small-office-security", name: "Small office security" },
+];
+
+const h3 = "text-xl font-semibold text-slate-900";
 
 export default function SolutionsPage() {
-  const breadcrumbSchema = breadcrumbJsonLd([
-    { name: "Home", url: "/" },
-    { name: "Solutions", url: "/solutions" },
-  ]);
   return (
-    <div className="min-h-screen bg-slate-50">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      {/* Hero */}
-      <section className="relative bg-gradient-to-br from-[#0b0a12] via-[#6633cc] to-[#0b0a12] overflow-hidden">
-        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")" }} />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
-          <div className="text-center max-w-4xl mx-auto">
-            <Badge className="bg-purple-500/20 text-purple-200 border-purple-400/40 mb-6">Outcome-Focused Security</Badge>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-              Security Solutions That Solve Real Problems
-            </h1>
-            <p className="text-xl text-slate-300 mb-8 leading-relaxed max-w-3xl mx-auto">
-              From compliance readiness to ransomware defense, PurpleGuard delivers tailored security solutions
-              that address your specific challenges and industry requirements.
-            </p>
-            <a href={CALENDLY_LINK} target="_blank" rel="noopener noreferrer">
-              <Button size="lg" className="bg-[#6633cc] hover:bg-[#6633cc]/90 text-white">
-                <Calendar className="h-5 w-5 mr-2" /> Book a Consultation
-              </Button>
-            </a>
-          </div>
-        </div>
-      </section>
+    <main>
+      <PageJsonLd
+        crumbs={crumbs}
+        data={[
+          collectionPageJsonLd({
+            name: "Cybersecurity solutions",
+            description,
+            url: path,
+            items: problems.map((p) => ({ name: p.name, url: p.href })),
+          }),
+        ]}
+      />
+      <PageHero crumbs={crumbs} eyebrow="Solutions" title="Cybersecurity solutions for the problem you have">
+        <p>
+          These cybersecurity solutions are sorted by problem, not by product. Find the sentence that sounds like you and
+          follow the link beside it. If none does, the free report is a good place to begin.
+        </p>
+      </PageHero>
 
-      {/* Solutions grid */}
-      <section className="py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Our Security Solutions</h2>
-            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-              Each solution combines PurpleGuard's Purple-X cybersecurity services and Managed-X infrastructure
-              to deliver comprehensive protection tailored to your specific needs.
-            </p>
-          </div>
-          <div className="space-y-8">
-            {solutions.map((solution, idx) => {
-              const Icon = iconMap[solution.id] ?? Shield;
-              return (
-                <Card key={solution.id} className="overflow-hidden border-0 shadow-lg hover:shadow-xl transition-all duration-300">
-                  <CardContent className="p-0">
-                    <div className={`flex flex-col lg:flex-row ${idx % 2 === 1 ? "lg:flex-row-reverse" : ""}`}>
-                      <div className={`lg:w-1/3 bg-gradient-to-br ${solution.color} p-8 lg:p-12 flex flex-col items-center justify-center text-white`}>
-                        <div className="w-20 h-20 rounded-2xl bg-white/20 flex items-center justify-center mb-4">
-                          <Icon className="h-10 w-10" />
-                        </div>
-                        <h3 className="text-2xl font-bold text-center mb-2">{solution.name}</h3>
-                        <p className="text-white/80 text-center text-sm">{solution.tagline}</p>
-                      </div>
-                      <div className="lg:w-2/3 p-8 lg:p-12 bg-white">
-                        <p className="text-slate-600 mb-6 leading-relaxed">{solution.description}</p>
-                        <div className="flex flex-wrap gap-2 mb-6">
-                          {solution.frameworks.map((fw) => (
-                            <Badge key={fw} variant="secondary" className={`${solution.bgColor} text-slate-700 border-0`}>
-                              <CheckCircle className="h-3 w-3 mr-1" />
-                              {fw}
-                            </Badge>
-                          ))}
-                        </div>
-                        <Link href={`/solutions/${solution.id}`}>
-                          <Button className={`bg-gradient-to-r ${solution.color} hover:opacity-90 text-white`}>
-                            Learn More <ChevronRight className="h-4 w-4 ml-2" />
-                          </Button>
-                        </Link>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <Section id="problems" title="What problem do you need to solve?" wide>
+        <CompareTable
+          caption="Problems, what helps and where to read more"
+          head={["Your problem", "What helps", "Where to go"]}
+          rows={problems.map((p) => [p.problem, p.helps, <PageLink key={p.href} href={p.href}>{p.name}</PageLink>])}
+        />
+      </Section>
 
-      {/* CTA */}
-      <section className="py-16 lg:py-24 bg-gradient-to-br from-[#0b0a12] via-[#6633cc] to-[#0b0a12]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Not sure which solution fits your needs?</h2>
-          <p className="text-lg text-purple-200 mb-8 max-w-2xl mx-auto">
-            Our security experts can help you identify the right combination of services to address your specific challenges and compliance requirements.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href={CALENDLY_LINK} target="_blank" rel="noopener noreferrer">
-              <Button size="lg" className="bg-[#6633cc] hover:bg-[#6633cc]/90 text-white min-w-[200px]">
-                <Calendar className="h-5 w-5 mr-2" /> Schedule a Call
-              </Button>
-            </a>
-            <Link href="/services">
-              <Button size="lg" variant="outline" className="border-white bg-white/20 text-white hover:bg-white/30 min-w-[200px]">
-                View All Services <ChevronRight className="h-5 w-5 ml-2" />
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-    </div>
+      <Section id="combined" title="Three problems that need more than one service" tone="tint">
+        <p>Most problems point to one service. These three combine several, so each has its own page.</p>
+        <h3 className={h3}>Ransomware</h3>
+        <p>
+          No single control covers it. Email, identity and patching reduce the ways in, detection shortens the time an
+          intruder goes unnoticed, and backups decide how you recover. Read about{" "}
+          <PageLink href="/solutions/ransomware-defense">ransomware protection and recovery</PageLink>.
+        </p>
+        <h3 className={h3}>Compliance and audits</h3>
+        <p>
+          An auditor may ask for logs, incident records and test results, which come from monitoring and testing together.
+          See <PageLink href="/solutions/compliance-audit-readiness">compliance and audit readiness</PageLink>.
+        </p>
+        <h3 className={h3}>Cloud and SaaS</h3>
+        <p>
+          Work in Microsoft 365 depends on email filtering, sign-in control, backup and someone reading the logs. See{" "}
+          <PageLink href="/solutions/cloud-saas-security">cloud and SaaS security</PageLink>.
+        </p>
+      </Section>
+
+      <Section id="not-sure" title="Not sure which one it is?">
+        <p>
+          Ask for the free external exposure report. It shows exposed services, leaked credentials, look-alike domains and
+          weak spots, using only your domain name. We then recommend where to start.
+        </p>
+        <p>
+          <PageLink href="/free-exposure-report">See what the free external exposure report covers</PageLink>.
+        </p>
+      </Section>
+
+      <FaqSection
+        items={[
+          {
+            question: "What are cybersecurity solutions?",
+            answer: <p>Services and tools combined to solve a defined security problem.</p>,
+          },
+          {
+            question: "What is the difference between your solutions and your services?",
+            answer: (
+              <p>
+                A solution starts from a problem and may combine services. A service is a single offer. Browse{" "}
+                <PageLink href="/services">all cybersecurity services</PageLink>.
+              </p>
+            ),
+          },
+        ]}
+      />
+      <ExposureCta />
+    </main>
   );
 }

@@ -3,12 +3,22 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Linkedin, Phone, Mail } from "lucide-react";
-import { CALENDLY_LINK } from "@/lib/services-data";
+import { markets, serviceGroups, type MenuItem } from "@/lib/site-menu";
 import CookiePreferencesLink from "./CookiePreferencesLink";
 
 const OFFICES = [
   { city: "Dubai", display: "+971 58 515 9666", tel: "+971585159666" },
   { city: "Cairo", display: "+20 101 229 0303", tel: "+201012290303" },
+];
+
+const COMPANY: MenuItem[] = [
+  { name: "Services", href: "/services" },
+  { name: "Solutions", href: "/solutions" },
+  { name: "Pricing", href: "/pricing" },
+  { name: "About", href: "/about" },
+  { name: "Contact", href: "/contact" },
+  { name: "Blog", href: "/blog" },
+  { name: "Events", href: "/events" },
 ];
 
 export default function Footer() {
@@ -35,7 +45,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-slate-400 mb-6 leading-relaxed">
-              PurpleGuard is a managed security services provider (MSSP) focused on SMEs and mid-market organizations. We deliver subscription-based, compliance-ready cybersecurity with 24/7 SOC monitoring and expert support.
+              PurpleGuard is a managed security services provider (MSSP) for organisations in the UAE, Egypt and Saudi Arabia. We run managed SOC, penetration testing, digital risk protection and managed security infrastructure.
             </p>
             <div className="space-y-3 mb-6">
               {OFFICES.map((office) => (
@@ -59,78 +69,54 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Purple X */}
           <div>
-            <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500 mb-6">Purple X</h4>
+            <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-slate-400 mb-6">Security services</h2>
             <ul className="space-y-3">
-              {[
-                { label: "PurpleVAPT", href: "/services/purple-x/purplevapt" },
-                { label: "PurpleSOC", href: "/services/purple-x/purplesoc" },
-                { label: "PurpleSentinel", href: "/services/purple-x/purplesentinel" },
-                { label: "PurpleSentry", href: "/services/purple-x/purplesentry" },
-                { label: "PurpleStrike", href: "/services/purple-x/purplestrike" },
-                { label: "PurpleConfig", href: "/services/purple-x/purpleconfig" },
-                { label: "PurpleReveal", href: "/services/purple-x/purplereveal" },
-              ].map((item) => (
-                <li key={item.label}>
-                  <Link href={item.href} className="text-slate-400 hover:text-white transition-colors">
-                    {item.label}
+              {[...serviceGroups.slice(0, 3).flatMap((group) => group.items)].map((item) => (
+                <li key={item.name}>
+                  <Link href={item.href} className="inline-flex min-h-6 items-center text-slate-400 hover:text-white transition-colors">
+                    {item.name}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Managed X */}
           <div>
-            <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500 mb-6">Managed X</h4>
+            <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-slate-400 mb-6">Managed infrastructure</h2>
             <ul className="space-y-3">
-              {[
-                { label: "Managed Endpoint", href: "/services/managed-x/managed-endpoint" },
-                { label: "Managed EDR", href: "/services/managed-x/managed-edr" },
-                { label: "Managed Identity", href: "/services/managed-x/managed-identity" },
-                { label: "Managed SASE", href: "/services/managed-x/managed-sase-ztna" },
-                { label: "Managed Firewall", href: "/services/managed-x/managed-firewall" },
-                { label: "Managed WAF", href: "/services/managed-x/managed-waf" },
-                { label: "Managed Email", href: "/services/managed-x/managed-email-security" },
-                { label: "Managed Backup", href: "/services/managed-x/managed-backup-bcdr" },
-              ].map((item) => (
-                <li key={item.label}>
-                  <Link href={item.href} className="text-slate-400 hover:text-white transition-colors">
-                    {item.label}
+              {serviceGroups[3].items.map((item) => (
+                <li key={item.name}>
+                  <Link href={item.href} className="inline-flex min-h-6 items-center text-slate-400 hover:text-white transition-colors">
+                    {item.name}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Company */}
           <div>
-            <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500 mb-6">Company</h4>
+            <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-slate-400 mb-6">Company</h2>
             <ul className="space-y-3 mb-8">
-              {[
-                { label: "Services", href: "/services" },
-                { label: "Solutions", href: "/solutions" },
-                { label: "Pricing", href: "/pricing" },
-                { label: "Resources", href: "/blog" },
-                { label: "Events", href: "/events" },
-                { label: "Contact", href: CALENDLY_LINK },
-                { label: "PurpleVAPT Calculator", href: "/services/purple-x/purplevapt/calculator" },
-                { label: "SOC Sizing Tool", href: "/services/purple-x/purplesoc/questionnaire" },
-              ].map((item) => (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    target={item.href.startsWith("http") ? "_blank" : undefined}
-                    rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="text-slate-400 hover:text-white transition-colors"
-                  >
-                    {item.label}
+              {COMPANY.map((item) => (
+                <li key={item.name}>
+                  <Link href={item.href} className="inline-flex min-h-6 items-center text-slate-400 hover:text-white transition-colors">
+                    {item.name}
                   </Link>
                 </li>
               ))}
             </ul>
-            <h4 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500 mb-4">Compliance & Trust</h4>
+            <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-slate-400 mb-6">Where we work</h2>
+            <ul className="space-y-3 mb-8">
+              {markets.map((item) => (
+                <li key={item.name}>
+                  <Link href={item.href} className="inline-flex min-h-6 items-center text-slate-400 hover:text-white transition-colors">
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-slate-400 mb-6">Legal</h2>
             <ul className="space-y-3">
               <li><Link href="/privacy" className="text-slate-400 hover:text-white transition-colors">Privacy Policy</Link></li>
               <li><Link href="/terms" className="text-slate-400 hover:text-white transition-colors">Terms of Service</Link></li>
@@ -152,7 +138,7 @@ export default function Footer() {
             </span>
           </p>
           <div className="flex items-center space-x-6 text-sm text-slate-400 mt-4 md:mt-0">
-            <span>CIS | NIST | ISO Aligned</span>
+            <span>Aligned to CIS, NIST and ISO 27001</span>
             <span>MITRE ATT&CK Operations</span>
           </div>
         </div>

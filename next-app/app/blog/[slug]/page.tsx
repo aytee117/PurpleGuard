@@ -154,6 +154,9 @@ export default async function BlogPostPage({
               <div className="flex items-center gap-2">
                 <CalendarDays className="h-4 w-4 text-slate-400" />
                 <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                {post.updatedAt && post.updatedAt !== post.publishedAt && (
+                  <span>Updated <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time></span>
+                )}
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="h-4 w-4 text-slate-400" />

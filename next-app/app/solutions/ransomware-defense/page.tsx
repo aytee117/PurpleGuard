@@ -1,208 +1,195 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Shield, ChevronRight, Calendar, ArrowLeft, AlertTriangle, Eye, Database, Settings, Lock, Zap, CheckCircle } from "lucide-react";
-import { faqJsonLd, breadcrumbJsonLd, ogImageUrl } from "@/lib/json-ld";
+import {
+  BulletList, ExposureCta, FaqSection, PageHero, PageJsonLd, PageLink, Section, SourceLink, StepList, pageMetadata,
+} from "@/components/page";
+import { serviceJsonLd } from "@/lib/json-ld";
 
-const OG = ogImageUrl({ title: "Ransomware Defense — UAE & Egypt", subtitle: "Prevention · Detection · Containment · Recovery Across All Layers", category: "Solutions", color: "red" });
+const path = "/solutions/ransomware-defense";
+const description =
+  "Reduce the ways in, detect early, contain and recover from backups. How our services work together against ransomware.";
 
-export const metadata: Metadata = {
-  title: { absolute: "Ransomware Defense Dubai UAE — Prevention, Detection & Recovery | PurpleGuard" },
-  description:
-    "Ransomware defense for UAE, Egypt & KSA: layered prevention, real-time detection, automated containment & rapid recovery. Book a free review.",
-  alternates: { canonical: "https://www.purpleguard.io/solutions/ransomware-defense" },
-  openGraph: {
-    title: "Ransomware Defense UAE — PurpleGuard",
-    description: "Layered ransomware prevention, detection, containment & recovery for UAE, Egypt & KSA.",
-    images: [{ url: OG, width: 1200, height: 630, alt: "Ransomware Defense UAE" }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Ransomware Defense UAE & Egypt | PurpleGuard",
-      description: "Full ransomware prevention, detection & recovery for UAE, Egypt & KSA.",
-      images: [OG],
-    },
-  };
+export const metadata = pageMetadata({
+  path,
+  title: "Ransomware Protection Services and Recovery | PurpleGuard",
+  description,
+  ogTitle: "Ransomware protection services",
+  ogSubtitle: "Prevent, detect and recover",
+  category: "Solutions",
+});
 
-const CALENDLY_LINK = "https://calendly.com/mmowafy-purpleguard/30min";
-
-const ransomwareFaqs = [
-  { question: "How does PurpleGuard protect against ransomware?", answer: "PurpleGuard provides a layered ransomware defense: endpoint detection and response (EDR) to block and contain execution; network detection (NDR) to identify lateral movement; identity protection to stop credential-based access; immutable backup to guarantee recovery; and 24/7 SOC monitoring to catch early-stage indicators before encryption begins." },
-  { question: "What happens if ransomware gets through — can we recover?", answer: "Yes. PurpleGuard's defense includes air-gapped, immutable backup management so you always have a clean, recent restore point. In the event of a ransomware incident, our SOC team isolates affected systems, preserves forensic evidence, and guides recovery — reducing downtime from weeks to hours." },
-  { question: "Does ransomware defense meet NCA ECC or EG-CERT incident response requirements?", answer: "Yes. Our incident response procedures are aligned with NCA ECC incident management controls, EG-CERT best practices, and UAE TDRA guidelines. We maintain a documented IR plan and provide post-incident reports in the format required by regulators." },
-  { question: "How quickly can ransomware be contained?", answer: "Our SOC monitors for ransomware indicators 24/7 with automated isolation playbooks. In most cases, containment of an active ransomware event is achieved within minutes of detection — before encryption spreads beyond the initially compromised host." },
+const crumbs = [
+  { name: "Home", url: "/" },
+  { name: "Solutions", url: "/solutions" },
+  { name: "Ransomware defense", url: path },
 ];
 
+const CISA = "https://www.cisa.gov/stopransomware/ransomware-guide";
+const h3 = "text-xl font-semibold text-slate-900";
+const tel = "inline-flex min-h-11 items-center font-medium text-[#6633cc] underline underline-offset-4";
+const attack = (id: string) => (
+  <SourceLink href={`https://attack.mitre.org/techniques/${id.replace(".", "/")}/`}>{id}</SourceLink>
+);
+
 export default function RansomwareDefensePage() {
-  const faqSchema = faqJsonLd(ransomwareFaqs);
+  return (
+    <main>
+      <PageJsonLd
+        crumbs={crumbs}
+        data={[serviceJsonLd({ name: "Ransomware protection", description, url: path, category: "Ransomware protection" })]}
+      />
+      <PageHero crumbs={crumbs} eyebrow="Ransomware" title="Ransomware protection services">
+        <p>
+          Our ransomware protection services combine controls that reduce the ways in, detection that spots an intruder,
+          containment and backups for recovery. Nobody can promise that you will not be hit. What you can do is make an attack
+          harder to start and easier to survive.
+        </p>
+        <p>
+          Our dark web monitoring counted 50 Egyptian organisations posted on ransomware and leak sites from January to
+          November 2026. More context is in the <PageLink href="/reports/egypt-threat-report-2026">Egypt 2026 threat report</PageLink>.
+        </p>
+      </PageHero>
 
-  const breadcrumbSchema = breadcrumbJsonLd([
-      { name: "Home", url: "/" },
-      { name: "Solutions", url: "/solutions" },
-      { name: "Ransomware Defense", url: "/solutions/ransomware-defense" },
-    ]);
-    return (
-      <div className="min-h-screen bg-slate-50">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <section className="relative bg-gradient-to-br from-red-900 via-orange-800 to-red-900 overflow-hidden">
-        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")" }} />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-          <Link href="/solutions">
-            <Button variant="ghost" className="text-slate-300 hover:text-white mb-6">
-              <ArrowLeft className="h-4 w-4 mr-2" /> Back to Solutions
-            </Button>
-          </Link>
-          <div className="max-w-4xl">
-            <Badge className="bg-red-500/20 text-red-300 border-red-400/30 mb-6">Security Solution</Badge>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">Ransomware Defense</h1>
-            <p className="text-2xl text-red-300 font-semibold mb-6">Stop ransomware before it stops your business.</p>
-            <p className="text-xl text-slate-300 mb-8 leading-relaxed">
-              PurpleGuard delivers layered, ransomware-focused defense that prevents attacks, detects malicious behavior early, and enables rapid containment and recovery.
-            </p>
-            <div className="flex flex-wrap gap-2 mb-8">
-              {["Prevention", "Detection", "Response", "Recovery"].map((fw) => (
-                <Badge key={fw} className="bg-white/10 text-white border-white/20 text-sm py-1">{fw}</Badge>
-              ))}
-            </div>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a href={CALENDLY_LINK} target="_blank" rel="noopener noreferrer">
-                <Button size="lg" className="bg-[#6633cc] hover:bg-[#6633cc]/90 text-white">
-                  <Calendar className="h-5 w-5 mr-2" /> Assess Your Ransomware Risk
-                </Button>
-              </a>
-              <Link href="/solutions">
-                <Button size="lg" variant="outline" className="border-white bg-white/20 text-white hover:bg-white/30">
-                  View All Solutions <ChevronRight className="h-5 w-5 ml-2" />
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Section id="how-it-unfolds" title="How a ransomware attack unfolds">
+        <p>
+          The <SourceLink href={CISA}>CISA #StopRansomware Guide</SourceLink> describes ransomware as malware that encrypts files
+          so that they and the systems relying on them cannot be used, often with data theft and a threat to publish it.
+        </p>
+        <StepList
+          steps={[
+            { title: "A way in", text: <p>Weaknesses in internet-facing systems, compromised credentials or phishing. A stolen login works like any valid account (MITRE ATT&amp;CK {attack("T1078")}).</p> },
+            { title: "Spread", text: <p>The intruder moves to more systems and accounts.</p> },
+            { title: "Data theft", text: <p>Copies of data are taken, to be used as pressure.</p> },
+            { title: "Encryption", text: <p>Data is encrypted ({attack("T1486")}), and recovery features may be disabled first ({attack("T1490")}).</p> },
+            { title: "Extortion", text: <p>A demand for payment, often with a threat to publish.</p> },
+          ]}
+        />
+      </Section>
 
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">The Challenge</h2>
-            <p className="text-lg text-slate-600 leading-relaxed">
-              Ransomware attacks have become more sophisticated, targeted, and destructive. Modern ransomware operators conduct multi-stage attacks — stealing credentials, establishing persistence, moving laterally across networks, exfiltrating data, and then encrypting systems. A successful attack can paralyze operations and cost millions in recovery.
-            </p>
-          </div>
-        </div>
-      </section>
+      <Section id="reduce" title="Ransomware protection: reduce the ways in" tone="tint">
+        <p>Before an attack, ransomware protection is mostly about closing the routes in.</p>
+        <h3 className={h3}>Email</h3>
+        <p>
+          Phishing is one route in. A gateway and impersonation detection filter hostile messages. See{" "}
+          <PageLink href="/services/managed-infrastructure/email-security">email security</PageLink>.
+        </p>
+        <h3 className={h3}>Sign-ins</h3>
+        <p>
+          Multi-factor sign-in and conditional access make a stolen password less useful. See{" "}
+          <PageLink href="/services/managed-infrastructure/identity-access-management">identity and access management</PageLink>.
+        </p>
+        <h3 className={h3}>Exposed systems</h3>
+        <p>
+          Know what is reachable from outside with{" "}
+          <PageLink href="/services/digital-risk-protection/attack-surface-management">attack surface management</PageLink>, and
+          test whether it can be broken into with <PageLink href="/services/penetration-testing">penetration testing</PageLink>.
+        </p>
+        <h3 className={h3}>Leaked passwords</h3>
+        <p>
+          Reset them when they surface. Our{" "}
+          <PageLink href="/services/digital-risk-protection/dark-web-monitoring">dark web monitoring service</PageLink> watches
+          for them.
+        </p>
+        <h3 className={h3}>Patching</h3>
+        <p>
+          Unpatched software gives attackers a way in. See{" "}
+          <PageLink href="/services/managed-infrastructure/endpoint-management">endpoint management</PageLink>.
+        </p>
+      </Section>
 
-      <section className="py-16 lg:py-24 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Layered Ransomware Defense</h2>
-            <p className="text-lg text-slate-600 max-w-2xl mx-auto">PurpleGuard combines multiple services across the attack chain to stop ransomware at every stage</p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { title: "Prevention", description: "Reduce the attack surface through vulnerability management, endpoint hardening, and email security to stop initial access.", icon: Shield, color: "from-red-500 to-orange-600" },
-              { title: "Early Detection", description: "Behavioral endpoint and network detection to identify ransomware precursors — credential abuse, lateral movement, and data staging.", icon: Eye, color: "from-orange-500 to-red-600" },
-              { title: "Rapid Containment", description: "Automated endpoint isolation and SOC-coordinated response to contain threats before encryption begins.", icon: AlertTriangle, color: "from-red-600 to-orange-700" },
-              { title: "Identity Protection", description: "MFA enforcement and conditional access to prevent credential-based lateral movement — a key ransomware tactic.", icon: Lock, color: "from-orange-600 to-red-700" },
-              { title: "Configuration Hardening", description: "CIS benchmark enforcement to remove misconfigurations that ransomware operators exploit.", icon: Settings, color: "from-red-500 to-orange-600" },
-              { title: "Resilient Recovery", description: "Immutable backups and tested recovery procedures to restore operations quickly when prevention fails.", icon: Database, color: "from-orange-500 to-red-600" },
-            ].map((card) => (
-              <Card key={card.title} className="border-0 shadow-lg hover:shadow-xl transition-shadow">
-                <CardHeader>
-                  <div className={`w-12 h-12 rounded-lg bg-gradient-to-r ${card.color} flex items-center justify-center mb-4`}>
-                    <card.icon className="h-6 w-6 text-white" />
-                  </div>
-                  <CardTitle className="text-xl text-slate-900">{card.title}</CardTitle>
-                </CardHeader>
-                <CardContent><p className="text-slate-600">{card.description}</p></CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Section id="detect" title="Ransomware defense: detect and contain early">
+        <p>
+          The second layer of ransomware defense is about who notices and who acts.{" "}
+          <PageLink href="/services/managed-soc/managed-edr">Managed EDR on CrowdStrike Falcon</PageLink> is run by PurpleGuard
+          analysts and backed by a global 24/7 MDR team. It can contain a threat by isolating the device. On critical servers,
+          you approve the action first.
+        </p>
+        <p>
+          Our <PageLink href="/services/managed-soc">managed SOC</PageLink> correlates logs from firewalls, identity, servers,
+          Microsoft 365 and endpoints, so that separate signals show as one incident. How we respond depends on the package:
+        </p>
+        <BulletList
+          items={[
+            "Comply: guidance on what to do",
+            "Detect: response after you approve it",
+            "Sentinel: pre-authorised response, with incident-response hours included",
+          ]}
+        />
+        <p>
+          Compare the <PageLink href="/services/managed-soc#packages">SOC packages</PageLink>.
+        </p>
+      </Section>
 
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-8 text-center">Services Used in This Solution</h2>
-          <div className="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
-            {[
-              { name: "Managed EDR", description: "Ransomware detection and automated containment", path: "/services/managed-x/managed-edr" },
-              { name: "PurpleSentinel (MDR)", description: "Cross-domain threat hunting and response", path: "/services/purple-x/purplesentinel" },
-              { name: "Managed Backup & BCDR", description: "Immutable backup and fast recovery", path: "/services/managed-x/managed-backup-bcdr" },
-              { name: "Managed Email Security", description: "Block phishing — the #1 ransomware entry point", path: "/services/managed-x/managed-email-security" },
-              { name: "PurpleConfig", description: "Harden systems against ransomware exploitation", path: "/services/purple-x/purpleconfig" },
-              { name: "Managed Identity", description: "Stop credential abuse and lateral movement", path: "/services/managed-x/managed-identity" },
-            ].map((service) => (
-              <Link key={service.name} href={service.path}>
-                <Card className="border-0 shadow-md hover:shadow-lg transition-shadow cursor-pointer">
-                  <CardContent className="p-4 flex items-center justify-between">
-                    <div>
-                      <div className="font-semibold text-slate-900">{service.name}</div>
-                      <div className="text-slate-600 text-sm">{service.description}</div>
-                    </div>
-                    <ChevronRight className="h-5 w-5 text-red-600" />
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Section id="recover" title="Recover: backups that survive the attack" tone="tint">
+        <p>
+          A backup helps only if the attacker cannot reach it and you know it restores. The{" "}
+          <SourceLink href={CISA}>CISA guide</SourceLink> calls for offline, encrypted backups that are tested regularly.
+        </p>
+        <p>
+          Our <PageLink href="/services/managed-infrastructure/backup-disaster-recovery">backup and disaster recovery</PageLink>{" "}
+          work covers 3-2-1 backup with immutable and offsite copies, bare-metal restore and recovery drills. In a workshop we
+          agree with you the targets for how quickly systems return (RTO) and how much recent data you can afford to lose (RPO).
+        </p>
+      </Section>
 
-      {/* Geo-Regulatory Context */}
-        <section className="py-12 bg-slate-50 border-t border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6 text-center">Serving UAE, Egypt &amp; Saudi Arabia</h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-white rounded-xl p-6 border border-slate-200">
-                <div className="font-semibold text-slate-900 mb-2">United Arab Emirates</div>
-                <p className="text-slate-600 text-sm leading-relaxed">In the UAE, ransomware defense supports UAE TDRA incident response requirements and UAE Cyber Security Council resilience mandates for Dubai organisations.</p>
-              </div>
-              <div className="bg-white rounded-xl p-6 border border-slate-200">
-                <div className="font-semibold text-slate-900 mb-2">Saudi Arabia</div>
-                <p className="text-slate-600 text-sm leading-relaxed">In Saudi Arabia, ransomware defense aligns with NCA ECC 1-1:2018 malware protection controls and SAMA Cyber Security Framework incident response requirements.</p>
-              </div>
-              <div className="bg-white rounded-xl p-6 border border-slate-200">
-                <div className="font-semibold text-slate-900 mb-2">Egypt</div>
-                <p className="text-slate-600 text-sm leading-relaxed">For Egyptian organisations, ransomware defense meets EG-CERT incident response guidelines and NTRA resilience requirements for critical infrastructure sectors.</p>
-              </div>
-            </div>
-          </div>
-        </section>
+      <Section id="if-hit" title="What to do if you are hit">
+        <StepList
+          steps={[
+            { title: "Identify and isolate", text: <p>Find the affected systems and disconnect them.</p> },
+            { title: "Coordinate on a separate channel", text: <p>Use the phone, as the attacker may be reading your email.</p> },
+            { title: "Restore by priority", text: <p>Rebuild from offline backups, most critical services first.</p> },
+          ]}
+        />
+        <p>
+          These steps follow the <SourceLink href={CISA}>CISA response checklist</SourceLink>. Expect recovery to take time: the
+          UK National Cyber Security Centre says that where recovery is possible,{" "}
+          <SourceLink href="https://www.ncsc.gov.uk/guidance/mitigating-malware-and-ransomware-attacks">it can take several weeks</SourceLink>.
+        </p>
+        <p>
+          To contact us: Dubai <a href="tel:+971585159666" className={tel}>+971 58 515 9666</a>, Cairo{" "}
+          <a href="tel:+201012290303" className={tel}>+20 101 229 0303</a>.
+        </p>
+      </Section>
 
-        {/* FAQ */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
-          <div className="space-y-6">
-            {ransomwareFaqs.map((faq) => (
-              <div key={faq.question} className="border border-slate-200 rounded-xl p-6">
-                <h3 className="font-bold text-slate-900 mb-3">{faq.question}</h3>
-                <p className="text-slate-600 leading-relaxed">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 lg:py-24 bg-gradient-to-br from-red-900 via-orange-800 to-red-900">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Don't wait until ransomware hits to plan your defense.</h2>
-          <p className="text-xl text-slate-300 mb-8">PurpleGuard builds layered ransomware resilience across every attack surface.</p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <a href={CALENDLY_LINK} target="_blank" rel="noopener noreferrer">
-              <Button size="lg" className="bg-[#6633cc] hover:bg-[#6633cc]/90 text-white">
-                <Calendar className="h-5 w-5 mr-2" /> Assess Your Ransomware Risk
-              </Button>
-            </a>
-            <a href="mailto:hello@purpleguard.io?subject=Ransomware Defense Inquiry">
-              <Button size="lg" variant="outline" className="border-white bg-white/20 text-white hover:bg-white/30">Contact Sales</Button>
-            </a>
-          </div>
-        </div>
-      </section>
-    </div>
+      <FaqSection
+        items={[
+          {
+            question: "What is ransomware protection?",
+            answer: <p>The controls, monitoring and backups that lower the chance of an attack and limit the damage if one happens.</p>,
+          },
+          {
+            question: "Can you guarantee we won’t be hit?",
+            answer: <p>No.</p>,
+          },
+          {
+            question: "Who do we contact during an attack?",
+            answer: <p>Your security provider or SOC, the responsible authorities in your country and your insurer.</p>,
+          },
+          {
+            question: "Should we pay?",
+            answer: (
+              <p>
+                The UK National Cyber Security Centre{" "}
+                <SourceLink href="https://www.ncsc.gov.uk/ransomware/home">does not encourage, endorse or condone paying</SourceLink>,
+                and notes that paying gives no guarantee of getting access back.
+              </p>
+            ),
+          },
+          {
+            question: "Is antivirus enough?",
+            answer: (
+              <p>
+                Not on its own: signature-based tools can miss new attacks. That is the case for{" "}
+                <PageLink href="/services/managed-soc/managed-edr">managed EDR</PageLink>.
+              </p>
+            ),
+          },
+        ]}
+      />
+      <ExposureCta title="Find the open doors first">
+        <p>
+          The free external exposure report needs only a domain name and shows exposed services, leaked credentials,
+          look-alike domains and weak spots. We present it in a 30-minute meeting with a plan recommendation, with no commitment.
+        </p>
+      </ExposureCta>
+    </main>
   );
 }

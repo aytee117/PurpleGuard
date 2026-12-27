@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     template: "%s | PurpleGuard",
   },
   description:
-    "PurpleGuard is a managed security services provider (MSSP) delivering 24/7 SOC, MDR, VAPT, and managed infrastructure for SMEs and mid-market organisations in UAE, Egypt, and KSA. Subscription-based. Compliance-ready.",
+    "Managed SOC, penetration testing, digital risk protection and managed security infrastructure for organisations in the UAE, Egypt and Saudi Arabia.",
   metadataBase: new URL("https://www.purpleguard.io"),
   openGraph: {
     type: "website",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     siteName: "PurpleGuard",
     title: "PurpleGuard — Managed Security Services UAE & Egypt | MSSP",
     description:
-      "24/7 SOC, MDR, VAPT, and managed infrastructure for SMEs in UAE, Egypt, and KSA. Subscription-based. Compliance-ready.",
+      "Managed SOC, penetration testing, digital risk protection and managed security infrastructure for the UAE, Egypt and Saudi Arabia.",
     images: [
       {
         url: OG_IMAGE,
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "PurpleGuard — Managed Security Services UAE & Egypt",
     description:
-      "Subscription-based managed cybersecurity for SMEs in UAE, Egypt, and KSA.",
+      "Managed security services for the UAE, Egypt and Saudi Arabia.",
     images: [OG_IMAGE],
   },
 };
