@@ -156,7 +156,7 @@ export default function HomePage() {
 
       <ExposureCta title="Start with what an attacker can see">
         <p>
-          Give us your domain name and we show you what is visible from the internet. The report is free and commits you
+          Give us your domain name and we show you what is visible from the internet: leaked credentials, look-alike domains, exposed systems and weak settings, with how to fix them. The report is free and commits you
           to nothing.
         </p>
         <p className="mt-3">

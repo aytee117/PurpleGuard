@@ -87,8 +87,8 @@ export default function SolutionsPage() {
 
       <Section id="not-sure" title="Not sure which one it is?">
         <p>
-          Ask for the free external exposure report. It shows exposed services, leaked credentials, look-alike domains and
-          weak spots, using only your domain name. We then recommend where to start.
+          Ask for the free external exposure report. It checks for leaked credentials, look-alike domains, exposed
+          systems and weak settings, using only your domain name. We then recommend where to start.
         </p>
         <p>
           <PageLink href="/free-exposure-report">See what the free external exposure report covers</PageLink>.

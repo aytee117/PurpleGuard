@@ -161,7 +161,12 @@ export default function EmailSecurityPage() {
           },
         ]}
       />
-      <ExposureCta />
+      <ExposureCta title="Check your email settings from outside">
+        <p>
+          The free external exposure report checks your SPF, DKIM and DMARC records and your mail server settings, looks for
+          domains that resemble yours, and shows how to fix what it finds. It needs only a domain name, with no commitment.
+        </p>
+      </ExposureCta>
     </main>
   );
 }

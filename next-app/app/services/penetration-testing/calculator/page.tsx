@@ -73,8 +73,8 @@ export default function CalculatorPage() {
 
       <ExposureCta title="Not sure of your scope yet?">
         <p>
-          The free external exposure report shows what is visible from the internet, which is a good
-          place to start a scope. There is no commitment.
+          The free external exposure report lists the subdomains and open services found from your domain name, which is a
+          good place to start a scope. There is no commitment.
         </p>
       </ExposureCta>
     </main>

@@ -180,8 +180,9 @@ export default function DigitalRiskProtectionPage() {
       />
       <ExposureCta title="Pick a starting point">
         <p>
-          The free external exposure report needs only a domain name, carries no commitment and is shown to you in a 30-minute
-          meeting, followed by a plan recommendation.
+          The free external exposure report needs only a domain name. It shows leaked credentials, dark web exposure,
+          look-alike domains and exposed systems, rated by severity. We go through it in a 30-minute meeting and recommend
+          a plan, with no commitment.
         </p>
       </ExposureCta>
     </main>

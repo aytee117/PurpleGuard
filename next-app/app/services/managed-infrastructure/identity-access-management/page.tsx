@@ -145,7 +145,12 @@ export default function IdentityAccessManagementPage() {
           },
         ]}
       />
-      <ExposureCta />
+      <ExposureCta title="See which logins have already leaked">
+        <p>
+          The free external exposure report shows work accounts found in leaked collections and logins captured by
+          password-stealing malware, with passwords masked. It needs only a domain name, with no commitment.
+        </p>
+      </ExposureCta>
     </main>
   );
 }

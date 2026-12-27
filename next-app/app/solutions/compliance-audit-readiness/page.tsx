@@ -198,8 +198,8 @@ export default function ComplianceAuditReadinessPage() {
       />
       <ExposureCta>
         <p>
-          The free external exposure report shows what is visible from the internet, from a domain name alone, in a 30-minute
-          meeting with a plan recommendation. It is not a compliance check.
+          The free external exposure report shows what is visible from the internet: leaked credentials, exposed systems, and
+          email, DNS, certificate and website settings. We go through it in a 30-minute meeting. It is not a compliance check.
         </p>
       </ExposureCta>
     </main>

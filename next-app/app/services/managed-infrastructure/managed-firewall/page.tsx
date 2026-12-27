@@ -150,7 +150,12 @@ export default function ManagedFirewallPage() {
           },
         ]}
       />
-      <ExposureCta />
+      <ExposureCta title="See which ports answer from the internet">
+        <p>
+          The free external exposure report lists the open ports and services found for your domain, and shows what to close or
+          restrict. It needs only a domain name, with no commitment.
+        </p>
+      </ExposureCta>
     </main>
   );
 }

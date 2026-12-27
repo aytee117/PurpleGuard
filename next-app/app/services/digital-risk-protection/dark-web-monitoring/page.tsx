@@ -130,7 +130,8 @@ export default function DarkWebMonitoringPage() {
 
       <Section id="monitoring-or-scan" title="Dark web monitoring or a free scan?">
         <p>
-          The free external exposure report is a one-off outside view, and it needs only a domain name. Sentry Watch is
+          The free external exposure report is a one-off outside view, and it needs only a domain name. It includes a dark
+          web scan for leaked credentials and stolen logins linked to that domain. Sentry Watch is
           ongoing: it keeps looking, and an analyst triages what turns up. Take the report to see where you stand today, and
           Watch if you want to hear about what appears later.
         </p>
@@ -173,8 +174,9 @@ export default function DarkWebMonitoringPage() {
       />
       <ExposureCta title="See what is already out there">
         <p>
-          The free external exposure report needs only a domain name. We show it to you in a 30-minute meeting and recommend a
-          plan, with no commitment.
+          The free external exposure report shows work accounts found in leaked collections, logins captured by
+          password-stealing malware and stolen data that refers to your domain, with passwords masked. It needs only a domain
+          name. We go through it in a 30-minute meeting and recommend a plan, with no commitment.
         </p>
       </ExposureCta>
     </main>

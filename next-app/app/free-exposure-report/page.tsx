@@ -9,7 +9,7 @@ import { CALENDLY_LINK } from "@/lib/services-data";
 
 const PATH = "/free-exposure-report";
 const DESCRIPTION =
-  "We check exposed services, leaked credentials, look-alike domains and weak spots. You need only a domain name. Free, with no commitment.";
+  "Leaked credentials, look-alike domains, exposed systems, email and website weak spots, with a score and fixes. You need only a domain name. Free.";
 
 export const metadata = pageMetadata({
   path: PATH,
@@ -67,28 +67,59 @@ export default function FreeExposureReportPage() {
         </div>
       </header>
 
-      <Section title="What the free exposure report shows">
-        <p>The free exposure report covers four kinds of finding.</p>
-        <BulletList
-          items={[
-            <><strong>Exposed services.</strong> Systems that answer from the internet give an attacker somewhere to try a password or a known flaw.</>,
-            <><strong>Leaked credentials.</strong> A working username and password lets an attacker sign in as one of your people.</>,
-            <><strong>Look-alike domains.</strong> A domain that resembles yours can be used to send convincing email or to copy your login page.</>,
-            <><strong>Weak spots.</strong> Anything visible from outside that makes the first step of an attack easier.</>,
+      <Section title="What the free exposure report shows" wide>
+        <p>
+          The report checks nine areas from outside your network. Each check either passes or becomes a finding, and an
+          analyst reviews the results before we show them to you.
+        </p>
+        <CompareTable
+          caption="What the free exposure report checks"
+          head={["Area", "What we check", "Why it matters"]}
+          rows={[
+            ["Leaked credentials", "Work email addresses that appear with passwords in leaked collections, and logins captured by password-stealing malware", "A working username and password lets an attacker sign in as one of your people"],
+            ["Dark web exposure", "Stolen login data that refers to your domain on underground forums and marketplaces", "It shows that access to your company may already be changing hands"],
+            ["Look-alike domains", "Registered domains that resemble yours, and whether they are set up for email", "They can be used to send convincing email or to copy your login page"],
+            ["Internet-facing systems", "Subdomains, open ports, admin pages and public cloud storage that match your name", "Each one gives an attacker somewhere to try a password or a known flaw"],
+            ["Known vulnerabilities", "Software versions visible from outside, compared with published vulnerabilities and those known to be exploited", "Old software with a public flaw is an easy first step"],
+            ["Email security", "SPF, DKIM and DMARC records, and mail server settings", "Weak settings make it easier to send email in your name"],
+            ["Domain and DNS", "Domain lock, expiry date, DNSSEC and certificate authority records", "Whoever controls your domain controls your website and email"],
+            ["Certificates and encryption", "Certificate validity, certificate chain and TLS settings", "Mistakes here break connections or weaken their protection"],
+            ["Website security", "Security headers, and software details your site gives away", "Missing headers leave visitors open to attacks in the browser"],
           ]}
         />
         <p>
           <PageLink href="/services/digital-risk-protection/dark-web-monitoring">Dark web monitoring</PageLink> is the
-          ongoing service that keeps watching for the second of these.
+          ongoing service that keeps watching for the first two.
         </p>
       </Section>
 
-      <Section title="What your external attack surface looks like to an attacker" tone="tint">
+      <Section title="What you see in the report" tone="tint">
+        <BulletList
+          items={[
+            <><strong>A score out of 100.</strong> One number and a risk rating for what is visible from outside, with a breakdown by area.</>,
+            <><strong>Findings in order of severity.</strong> From critical down to information only, so you know where to start.</>,
+            <><strong>An explanation of each finding.</strong> What it is, what we saw on your domain and what it could lead to.</>,
+            <><strong>Steps to fix it.</strong> Practical actions, such as resetting an account, changing a DNS record or updating software.</>,
+            <><strong>What passed.</strong> The checks that found nothing wrong, so you can see what is already in order.</>,
+          ]}
+        />
+      </Section>
+
+      <Section title="What your external attack surface looks like to an attacker">
         <p>
-          An attacker starts with what is public. In a free external attack surface report we look at the services your
-          organisation exposes to the internet and the weak spots visible on them. No access to your network and no
-          installation are needed.
+          An attacker starts with what is public. Our free external attack surface report starts from the same place:
+          your domain name, and the systems that can be found from it. We do not log in to anything and we do not exploit
+          anything. No access to your network and no installation are needed.
         </p>
+        <p>That outside view has limits, and we would rather you knew them:</p>
+        <BulletList
+          items={[
+            <><strong>It describes one moment.</strong> Systems change and new leaks appear, so a later report can differ.</>,
+            <><strong>A vulnerability match is a lead.</strong> It rests on the software version we can see. Your team confirms whether the flaw is really there.</>,
+            <><strong>Dark web data comes from other sources.</strong> We cannot verify every record, so treat it as something to check.</>,
+            <><strong>Some systems stay hidden.</strong> If your site sits behind a content delivery network, we see the network and not the server behind it.</>,
+          ]}
+        />
         <p>
           Two things are outside this report. Watching your internet-facing assets over time is part of PurpleSentry
           Protect, our{" "}
@@ -98,30 +129,31 @@ export default function FreeExposureReportPage() {
         </p>
       </Section>
 
-      <Section title="How the exposure assessment works">
+      <Section title="How the exposure assessment works" tone="tint">
         <p>An external exposure assessment from us runs in four steps.</p>
         <StepList steps={NEXT_STEPS} />
       </Section>
 
-      <Section title="Is this a website security checker?" tone="tint" wide>
+      <Section title="Is this a website security checker?" wide>
         <p>
-          No. A website security checker looks at one site and answers on screen. This report looks at your company and
-          is read by a person before you see it.
+          No. A website security checker looks at one site and answers on screen. Your website is one of nine areas in this
+          report, and an analyst reviews the results before you see them.
         </p>
         <CompareTable
           caption="Our exposure report compared with free online checks"
           head={["Question", "Our exposure report", "Free online checks"]}
           rows={[
-            ["What is looked at", "Your company, from your domain", "Usually one website or one email address"],
-            ["What you see", "Current findings for your organisation", "Often old breaches that are already public"],
-            ["Who reads the results", "An analyst", "Nobody triages them for you"],
+            ["What is looked at", "Your domain and what can be found from it", "Usually one website or one email address"],
+            ["What you see", "Findings across nine areas, rated by severity", "Often old breaches that are already public"],
+            ["Who reviews the results", "An analyst", "Nobody triages them for you"],
+            ["What to do about it", "Steps to fix each finding", "Usually left to you"],
             ["How you receive them", "Explained in a meeting", "A screen or a list"],
           ]}
         />
       </Section>
 
       <Section title="What you can do with the findings">
-        <p>Each finding points to one of three jobs, and you choose who does it.</p>
+        <p>Your team can work through the fixes without us. If you want help, a finding points to one of three jobs.</p>
         <BulletList
           items={[
             <><strong>Watch it.</strong> PurpleSentry keeps looking outside your network for new leaks and imitations.</>,
@@ -142,6 +174,14 @@ export default function FreeExposureReportPage() {
           {
             question: "Will you send leaked passwords by email?",
             answer: <p>No. We show findings in the meeting, with passwords masked.</p>,
+          },
+          {
+            question: "Is the report a penetration test?",
+            answer: <p>No. It records what is visible from outside and exploits nothing. A penetration test tries to use the weaknesses, with your authorisation.</p>,
+          },
+          {
+            question: "Does a good score mean we are secure?",
+            answer: <p>No. The score covers only what can be seen from the internet on the day of the check. It says nothing about your internal network.</p>,
           },
           {
             question: "Can I ask for a report on another company?",

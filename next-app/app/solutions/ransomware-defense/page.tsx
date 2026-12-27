@@ -186,8 +186,9 @@ export default function RansomwareDefensePage() {
       />
       <ExposureCta title="Find the open doors first">
         <p>
-          The free external exposure report needs only a domain name and shows exposed services, leaked credentials,
-          look-alike domains and weak spots. We present it in a 30-minute meeting with a plan recommendation, with no commitment.
+          The free external exposure report needs only a domain name. It shows leaked and stolen logins, exposed systems and
+          possible known vulnerabilities, rated by severity, with steps to fix them. We go through it in a 30-minute meeting
+          and recommend a plan, with no commitment.
         </p>
       </ExposureCta>
     </main>

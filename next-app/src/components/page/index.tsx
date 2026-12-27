@@ -263,8 +263,9 @@ export function ExposureCta({ title = "See what attackers can see", children }: 
         <div className="mt-4 max-w-2xl text-lg leading-relaxed text-[#d2cedd] [&_a]:!text-[#ccb8f0] [&_a:hover]:!text-white">
           {children ?? (
             <p>
-              The free external exposure report shows what is visible from the internet about your
-              organisation: exposed services, leaked credentials and weak spots. There is no commitment.
+              From your domain name alone, the free external exposure report checks for leaked credentials,
+              look-alike domains, exposed systems, and weak email and website settings. You see a score, the findings
+              by severity and how to fix them. There is no commitment.
             </p>
           )}
         </div>

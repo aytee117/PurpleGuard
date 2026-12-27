@@ -88,7 +88,7 @@ export default function AttackSurfaceManagementPage() {
               "What can an attacker see today?",
               "One-off",
               "An outside view from your domain name",
-              "Findings shown in a 30-minute meeting",
+              "A score, findings by severity and fixes, shown in a 30-minute meeting",
               <PageLink key="report" href="/free-exposure-report">Free external exposure report</PageLink>,
             ],
             [
@@ -151,8 +151,9 @@ export default function AttackSurfaceManagementPage() {
       />
       <ExposureCta title="See your attack surface from outside">
         <p>
-          The free external exposure report needs only a domain name. It shows exposed services, leaked credentials,
-          look-alike domains and weak spots in a 30-minute meeting, followed by a plan recommendation, with no commitment.
+          The free external exposure report needs only a domain name. It lists the subdomains, open ports, admin pages and
+          visible software versions we find, with possible known vulnerabilities and how to fix each finding. We go through it
+          in a 30-minute meeting and recommend a plan, with no commitment.
         </p>
       </ExposureCta>
     </main>

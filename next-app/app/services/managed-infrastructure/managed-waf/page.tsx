@@ -164,7 +164,13 @@ export default function ManagedWafPage() {
           },
         ]}
       />
-      <ExposureCta />
+      <ExposureCta title="Check your website from outside">
+        <p>
+          The free external exposure report checks your website’s security headers, certificate and visible software versions,
+          and shows how to fix what it finds. It needs only a domain name, with no commitment. It does not test your
+          application for flaws; that is penetration testing.
+        </p>
+      </ExposureCta>
     </main>
   );
 }

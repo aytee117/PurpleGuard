@@ -40,7 +40,7 @@ export default function BrandProtectionPage() {
           sites, fake profiles and fake apps. We find them, check them and ask for them to be taken down. Trademark law and
           counterfeit goods are out of scope.
         </p>
-        <p>The free external exposure report already shows look-alike domains.</p>
+        <p>The free external exposure report already shows registered look-alike domains and whether they are set up for email.</p>
       </PageHero>
 
       <Section id="what-we-look-for" title="What Sentry Brand looks for">
@@ -165,8 +165,9 @@ export default function BrandProtectionPage() {
       />
       <ExposureCta title="See who is using your name">
         <p>
-          The free external exposure report needs only a domain name and shows look-alike domains among its findings. We walk
-          you through it in a 30-minute meeting and recommend a plan, with no commitment.
+          The free external exposure report needs only a domain name. It lists registered domains that resemble yours and
+          shows which are set up for email. Fake profiles and fake apps are not part of it: Sentry Brand covers those. We go
+          through the report in a 30-minute meeting, with no commitment.
         </p>
       </ExposureCta>
     </main>

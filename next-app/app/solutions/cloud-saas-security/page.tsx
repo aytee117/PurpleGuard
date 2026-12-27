@@ -142,8 +142,9 @@ export default function CloudSaasSecurityPage() {
       />
       <ExposureCta title="Start with what is visible">
         <p>
-          The free external exposure report needs only a domain name and shows exposed services, leaked credentials,
-          look-alike domains and weak spots. We go through it in a 30-minute meeting and recommend a plan, with no commitment.
+          The free external exposure report needs only a domain name. It looks for public cloud storage that matches your name,
+          exposed systems, leaked credentials and look-alike domains. We go through it in a 30-minute meeting and recommend a
+          plan, with no commitment.
         </p>
       </ExposureCta>
     </main>
