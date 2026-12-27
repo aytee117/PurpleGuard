@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { track } from "@/lib/track";
 import {
   AD_CHOICES, COMPLIANCE, DEPTHS, NETWORK_TYPES, SERVICE_TYPES, WEB_APP_OPTIONS,
   buildScope, proposalMailto,
@@ -57,6 +58,7 @@ export default function ScopeCalculator({ serviceTypeHelp }: { serviceTypeHelp?:
     const next = buildScope(input);
     setSummary(next);
     setError(!next);
+    if (next) track("calculator_complete");
     if (next) setTimeout(() => resultRef.current?.focus(), 0);
     else formRef.current?.querySelector<HTMLInputElement>('input[type="number"]')?.focus();
   };
@@ -192,7 +194,7 @@ export default function ScopeCalculator({ serviceTypeHelp }: { serviceTypeHelp?:
           ))}
           <div className="flex flex-col gap-3 sm:flex-row">
             <button id="calc-request-proposal" type="button" className={PRIMARY}
-              onClick={() => { window.location.href = proposalMailto(summary); }}>
+              onClick={() => { track("quote_request"); window.location.href = proposalMailto(summary); }}>
               Request a proposal for this scope
             </button>
             <button id="calc-reset" type="button" className={SECONDARY} onClick={() => set(START)}>

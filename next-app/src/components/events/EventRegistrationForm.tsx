@@ -8,6 +8,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { CheckCircle2, AlertCircle } from "lucide-react";
 import { Turnstile } from "@/components/Turnstile";
 import { getVisitSource } from "@/lib/visit-source";
+import { track } from "@/lib/track";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -104,6 +105,7 @@ export function EventRegistrationForm({ eventSlug, eventTitle }: EventRegistrati
 
       setJoinWebUrl(data.joinWebUrl ?? null);
       setStatus("success");
+      track("event_registration", { event_slug: eventSlug });
     } catch {
       setErrorMessage("Something went wrong. Please try again.");
       setStatus("error");

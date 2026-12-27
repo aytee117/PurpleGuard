@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/select";
 import { CheckCircle2 } from "lucide-react";
 import { Turnstile } from "@/components/Turnstile";
+import { track } from "@/lib/track";
 import { egyptThreatIntelH1_2026 } from "@/lib/reports/egypt-threat-intel-h1-2026";
 
 // TEMP: unused while the waitlist capture endpoint is active — restore the
@@ -151,6 +152,7 @@ export function ReportRequestForm({ id, lang }: { id: string; lang: "en" | "ar" 
       }
 
       setStatus("success");
+      track("threat_report_signup");
     } catch {
       setErrorMessage(t.error);
       setStatus("error");
