@@ -1,241 +1,207 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { FileCheck, ChevronRight, Calendar, ArrowLeft, Shield, CheckCircle, FileText, Activity, Settings, Eye } from "lucide-react";
-import { faqJsonLd, breadcrumbJsonLd, ogImageUrl } from "@/lib/json-ld";
+import {
+  CompareTable, ExposureCta, FaqSection, PageHero, PageJsonLd, PageLink, Section, SourceLink, pageMetadata,
+} from "@/components/page";
+import { serviceJsonLd } from "@/lib/json-ld";
+import { isPublic } from "@/lib/site-routes";
 
-const OG = ogImageUrl({ title: "Compliance & Audit Readiness — UAE & Egypt", subtitle: "ISO 27001 · NCA ECC · EG-CERT · SOC 2 · NIST Compliance", category: "Solutions", color: "emerald" });
+const path = "/solutions/compliance-audit-readiness";
+const description =
+  "Monitoring records, mapped test reports and the frameworks we cover, for the UAE, Saudi Arabia and Egypt.";
 
-export const metadata: Metadata = {
-  title: { absolute: "Compliance & Audit Readiness Dubai UAE — ISO 27001, NCA ECC & EG-CERT | PurpleGuard" },
-  description:
-    "PurpleGuard helps UAE, Egypt & KSA achieve ISO 27001, NCA ECC, SAMA, EG-CERT & SOC 2 compliance with audit-ready documentation. Get started.",
-  alternates: { canonical: "https://www.purpleguard.io/solutions/compliance-audit-readiness" },
-  openGraph: {
-    title: "Compliance & Audit Readiness UAE — PurpleGuard",
-    description: "ISO 27001, NCA ECC, EG-CERT & SOC 2 compliance for UAE, Egypt & KSA.",
-    images: [{ url: OG, width: 1200, height: 630, alt: "Compliance Audit Readiness UAE" }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Compliance & Audit Readiness UAE | PurpleGuard",
-      description: "ISO 27001, NCA ECC, EG-CERT & SOC 2 compliance for UAE, Egypt & KSA.",
-      images: [OG],
-    },
-  };
+export const metadata = pageMetadata({
+  path,
+  title: "Cybersecurity Compliance Services | PurpleGuard",
+  description,
+  ogTitle: "Cybersecurity compliance services",
+  ogSubtitle: "Audit evidence from monitoring and testing",
+  category: "Solutions",
+});
 
-const CALENDLY_LINK = "https://calendly.com/mmowafy-purpleguard/30min";
+const crumbs = [
+  { name: "Home", url: "/" },
+  { name: "Solutions", url: "/solutions" },
+  { name: "Compliance and audit readiness", url: path },
+];
 
-const complianceFaqs = [
-  { question: "Which compliance frameworks does PurpleGuard support?", answer: "PurpleGuard supports ISO 27001:2022, NCA ECC and NCA CCC (Saudi Arabia), SAMA Cyber Security Framework (KSA financial sector), SCA and UAE TDRA / UAE Cyber Security Council requirements (UAE), EG-CERT guidelines and NTRA requirements (Egypt), NIST CSF, SOC 2, PCI DSS, and HIPAA." },
-  { question: "How long does a compliance readiness assessment take?", answer: "For a mid-market organisation, a gap assessment and audit-readiness roadmap typically takes 2–4 weeks. Ongoing compliance monitoring is a continuous service — we track control changes and evidence continuously so you are always audit-ready, not just once a year." },
-  { question: "Can PurpleGuard help us prepare for an NCA ECC or ISO 27001 audit in UAE or Saudi Arabia?", answer: "Yes. We work with organisations in UAE, Saudi Arabia, and Egypt to close gaps against NCA ECC 1-1:2018, ISO 27001:2022, and sector-specific frameworks. We produce all required documentation, evidence artefacts, and treatment plans in the format auditors expect." },
-  { question: "Do you help with evidence collection and documentation?", answer: "Yes. PurpleGuard's compliance service includes automated evidence collection, control documentation, policy templates, exception tracking, and a live compliance dashboard — so auditors see a complete, organised evidence pack rather than scattered spreadsheets." },
+const guide = (slug: string, name: string) => <PageLink href={`${path}/${slug}`}>{name}</PageLink>;
+const none = "—";
+// While the guides are held back, the table has no guide column.
+const showGuides = isPublic(`${path}/nca-ecc`);
+const NCA_ECC = "https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/";
+
+const frameworks = [
+  [
+    "UAE Information Assurance Regulation (TDRA)",
+    "UAE",
+    <>Government and critical entities; recommended for others (<SourceLink href="https://assets.u.ae/api/public/content/0375b824125b4796b0e4928f8ab3d3df?v=e0f902e5">UAE IA Regulation, TRA</SourceLink>)</>,
+    guide("uae-information-assurance-standards", "UAE information assurance standards"),
+  ],
+  ["Abu Dhabi Healthcare Information and Cyber Security Standard (ADHICS)", "UAE (Abu Dhabi)", none, guide("adhics", "ADHICS")],
+  [
+    "NCA Essential Cybersecurity Controls (ECC)",
+    "Saudi Arabia",
+    <>Government bodies, their companies and private operators of critical national infrastructure (<SourceLink href={NCA_ECC}>NCA</SourceLink>)</>,
+    guide("nca-ecc", "NCA ECC"),
+  ],
+  [
+    "NCA Cloud Cybersecurity Controls (CCC) and Critical Systems Cybersecurity Controls (CSCC)",
+    "Saudi Arabia",
+    <>In-scope cloud providers and tenants; owners of critical systems (<SourceLink href="https://nca.gov.sa/en/regulatory-documents/controls-list/ccc/">CCC</SourceLink>, <SourceLink href="https://nca.gov.sa/ar/regulatory-documents/controls-list/cscc/">CSCC</SourceLink>)</>,
+    guide("nca-ccc-cscc", "NCA CCC and CSCC"),
+  ],
+  [
+    "SAMA Cyber Security Framework",
+    "Saudi Arabia",
+    <>Banks, insurers, financing companies, credit bureaus and financial market infrastructure (<SourceLink href="https://rulebook.sama.gov.sa/en/cyber-security-framework-2">SAMA Rulebook</SourceLink>)</>,
+    guide("sama-cyber-security-framework", "SAMA framework"),
+  ],
+  [
+    "FRA cybersecurity rules",
+    "Egypt",
+    <>Fintech use in non-bank finance, under Decision 139 of 2023 (<SourceLink href="https://fra.gov.eg/en/%D8%AA%D8%B4%D8%B1%D9%8A%D8%B9%D8%A7%D8%AA-%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9/">FRA</SourceLink>)</>,
+    guide("egypt-cybersecurity-regulations", "Egypt regulations"),
+  ],
+  [
+    "CBE Egyptian Financial Cybersecurity Framework",
+    "Egypt",
+    <>Entities licensed by the Central Bank of Egypt (<SourceLink href="https://www.cbe.org.eg/en/cybersecurity">CBE</SourceLink>)</>,
+    guide("egypt-cybersecurity-regulations", "Egypt regulations"),
+  ],
+  ["NTRA and EG-CERT", "Egypt", none, guide("egypt-cybersecurity-regulations", "Egypt regulations")],
+  ["ISO 27001", "International", none, guide("iso-27001", "ISO 27001")],
+  ["NIST Cybersecurity Framework (CSF)", "International", none, guide("nist-csf", "NIST CSF")],
 ];
 
 export default function ComplianceAuditReadinessPage() {
-  const serviceSchema = faqJsonLd(complianceFaqs);
-  const breadcrumbSchema = breadcrumbJsonLd([
-    { name: "Home", url: "/" },
-    { name: "Solutions", url: "/solutions" },
-    { name: "Compliance & Audit Readiness", url: "/solutions/compliance-audit-readiness" },
-  ]);
-
   return (
-    <div className="min-h-screen bg-slate-50">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <section className="relative bg-gradient-to-br from-emerald-900 via-teal-800 to-emerald-900 overflow-hidden">
-        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")" }} />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-          <Link href="/solutions">
-            <Button variant="ghost" className="text-slate-300 hover:text-white mb-6">
-              <ArrowLeft className="h-4 w-4 mr-2" /> Back to Solutions
-            </Button>
-          </Link>
-          <div className="max-w-4xl">
-            <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-400/30 mb-6">Security Solution</Badge>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
-              Compliance & Audit Readiness
-            </h1>
-            <p className="text-2xl text-emerald-300 font-semibold mb-6">Be audit-ready. Stay compliant. Reduce risk.</p>
-            <p className="text-xl text-slate-300 mb-8 leading-relaxed">
-              PurpleGuard helps organizations achieve and maintain compliance through continuous security monitoring, control validation, and audit-ready documentation.
-            </p>
-            <div className="flex flex-wrap gap-2 mb-8">
-              {["ISO 27001", "SOC 2", "NIST CSF", "HIPAA", "PCI DSS", "GDPR"].map((fw) => (
-                <Badge key={fw} className="bg-white/10 text-white border-white/20 text-sm py-1">{fw}</Badge>
-              ))}
-            </div>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a href={CALENDLY_LINK} target="_blank" rel="noopener noreferrer">
-                <Button size="lg" className="bg-[#6633cc] hover:bg-[#6633cc]/90 text-white">
-                  <Calendar className="h-5 w-5 mr-2" /> Book Compliance Consultation
-                </Button>
-              </a>
-              <Link href="/solutions">
-                <Button size="lg" variant="outline" className="border-white bg-white/20 text-white hover:bg-white/30">
-                  View All Solutions <ChevronRight className="h-5 w-5 ml-2" />
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+    <main>
+      <PageJsonLd
+        crumbs={crumbs}
+        data={[serviceJsonLd({ name: "Cybersecurity compliance support", description, url: path, category: "Cybersecurity compliance support" })]}
+      />
+      <PageHero crumbs={crumbs} eyebrow="Compliance" title="Cybersecurity compliance services and audit readiness">
+        <p>
+          Our cybersecurity compliance services supply controls and evidence from security operations and testing: monitoring
+          records, incident reports and test findings mapped to known standards. We do not certify, audit or sign off
+          compliance, and that decision stays with your certification body or regulator.
+        </p>
+      </PageHero>
 
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">The Challenge</h2>
-            <p className="text-lg text-slate-600 leading-relaxed">
-              Compliance frameworks like ISO 27001, SOC 2, NIST CSF, HIPAA, PCI DSS, and GDPR require ongoing security operations, continuous monitoring, and documented evidence — not just a point-in-time assessment. Many organizations struggle to maintain compliance between audits, leading to gaps, findings, and escalating remediation costs.
-            </p>
-          </div>
-        </div>
-      </section>
+      <Section id="evidence" title="Compliance and audit readiness: the evidence we help you produce" wide>
+        <p className="max-w-3xl">
+          Compliance and audit readiness often comes down to showing records. This is what we can help you show.
+        </p>
+        <CompareTable
+          caption="Auditor requests and the deliverable that helps"
+          head={["What auditors ask for", "What you receive", "Service"]}
+          rows={[
+            [
+              "Evidence that systems are monitored",
+              "Automated 24/7 detection, weekly analyst review and a monthly report mapped to FRA and ISO 27001, with guidance-only response",
+              <PageLink key="comply" href="/services/managed-soc#packages">PurpleSOC Comply package</PageLink>,
+            ],
+            ["Logs", "30 days of searchable logs and a one-year archive, on every package. Some regulators require longer (the FRA, five years), so check before relying on it", "PurpleSOC"],
+            [
+              "Security testing results",
+              "Findings mapped to OWASP Top 10, CWE, MITRE ATT&CK, ISO 27001:2022, SOC 2, NIST 800-53 and PCI DSS",
+              <PageLink key="vapt" href="/services/penetration-testing">Penetration testing with mapped reports</PageLink>,
+            ],
+            ["Configuration checks", "A configuration review against CIS benchmarks", "PurpleVAPT"],
+            ["Incident records", "Incident reports with root cause, timeline and containment", "PurpleSOC Detect or Sentinel (not Comply)"],
+          ]}
+        />
+      </Section>
 
-      <section className="py-16 lg:py-24 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">How PurpleGuard Helps</h2>
-            <p className="text-lg text-slate-600 max-w-2xl mx-auto">PurpleGuard's compliance-aware services combine security operations with continuous evidence collection</p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              { title: "Continuous Control Monitoring", description: "Ongoing monitoring of security controls aligned to your compliance framework, with real-time visibility into control status.", icon: Activity, color: "from-emerald-500 to-teal-600" },
-              { title: "Configuration Compliance", description: "CIS benchmark assessments and continuous drift monitoring to maintain secure, compliant system configurations.", icon: Settings, color: "from-teal-500 to-emerald-600" },
-              { title: "Vulnerability Management", description: "Continuous vulnerability assessment with compliance-aligned prioritization and remediation tracking.", icon: Shield, color: "from-emerald-600 to-teal-700" },
-              { title: "Audit-Ready Documentation", description: "Automated evidence collection and compliance reports ready for auditor review at any time.", icon: FileText, color: "from-teal-600 to-emerald-700" },
-              { title: "Security Operations", description: "24/7 SOC monitoring with compliance-aware alerting and incident tracking for audit evidence.", icon: Eye, color: "from-emerald-500 to-teal-600" },
-              { title: "Gap Assessment & Remediation", description: "Identify compliance gaps, prioritize remediation, and track progress toward compliance objectives.", icon: FileCheck, color: "from-teal-500 to-emerald-600" },
-            ].map((card) => (
-              <Card key={card.title} className="border-0 shadow-lg hover:shadow-xl transition-shadow">
-                <CardHeader>
-                  <div className={`w-12 h-12 rounded-lg bg-gradient-to-r ${card.color} flex items-center justify-center mb-4`}>
-                    <card.icon className="h-6 w-6 text-white" />
-                  </div>
-                  <CardTitle className="text-xl text-slate-900">{card.title}</CardTitle>
-                </CardHeader>
-                <CardContent><p className="text-slate-600">{card.description}</p></CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Section id="frameworks" title="Frameworks we cover" tone="tint" wide>
+        <p className="max-w-3xl">
+          Covering a framework means our work supports the controls it describes. It does not settle whether you satisfy it.
+          Whether a framework binds you is for you and your regulator to confirm; <PageLink href="/contact">contact us</PageLink>{" "}
+          to talk through your scope.
+        </p>
+        <CompareTable
+          caption="Frameworks, markets and who they concern"
+          head={["Framework", "Market", "Who it concerns", ...(showGuides ? ["Guide"] : [])]}
+          rows={showGuides ? frameworks : frameworks.map((row) => row.slice(0, 3))}
+        />
+      </Section>
 
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-start">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Frameworks Supported</h2>
-              <div className="space-y-4">
-                {[
-                  { name: "NCA ECC (Saudi Arabia)", description: "National Cybersecurity Authority Essential Cybersecurity Controls for KSA organisations" },
-                  { name: "NCA CCC (Saudi Arabia)", description: "Critical Systems Cybersecurity Controls for critical infrastructure in KSA" },
-                  { name: "SAMA CSF (KSA)", description: "Saudi Central Bank (SAMA) Cyber Security Framework for banking & financial institutions" },
-                  { name: "SCA (UAE)", description: "UAE Securities and Commodities Authority cybersecurity requirements for UAE capital market participants" },
-                  { name: "UAE TDRA / CSC", description: "UAE Telecommunications and Digital Government Regulatory Authority and Cyber Security Council requirements" },
-                  { name: "EG-CERT (Egypt)", description: "Egyptian Computer Emergency Readiness Team guidelines for organisations regulated in Egypt" },
-                  { name: "NTRA (Egypt)", description: "National Telecom Regulatory Authority cybersecurity requirements for Egyptian telecom sector organisations" },
-                  { name: "ISO 27001:2022", description: "Information security management system controls and continuous monitoring" },
-                  { name: "SOC 2", description: "Trust service criteria for security, availability, and confidentiality" },
-                  { name: "NIST CSF", description: "Cybersecurity framework identify, protect, detect, respond, recover functions" },
-                  { name: "PCI DSS", description: "Payment card data protection, network segmentation, and vulnerability management" },
-                  { name: "HIPAA", description: "Healthcare data protection, access controls, and audit logging" },
-                  { name: "GDPR", description: "Data privacy, breach notification, and privacy by design requirements" },
-                ].map((fw) => (
-                  <div key={fw.name} className="flex items-start gap-4 p-4 bg-slate-50 rounded-lg">
-                    <CheckCircle className="h-6 w-6 text-emerald-600 flex-shrink-0 mt-0.5" />
-                    <div>
-                      <div className="font-semibold text-slate-900">{fw.name}</div>
-                      <div className="text-slate-600 text-sm">{fw.description}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Services Used in This Solution</h2>
-              <div className="grid gap-4">
-                {[
-                  { name: "PurpleVAPT", description: "Compliance-aligned vulnerability testing", path: "/services/purple-x/purplevapt" },
-                  { name: "PurpleSOC", description: "24/7 monitoring with audit-ready reporting", path: "/services/purple-x/purplesoc" },
-                  { name: "PurpleConfig", description: "CIS benchmark and configuration compliance", path: "/services/purple-x/purpleconfig" },
-                  { name: "Managed EDR", description: "Endpoint security and event logging", path: "/services/managed-x/managed-edr" },
-                  { name: "Managed Identity", description: "Access controls and identity governance", path: "/services/managed-x/managed-identity" },
-                ].map((service) => (
-                  <Link key={service.name} href={service.path}>
-                    <Card className="border-0 shadow-md hover:shadow-lg transition-shadow cursor-pointer">
-                      <CardContent className="p-4 flex items-center justify-between">
-                        <div>
-                          <div className="font-semibold text-slate-900">{service.name}</div>
-                          <div className="text-slate-600 text-sm">{service.description}</div>
-                        </div>
-                        <ChevronRight className="h-5 w-5 text-emerald-600" />
-                      </CardContent>
-                    </Card>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Section id="uae" title="Cybersecurity compliance in the UAE">
+        <p>
+          For cybersecurity compliance in the UAE, the usual starting points are the{" "}
+          {guide("uae-information-assurance-standards", "UAE information assurance standards")}. Our testing
+          and monitoring records can support your evidence.
+        </p>
+        <p>
+          Healthcare entities in Abu Dhabi also look to ADHICS, where we help you prepare.{" "}
+          {showGuides && <>Read about {guide("adhics", "ADHICS preparation")}. </>}
+          Our Dubai office is your contact; see{" "}
+          <PageLink href="/locations/uae">PurpleGuard in the UAE</PageLink>.
+        </p>
+      </Section>
 
-      {/* Geo-Regulatory Context */}
-        <section className="py-12 bg-slate-50 border-t border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6 text-center">Serving UAE, Egypt &amp; Saudi Arabia</h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-white rounded-xl p-6 border border-slate-200">
-                <div className="font-semibold text-slate-900 mb-2">United Arab Emirates</div>
-                <p className="text-slate-600 text-sm leading-relaxed">In the UAE, PurpleGuard covers UAE TDRA requirements, UAE Cyber Security Council (CSC) mandates, and SCA (Securities and Commodities Authority) cybersecurity requirements for capital market participants in Dubai.</p>
-              </div>
-              <div className="bg-white rounded-xl p-6 border border-slate-200">
-                <div className="font-semibold text-slate-900 mb-2">Saudi Arabia</div>
-                <p className="text-slate-600 text-sm leading-relaxed">In Saudi Arabia, PurpleGuard covers NCA ECC 1-1:2018, NCA CCC, SAMA Cyber Security Framework, and SCA (Capital Market Authority) requirements for financial and capital market organisations in Riyadh.</p>
-              </div>
-              <div className="bg-white rounded-xl p-6 border border-slate-200">
-                <div className="font-semibold text-slate-900 mb-2">Egypt</div>
-                <p className="text-slate-600 text-sm leading-relaxed">In Egypt, PurpleGuard addresses EG-CERT guidelines, NTRA cybersecurity requirements for the telecom sector, and CBE cybersecurity requirements for financial institutions in Cairo.</p>
-              </div>
-            </div>
-          </div>
-        </section>
+      <Section id="saudi-arabia" title="Cybersecurity compliance in Saudi Arabia" tone="tint">
+        <p>
+          Cybersecurity compliance in Saudi Arabia usually turns on the NCA controls ({guide("nca-ecc", "ECC")},{" "}
+          {guide("nca-ccc-cscc", "CCC and CSCC")}) or, for financial institutions, the{" "}
+          {guide("sama-cyber-security-framework", "SAMA Cyber Security Framework")}. We serve the Kingdom remotely.
+        </p>
+        <p>
+          One limit matters. ECC-2:2024 control 4-1-3-2 requires monitoring and operations centres that work by remote access
+          to be fully located in Saudi Arabia. For government bodies, their affiliates and private operators of critical
+          national infrastructure, we therefore do not offer PurpleSOC, MDR or managed EDR monitoring as a way to satisfy ECC.
+          For systems classed as critical under CSCC, we do not offer monitoring: the 2026 controls (Arabic; our translation)
+          bar remote access from outside the Kingdom and require national companies for managed services.
+          For systems outside CSCC, testing and external risk monitoring can still support your evidence. Institutions regulated by SAMA should also
+          check whether they need its approval before they outsource a service or move it to the cloud. See{" "}
+          <PageLink href="/locations/saudi-arabia">PurpleGuard in Saudi Arabia</PageLink>.
+        </p>
+        {showGuides && <p>For Egypt, see {guide("egypt-cybersecurity-regulations", "our guide to Egypt’s cybersecurity regulations")}.</p>}
+      </Section>
 
-        {/* FAQ */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-8 text-center">Frequently Asked Questions</h2>
-          <div className="space-y-6">
-            {complianceFaqs.map((faq) => (
-              <div key={faq.question} className="border border-slate-200 rounded-xl p-6">
-                <h3 className="font-bold text-slate-900 mb-3">{faq.question}</h3>
-                <p className="text-slate-600 leading-relaxed">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Section id="responsibility" title="What stays with you and your auditor">
+        <p>
+          You own your policies, your risk decisions and the scope of the audit. A certification body or regulator decides the
+          outcome. We do not certify, audit or sign off compliance; we run security services and hand you the records they
+          produce.
+        </p>
+      </Section>
 
-      <section className="py-16 lg:py-24 bg-gradient-to-br from-emerald-900 via-teal-800 to-emerald-900">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Ready for your next audit? We'll make sure you are.</h2>
-          <p className="text-xl text-slate-300 mb-8">PurpleGuard turns compliance from a once-a-year scramble into a continuous, evidence-backed operation.</p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <a href={CALENDLY_LINK} target="_blank" rel="noopener noreferrer">
-              <Button size="lg" className="bg-[#6633cc] hover:bg-[#6633cc]/90 text-white">
-                <Calendar className="h-5 w-5 mr-2" /> Book Compliance Consultation
-              </Button>
-            </a>
-            <a href="mailto:hello@purpleguard.io?subject=Compliance &amp; Audit Readiness Inquiry">
-              <Button size="lg" variant="outline" className="border-white bg-white/20 text-white hover:bg-white/30">Contact Sales</Button>
-            </a>
-          </div>
-        </div>
-      </section>
-    </div>
+      <FaqSection
+        items={[
+          {
+            question: "What is cybersecurity compliance?",
+            answer: <p>Following the security obligations that apply to you, from law, regulators, contracts or a standard you adopt, and being able to show it.</p>,
+          },
+          {
+            question: "Will your service make us compliant?",
+            answer: <p>No. It supports controls and evidence.</p>,
+          },
+          {
+            question: "Which PurpleSOC package fits an audit need?",
+            answer: (
+              <p>
+                Comply is built around evidence. If you also need incident reports or approved response, look at Detect. See
+                the <PageLink href="/services/managed-soc#packages">PurpleSOC packages</PageLink>. Entities bound by ECC should
+                read the Saudi limit above first.
+              </p>
+            ),
+          },
+          {
+            question: "Do you issue ISO 27001 certificates?",
+            answer: <p>No. Certificates come from certification bodies.</p>,
+          },
+          {
+            question: "How long does it take to be ready?",
+            answer: <p>It depends on your scope and where you stand today.</p>,
+          },
+        ]}
+      />
+      <ExposureCta>
+        <p>
+          The free external exposure report shows what is visible from the internet: leaked credentials, exposed systems, and
+          email, DNS, certificate and website settings. We go through it in a 30-minute meeting. It is not a compliance check.
+        </p>
+      </ExposureCta>
+    </main>
   );
 }

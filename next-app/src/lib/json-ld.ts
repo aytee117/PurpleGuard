@@ -25,10 +25,11 @@ export function siteGraphJsonLd() {
         "@type": "Organization",
         "@id": ORG_ID,
         name: "PurpleGuard",
+        alternateName: "Purple Guard",
         url: BASE,
         logo: { "@type": "ImageObject", url: `${BASE}/logo.png`, width: 589, height: 213 },
         description:
-          "PurpleGuard is a managed security services provider (MSSP) delivering subscription-based cybersecurity for SMEs and mid-market organizations in UAE, Egypt, and KSA.",
+          "PurpleGuard is a managed security services provider for organisations in the UAE, Egypt and Saudi Arabia: managed SOC, penetration testing, digital risk protection and managed security infrastructure.",
         foundingDate: "2024",
         parentOrganization: {
           "@type": "Organization",
@@ -64,8 +65,9 @@ export function siteGraphJsonLd() {
         "@type": "WebSite",
         "@id": WEBSITE_ID,
         name: "PurpleGuard",
+        alternateName: "Purple Guard",
         url: BASE,
-        description: "Managed security services provider for SMEs in UAE, Egypt, and KSA.",
+        description: "Managed security services for organisations in the UAE, Egypt and Saudi Arabia.",
         inLanguage: "en",
         publisher: { "@id": ORG_ID },
       },

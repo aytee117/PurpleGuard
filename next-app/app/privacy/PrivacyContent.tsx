@@ -230,6 +230,12 @@ export default function PrivacyContent() {
 
               <h3>Company &amp; Organization</h3>
               <p>Company name, industry, and country of operation.</p>
+              <p>
+                When you ask for a free exposure report, we also collect your company's
+                website domain and your confirmation that you work for, or are authorised
+                by, that company. We use these details to prepare the report and arrange
+                the meeting.
+              </p>
               <hr className="divider" />
 
               <h3>Events, Reports &amp; Preferences</h3>

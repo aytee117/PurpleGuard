@@ -130,7 +130,7 @@ export const EVENT_RECORDS: EventRecord[] = [
       uploadDate: "2026-09-07",
       durationSeconds: 5123,
     },
-    service: { href: "/services/managed-x/managed-email-security", label: "Managed Email Security" },
+    service: { href: "/services/managed-infrastructure/email-security", label: "Managed Email Security" },
     speakers: [MOWAFY, YARA],
   },
   {
@@ -172,7 +172,7 @@ export const EVENT_RECORDS: EventRecord[] = [
       uploadDate: "2026-10-01",
       durationSeconds: 5623,
     },
-    service: { href: "/services/managed-x/managed-identity", label: "Managed Identity" },
+    service: { href: "/services/managed-infrastructure/identity-access-management", label: "Managed Identity" },
     speakers: [MOWAFY, { name: "Ali Amr", title: "" }],
   },
   {
@@ -201,7 +201,7 @@ export const EVENT_RECORDS: EventRecord[] = [
       uploadDate: "2026-11-10",
       durationSeconds: 5240,
     },
-    service: { href: "/services/purple-x/purplesoc", label: "PurpleSOC" },
+    service: { href: "/services/managed-soc/mdr", label: "Managed detection and response" },
     speakers: [
       MOWAFY,
       { name: "Ahmed Ali", title: "SOC Analyst, PurpleGuard" },
@@ -239,7 +239,7 @@ export const EVENT_RECORDS: EventRecord[] = [
       uploadDate: "2026-12-03",
       durationSeconds: 5298,
     },
-    service: { href: "/services/purple-x/purplesoc", label: "PurpleSOC" },
+    service: { href: "/services/managed-soc", label: "PurpleSOC" },
     speakers: [MOWAFY, YARA],
     image: {
       src: "/events/never-off-duty-page-hero.png",
@@ -266,7 +266,7 @@ export const EVENT_RECORDS: EventRecord[] = [
       "Why so many WAFs end up stuck in monitoring mode",
       "How to evaluate a WAF before you sign anything",
     ],
-    service: { href: "/services/managed-x/managed-waf", label: "Managed WAF" },
+    service: { href: "/services/managed-infrastructure/managed-waf", label: "Managed WAF" },
     speakers: [MOWAFY, YARA],
     image: {
       src: "/events/the-front-door-hero.png",

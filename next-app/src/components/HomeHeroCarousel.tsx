@@ -1,62 +1,39 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Calendar, ChevronLeft, ChevronRight, FileText, Mail } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ReportHeroReticle } from "@/components/reports/ReportHeroReticle";
-import { CheckCircle } from "lucide-react";
+import { CTA_HREF, CTA_LABEL } from "@/components/page";
+import { CALENDLY_LINK } from "@/lib/services-data";
 
-const CALENDLY_LINK = "https://calendly.com/mmowafy-purpleguard/30min";
 const REPORT_URL = "/reports/egypt-threat-report-2026";
 
-// Mobile: fit exactly below the sticky nav (h-16 = 4rem, plus its 1px border-b) within the
-// viewport so the hero never needs a scroll on a phone. `dvh` (not `vh`) tracks the real
-// visible height as mobile browser chrome shows/hides. Wider breakpoints revert to fixed
-// heights sized for their roomier, less-stacked layout.
-const SLIDE_HEIGHT = "min-h-[calc(100dvh-65px)] sm:min-h-[660px] lg:min-h-[600px]";
+// Phones: fill the space below the sticky nav. Wider screens use fixed heights.
+const SLIDE_HEIGHT = "min-h-[calc(100dvh-130px)] sm:min-h-[620px] lg:min-h-[560px]";
 const SLIDE_COUNT = 2;
-const AUTOPLAY_DELAY_MS = 3000;
 const TRANSITION_MS = 500;
 
+// A slide that is off screen is also out of the tab order.
+const offScreen = (hidden: boolean) => (hidden ? ({ inert: "" } as object) : {});
+
 export function HomeHeroCarousel() {
+  // The visitor changes slides; nothing rotates on its own.
   const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
-  // Once the visitor manually navigates (dot, arrow, drag), autoplay stops for good —
-  // otherwise the timer yanks them back to slide 1 seconds after they picked a slide.
-  // `paused` (hover-only) can't cover this on touch devices, where there's no hover state.
-  const [autoplayStopped, setAutoplayStopped] = useState(false);
-
-  useEffect(() => {
-    if (paused || autoplayStopped) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => {
-      setCurrent((c) => (c + 1) % SLIDE_COUNT);
-    }, AUTOPLAY_DELAY_MS);
-    return () => clearInterval(id);
-  }, [paused, autoplayStopped]);
-
-  function goTo(i: number) {
-    setCurrent(i);
-    setAutoplayStopped(true);
-  }
 
   return (
-    <section
-      className="relative bg-[#0b0a12] overflow-hidden"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
+    <section className="relative bg-[#0b0a12] overflow-hidden" aria-label="PurpleGuard highlights">
       <div
-        className="flex"
+        className="flex motion-reduce:!transition-none"
         style={{
           transform: `translateX(-${current * 100}%)`,
           transition: `transform ${TRANSITION_MS}ms ease-in-out`,
         }}
       >
         {/* SLIDE 1 — main hero */}
-        <div className={`relative flex min-w-0 shrink-0 grow-0 basis-full items-center ${SLIDE_HEIGHT}`}>
+        <div {...offScreen(current !== 0)} className={`relative flex min-w-0 shrink-0 grow-0 basis-full items-center ${SLIDE_HEIGHT}`}>
           <div
             className="absolute inset-0 opacity-100"
             aria-hidden="true"
@@ -76,51 +53,34 @@ export function HomeHeroCarousel() {
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 lg:py-24 w-full">
             <div className="max-w-4xl mx-auto text-center">
               <Badge className="bg-purple-500/15 text-purple-200 border-purple-400/40 mb-3 sm:mb-6">
-                Managed Security Services — UAE · Egypt · KSA
+                UAE · Egypt · Saudi Arabia
               </Badge>
-              <h1 className="text-3xl sm:text-4xl md:text-6xl font-display font-bold text-white mb-3 sm:mb-6 tracking-tight">
-                Smarter Security. Stronger Defense.
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-3 sm:mb-6 tracking-tight">
+                Managed security services provider for detection, testing and monitoring
               </h1>
-              <p className="text-base sm:text-xl md:text-2xl text-slate-300 mb-4 sm:mb-8 leading-relaxed">
-                Next-generation managed cybersecurity and exposure management for SMEs and mid-market organizations in the UAE, Egypt, and Saudi Arabia.
+              <p className="text-base sm:text-xl text-slate-300 mb-4 sm:mb-6 leading-relaxed">
+                PurpleGuard is the managed security services brand of MH-Enterprise. We run
+                security operations, endpoint protection, external risk monitoring, penetration testing and security
+                controls from our offices in Dubai and Cairo, for organisations in the UAE, Egypt and Saudi Arabia.
               </p>
-              <ul className="flex flex-col md:flex-row justify-center gap-2 sm:gap-4 md:gap-8 mb-4 sm:mb-10 text-sm sm:text-base text-slate-300">
-                {["24/7 SOC, MDR, and Exposure Management", "Subscription-based, compliance-aware", "Built for scale and automation"].map((item) => (
-                  <li key={item} className="flex items-center justify-center gap-2">
-                    <CheckCircle className="h-5 w-5 text-purple-400 flex-shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              <p className="pg-eyebrow mb-5 text-xs uppercase text-[#ad8ce6]">Smarter Security. Stronger Defense.</p>
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+                <Link href={CTA_HREF}>
+                  <Button size="lg" className="min-h-11 w-full px-8">{CTA_LABEL}</Button>
+                </Link>
                 <a href={CALENDLY_LINK} target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" className="px-8">
+                  <Button size="lg" variant="outline" className="min-h-11 w-full border-white/30 text-white bg-white/5 hover:bg-white/10 hover:text-white px-8">
                     <Calendar className="h-5 w-5 mr-2" />
-                    Request a Security Assessment
+                    Book a discovery call
                   </Button>
                 </a>
-                <Link href="/services">
-                  <Button size="lg" variant="outline" className="border-white/30 text-white bg-white/5 hover:bg-white/10 hover:text-white px-8">
-                    View Services
-                    <ChevronRight className="h-5 w-5 ml-2" />
-                  </Button>
-                </Link>
-              </div>
-              {/* Live status strip — hidden on mobile to keep the hero within one screen height */}
-              <div className="hidden sm:inline-flex items-center gap-5 mt-14 px-6 py-3.5 rounded-full border border-white/10 bg-white/[0.04]">
-                <span className="flex items-center gap-2 font-mono text-[13px] text-slate-200">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.8)]" />
-                  SOC online
-                </span>
-                <span className="w-px h-4 bg-white/15" />
-                <span className="font-mono text-[13px] text-slate-400">UAE · Egypt · KSA coverage</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* SLIDE 2 — Egypt Threat Intel Report teaser */}
-        <div className={`relative flex min-w-0 shrink-0 grow-0 basis-full items-center ${SLIDE_HEIGHT}`}>
+        <div {...offScreen(current !== 1)} className={`relative flex min-w-0 shrink-0 grow-0 basis-full items-center ${SLIDE_HEIGHT}`}>
           <ReportHeroReticle />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 lg:py-24 w-full">
             <div className="max-w-3xl">
@@ -130,9 +90,9 @@ export function HomeHeroCarousel() {
                 </span>
                 <Badge className="border-purple-400/40 bg-purple-500/20 text-purple-200">Coming early 2027</Badge>
               </div>
-              <h1 className="font-display text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-3 sm:mb-6 tracking-tight">
+              <h2 className="font-display text-3xl sm:text-4xl md:text-6xl font-bold text-white mb-3 sm:mb-6 tracking-tight">
                 The Egypt threat landscape, <span className="text-[#b9a3f0]">documented.</span>
-              </h1>
+              </h2>
               <p className="max-w-[52ch] text-base sm:text-xl md:text-2xl text-slate-300 mb-4 sm:mb-8 leading-relaxed">
                 Ransomware, breaches, data leaks and dark-web activity targeting Egyptian organizations in 2026 — plus profiles of the adversary groups behind them.
               </p>
@@ -155,38 +115,36 @@ export function HomeHeroCarousel() {
         </div>
       </div>
 
-      {/* prev/next arrows — solid brand-dark backdrop, not just translucent, since at
-          mobile widths these sit at the vertical center of text-heavy slide content and
-          need to cleanly cover whatever they overlap rather than let it bleed through */}
-      <button
-        type="button"
-        aria-label="Previous slide"
-        onClick={() => goTo((current - 1 + SLIDE_COUNT) % SLIDE_COUNT)}
-        className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#0b0a12]/80 text-white/80 shadow-lg backdrop-blur-md transition-colors hover:bg-[#0b0a12] hover:text-white sm:left-4"
-      >
-        <ChevronLeft className="h-5 w-5" />
-      </button>
-      <button
-        type="button"
-        aria-label="Next slide"
-        onClick={() => goTo((current + 1) % SLIDE_COUNT)}
-        className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#0b0a12]/80 text-white/80 shadow-lg backdrop-blur-md transition-colors hover:bg-[#0b0a12] hover:text-white sm:right-4"
-      >
-        <ChevronRight className="h-5 w-5" />
-      </button>
-
-      {/* slide indicators */}
-      <div className="absolute inset-x-0 bottom-6 z-10 flex justify-center gap-2">
+      {/* Controls sit below the slides so they never cover text. */}
+      <div className="relative z-10 flex items-center justify-center gap-1 pb-3">
+        <button
+          type="button"
+          aria-label="Previous slide"
+          onClick={() => setCurrent((current - 1 + SLIDE_COUNT) % SLIDE_COUNT)}
+          className="flex h-11 w-11 items-center justify-center rounded-full text-white/80 hover:bg-white/10 hover:text-white"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
         {Array.from({ length: SLIDE_COUNT }, (_, i) => (
           <button
             key={i}
             type="button"
             aria-label={`Go to slide ${i + 1}`}
             aria-current={current === i}
-            onClick={() => goTo(i)}
-            className={`h-2 rounded-full transition-all ${current === i ? "w-6 bg-white" : "w-2 bg-white/30 hover:bg-white/50"}`}
-          />
+            onClick={() => setCurrent(i)}
+            className="flex h-11 w-11 items-center justify-center"
+          >
+            <span className={`h-2 rounded-full transition-all ${current === i ? "w-6 bg-white" : "w-2 bg-white/30"}`} />
+          </button>
         ))}
+        <button
+          type="button"
+          aria-label="Next slide"
+          onClick={() => setCurrent((current + 1) % SLIDE_COUNT)}
+          className="flex h-11 w-11 items-center justify-center rounded-full text-white/80 hover:bg-white/10 hover:text-white"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
       </div>
     </section>
   );

@@ -47,8 +47,8 @@ export default function NotFound() {
           <p className="text-slate-500 text-sm mb-4">Quick links</p>
           <div className="flex flex-wrap justify-center gap-4 text-sm">
             {[
-              { label: "PurpleVAPT", href: "/services/purple-x/purplevapt" },
-              { label: "PurpleSOC", href: "/services/purple-x/purplesoc" },
+              { label: "Penetration testing", href: "/services/penetration-testing" },
+              { label: "Managed SOC", href: "/services/managed-soc" },
               { label: "Pricing", href: "/pricing" },
               { label: "About", href: "/about" },
               { label: "Contact", href: "mailto:hello@purpleguard.io" },

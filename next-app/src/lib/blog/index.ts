@@ -1,5 +1,5 @@
 import type { BlogPost, ContentBlock, InlineNode } from "./types";
-import { egyptCyberthreatLandscape2026 } from "./posts/egypt-cyberthreat-landscape-2026";
+import { penetrationTestingEgypt } from "./posts/penetration-testing-egypt";
 
 export type { BlogPost, ArticleSection, ContentBlock, InlineNode, InlineLink } from "./types";
 export { getAuthor } from "./authors";
@@ -55,7 +55,7 @@ export function categoryByName(name: string): BlogCategory | undefined {
 }
 
 /** All posts, newest first. Add new posts here. */
-const posts: BlogPost[] = [egyptCyberthreatLandscape2026];
+const posts: BlogPost[] = [penetrationTestingEgypt];
 
 export function getAllPosts(): BlogPost[] {
   return [...posts].sort(

@@ -1,206 +1,157 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 import {
-  Shield, Search, Eye, AlertTriangle, Target, Settings, Network,
-  Cpu, Server, Lock, Mail, Database, KeyRound, Globe,
-  ChevronRight, CheckCircle, Calendar
-} from "lucide-react";
-import { breadcrumbJsonLd, ogImageUrl } from "@/lib/json-ld";
+  CompareTable, ExposureCta, FaqSection, PageHero, PageJsonLd, PageLink, Section, pageMetadata, GuideText,
+} from "@/components/page";
+import { ServiceCards } from "@/components/service-lines/ServiceCards";
+import { collectionPageJsonLd } from "@/lib/json-ld";
+import { CALENDLY_LINK } from "@/lib/services-data";
 
-const OG = ogImageUrl({ title: "Managed Security Services — UAE & Egypt", subtitle: "Purple X Cybersecurity · Managed X Infrastructure", category: "MSSP", color: "purple" });
+const PATH = "/services";
+const DESCRIPTION =
+  "Managed SOC, EDR, external risk monitoring, penetration testing, security controls and projects. Find the one you need. Free exposure report.";
 
-export const metadata: Metadata = {
-  title: { absolute: "Managed Security Services Dubai UAE — Purple X & Managed X | PurpleGuard" },
-  description:
-    "Purple X cybersecurity & Managed X infrastructure services for UAE, Egypt & KSA. VAPT, SOC, MDR, EDR, firewall & more. Book a free consultation.",
-  alternates: { canonical: "https://www.purpleguard.io/services" },
-  openGraph: {
-    title: "Managed Security Services UAE — PurpleGuard",
-    description: "Purple X cybersecurity + Managed X infrastructure — 15 services for UAE, Egypt & KSA.",
-    images: [{ url: OG, width: 1200, height: 630, alt: "PurpleGuard Security Services UAE" }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Managed Security Services UAE & Egypt | PurpleGuard",
-      description: "Purple X cybersecurity + Managed X infrastructure for UAE, Egypt & KSA.",
-      images: [OG],
-    },
-  };
+export const metadata = pageMetadata({
+  path: PATH,
+  title: "Cybersecurity Services We Run for You | PurpleGuard",
+  description: DESCRIPTION,
+  ogTitle: "Cybersecurity services",
+  ogSubtitle: "Run, test and watch",
+  category: "Services",
+});
 
-const CALENDLY_LINK = "https://calendly.com/mmowafy-purpleguard/30min";
+const crumbs = [{ name: "Home", url: "/" }, { name: "Services", url: PATH }];
 
-const purpleXItems = [
-  { name: "PurpleVAPT", tagline: "Vulnerability Assessment & Pen Testing", href: "/services/purple-x/purplevapt", icon: Search, color: "from-purple-500 to-indigo-600" },
-  { name: "PurpleSOC", tagline: "24/7 Managed SOC", href: "/services/purple-x/purplesoc", icon: Eye, color: "from-blue-500 to-cyan-600" },
-  { name: "PurpleSentinel", tagline: "Managed Detection & Response", href: "/services/purple-x/purplesentinel", icon: Shield, color: "from-violet-500 to-purple-600" },
-  { name: "PurpleSentry", tagline: "Threat Intelligence & EASM", href: "/services/purple-x/purplesentry", icon: AlertTriangle, color: "from-orange-500 to-red-600" },
-  { name: "PurpleStrike", tagline: "Red Teaming & BAS", href: "/services/purple-x/purplestrike", icon: Target, color: "from-red-500 to-pink-600" },
-  { name: "PurpleConfig", tagline: "Configuration Hardening", href: "/services/purple-x/purpleconfig", icon: Settings, color: "from-emerald-500 to-teal-600" },
-  { name: "PurpleReveal", tagline: "Network Detection & Response", href: "/services/purple-x/purplereveal", icon: Network, color: "from-cyan-500 to-blue-600" },
-];
-
-const managedXItems = [
-  { name: "Managed Endpoint", tagline: "Patching & health monitoring", href: "/services/managed-x/managed-endpoint", icon: Cpu, color: "from-blue-500 to-cyan-600" },
-  { name: "Managed EDR", tagline: "Endpoint threat detection", href: "/services/managed-x/managed-edr", icon: Shield, color: "from-purple-500 to-indigo-600" },
-  { name: "Managed Firewall", tagline: "Perimeter protection", href: "/services/managed-x/managed-firewall", icon: Server, color: "from-emerald-500 to-teal-600" },
-  { name: "Managed WAF", tagline: "Web & API protection", href: "/services/managed-x/managed-waf", icon: Globe, color: "from-orange-500 to-red-600" },
-  { name: "Managed Email Security", tagline: "Phishing & BEC defense", href: "/services/managed-x/managed-email-security", icon: Mail, color: "from-red-500 to-pink-600" },
-  { name: "Managed Backup & BCDR", tagline: "Ransomware recovery", href: "/services/managed-x/managed-backup-bcdr", icon: Database, color: "from-violet-500 to-purple-600" },
-  { name: "Managed Identity", tagline: "MFA, SSO, zero trust", href: "/services/managed-x/managed-identity", icon: KeyRound, color: "from-cyan-500 to-blue-600" },
-  { name: "Managed SASE / ZTNA", tagline: "Secure cloud access", href: "/services/managed-x/managed-sase-ztna", icon: Lock, color: "from-slate-600 to-slate-800" },
-];
+const itemList = [
+  ["Managed SOC", "/services/managed-soc"],
+  ["Managed EDR", "/services/managed-soc/managed-edr"],
+  ["Managed detection and response", "/services/managed-soc/mdr"],
+  ["SIEM as a service", "/services/managed-soc/siem-as-a-service"],
+  ["Digital risk protection", "/services/digital-risk-protection"],
+  ["Dark web monitoring", "/services/digital-risk-protection/dark-web-monitoring"],
+  ["Brand protection", "/services/digital-risk-protection/brand-protection"],
+  ["Attack surface management", "/services/digital-risk-protection/attack-surface-management"],
+  ["Penetration testing", "/services/penetration-testing"],
+  ["Red teaming", "/services/penetration-testing/red-teaming"],
+  ["Managed infrastructure", "/services/managed-infrastructure"],
+  ["Managed firewall", "/services/managed-infrastructure/managed-firewall"],
+  ["Managed WAF", "/services/managed-infrastructure/managed-waf"],
+  ["Email security", "/services/managed-infrastructure/email-security"],
+  ["Backup and disaster recovery", "/services/managed-infrastructure/backup-disaster-recovery"],
+  ["Identity and access management", "/services/managed-infrastructure/identity-access-management"],
+  ["SASE and ZTNA", "/services/managed-infrastructure/sase-ztna"],
+  ["Endpoint management", "/services/managed-infrastructure/endpoint-management"],
+  ["Small office security", "/services/managed-infrastructure/small-office-security"],
+  ["Security implementation", "/services/security-implementation"],
+].map(([name, url]) => ({ name, url }));
 
 export default function ServicesPage() {
-  const breadcrumbSchema = breadcrumbJsonLd([
-    { name: "Home", url: "/" },
-    { name: "Services", url: "/services" },
-  ]);
   return (
-    <div className="min-h-screen bg-slate-50">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      {/* Hero */}
-      <section className="relative bg-gradient-to-br from-[#0b0a12] via-[#6633cc] to-[#0b0a12] overflow-hidden">
-        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")" }} />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
-          <div className="text-center max-w-4xl mx-auto">
-            <Badge className="bg-purple-500/20 text-purple-200 border-purple-400/40 mb-6">Full Service Portfolio</Badge>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-              Complete Managed Security — Purple X & Managed X
-            </h1>
-            <p className="text-xl text-slate-300 mb-8 leading-relaxed max-w-3xl mx-auto">
-              PurpleGuard's two service lines cover every layer of your security program — from advanced cybersecurity and exposure management to fully managed infrastructure services.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-              <a href={CALENDLY_LINK} target="_blank" rel="noopener noreferrer">
-                <Button size="lg" className="bg-[#6633cc] hover:bg-[#6633cc]/90 text-white">
-                  <Calendar className="h-5 w-5 mr-2" />
-                  Book Discovery Call
-                </Button>
-              </a>
-              <Link href="/pricing">
-                <Button size="lg" variant="outline" className="border-white bg-white/20 text-white hover:bg-white/30">
-                  View Pricing <ChevronRight className="h-5 w-5 ml-2" />
-                </Button>
-              </Link>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
-              {["7 Purple X cybersecurity services", "8 Managed X infrastructure services", "Subscription-based, no lock-ins", "24/7 monitoring & compliance-ready"].map((item) => (
-                <div key={item} className="flex items-start gap-2 bg-white/5 rounded-lg p-4">
-                  <CheckCircle className="h-5 w-5 text-purple-300 flex-shrink-0 mt-0.5" />
-                  <span className="text-white text-sm">{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+    <main>
+      <PageJsonLd crumbs={crumbs} data={[collectionPageJsonLd({ name: "Cybersecurity services", description: DESCRIPTION, url: PATH, items: itemList })]} />
+      <PageHero crumbs={crumbs} eyebrow="Services" title="Cybersecurity services we run, test and watch"
+        secondary={{ href: CALENDLY_LINK, label: "Book a discovery call" }}>
+        <p>
+          Our cybersecurity services come in two kinds. Managed services recur: detection, external monitoring and the
+          operation of your security controls. Tests and projects are one-off: a penetration test or a platform
+          deployment with a defined end.
+        </p>
+        <p>
+          <GuideText href="/services/how-to-choose-an-mssp">New to the model? Read <PageLink href="/services/what-is-an-mssp">what an MSSP does</PageLink> or{" "}
+          <PageLink href="/services/how-to-choose-an-mssp">how to choose an MSSP</PageLink>.{" "}</GuideText>Budgeting? See{" "}
+          <PageLink href="/pricing">how pricing works</PageLink>.
+        </p>
+      </PageHero>
 
-      {/* Purple X */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-4 mb-10">
-            <div className="w-14 h-14 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 flex items-center justify-center">
-              <Shield className="h-7 w-7 text-white" />
-            </div>
-            <div>
-              <h2 className="text-3xl font-bold text-slate-900">Purple X</h2>
-              <p className="text-[#6633cc] font-medium">Cybersecurity & Exposure Management</p>
-            </div>
-          </div>
-          <p className="text-lg text-slate-600 mb-10 max-w-3xl">
-            Always-on security services covering vulnerability management, threat detection, incident response, and external risk monitoring.
-          </p>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
-            {purpleXItems.map((item) => (
-              <Link key={item.name} href={item.href}>
-                <Card className="h-full hover:shadow-lg hover:border-[#6633cc]/30 transition-all cursor-pointer group">
-                  <CardContent className="p-6">
-                    <div className={`w-12 h-12 rounded-xl bg-gradient-to-r ${item.color} flex items-center justify-center mb-4`}>
-                      <item.icon className="h-6 w-6 text-white" />
-                    </div>
-                    <h3 className="font-bold text-slate-900 mb-1 group-hover:text-[#6633cc] transition-colors">{item.name}</h3>
-                    <p className="text-slate-600 text-sm">{item.tagline}</p>
-                    <div className="mt-3 flex items-center text-[#6633cc] text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
-                      Learn more <ChevronRight className="h-4 w-4 ml-1" />
-                    </div>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
-          <Link href="/services/purple-x">
-            <Button variant="outline" className="border-[#6633cc] text-[#6633cc] hover:bg-[#6633cc] hover:text-white">
-              Explore All Purple X Services <ChevronRight className="h-4 w-4 ml-2" />
-            </Button>
-          </Link>
-        </div>
-      </section>
+      <Section title="Which service do you need?" wide>
+        <p className="max-w-3xl">
+          Start from your situation. These cyber security services can be bought separately, so pick the line that
+          sounds like you.
+        </p>
+        <CompareTable
+          caption="Which service fits which situation"
+          head={["Your situation", "Service", "What you receive"]}
+          rows={[
+            ["Nobody reads our alerts at night", <PageLink key="a" href="/services/managed-soc">Managed SOC, Sentinel package</PageLink>, "Analysts on duty 24/7 who act on authority you gave in advance"],
+            ["We need evidence for an auditor or regulator", <PageLink key="b" href="/services/managed-soc">Managed SOC, Comply package</PageLink>, "A monthly report mapped to FRA and ISO 27001"],
+            ["We have tools but not the people", <PageLink key="c" href="/services/managed-soc/mdr">Managed detection and response</PageLink>, "Experts working behind the tools you already run"],
+            ["Laptops and servers are our main worry", <PageLink key="d" href="/services/managed-soc/managed-edr">Managed EDR</PageLink>, "Endpoint protection run and triaged for you"],
+            ["Someone is faking our brand, or passwords have leaked", <PageLink key="e" href="/services/digital-risk-protection">Digital risk protection</PageLink>, "Alerts from outside your network, with next steps"],
+            ["A customer or regulator asks for a test", <PageLink key="f" href="/services/penetration-testing">Penetration testing</PageLink>, "A report of findings and how to fix them"],
+            ["Small office, no security staff", <PageLink key="g" href="/services/managed-infrastructure/small-office-security">Protect Micro</PageLink>, "A managed firewall and protection for five devices"],
+            ["We bought a platform and need it deployed", <PageLink key="h" href="/services/security-implementation">Implementation project</PageLink>, "Design, deployment, tuning and handover"],
+            ["We do not know", <PageLink key="i" href="/free-exposure-report">Free exposure report</PageLink>, "What attackers can see about you from the internet"],
+          ]}
+        />
+      </Section>
 
-      {/* Managed X */}
-      <section className="py-20 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-4 mb-10">
-            <div className="w-14 h-14 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 flex items-center justify-center">
-              <Server className="h-7 w-7 text-white" />
-            </div>
-            <div>
-              <h2 className="text-3xl font-bold text-slate-900">Managed X</h2>
-              <p className="text-blue-600 font-medium">Managed Security Infrastructure</p>
-            </div>
-          </div>
-          <p className="text-lg text-slate-600 mb-10 max-w-3xl">
-            Fully managed security services that reduce operational burden while strengthening protection, visibility, and compliance.
-          </p>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
-            {managedXItems.map((item) => (
-              <Link key={item.name} href={item.href}>
-                <Card className="h-full hover:shadow-lg hover:border-blue-300 transition-all cursor-pointer group">
-                  <CardContent className="p-6">
-                    <div className={`w-12 h-12 rounded-xl bg-gradient-to-r ${item.color} flex items-center justify-center mb-4`}>
-                      <item.icon className="h-6 w-6 text-white" />
-                    </div>
-                    <h3 className="font-bold text-slate-900 mb-1 group-hover:text-blue-600 transition-colors">{item.name}</h3>
-                    <p className="text-slate-600 text-sm">{item.tagline}</p>
-                    <div className="mt-3 flex items-center text-blue-600 text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity">
-                      Learn more <ChevronRight className="h-4 w-4 ml-1" />
-                    </div>
-                  </CardContent>
-                </Card>
-              </Link>
-            ))}
-          </div>
-          <Link href="/services/managed-x">
-            <Button variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white">
-              Explore All Managed X Services <ChevronRight className="h-4 w-4 ml-2" />
-            </Button>
-          </Link>
-        </div>
-      </section>
+      <Section title="Detect and respond" tone="tint" wide>
+        <ServiceCards cards={[
+          { mark: "soc", title: "Managed SOC (PurpleSOC)", text: "Three packages, Comply, Detect and Sentinel, that differ in analyst hours and response rights.", href: "/services/managed-soc", linkText: "Managed SOC packages" },
+          { mark: "edr", title: "Managed EDR (PurpleSOC Endpoint)", text: "Built on CrowdStrike Falcon, with a global 24/7 managed detection team behind our analysts.", href: "/services/managed-soc/managed-edr", linkText: "Managed EDR" },
+          { title: "Managed detection and response (MDR)", text: "Experts behind your existing tools. You decide whether we contain at once or ask first.", href: "/services/managed-soc/mdr", linkText: "Managed detection and response" },
+          { title: "SIEM as a service", text: "Log collection and correlation on an Open XDR platform that we run.", href: "/services/managed-soc/siem-as-a-service", linkText: "SIEM as a service" },
+        ]} />
+      </Section>
 
-      {/* CTA */}
-      <section className="py-20 bg-gradient-to-br from-[#0b0a12] to-[#6633cc]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">Not sure where to start?</h2>
-          <p className="text-xl text-slate-300 mb-8 max-w-2xl mx-auto">
-            Our security experts will help you build the right combination of services for your risk profile and budget.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href={CALENDLY_LINK} target="_blank" rel="noopener noreferrer">
-              <Button size="lg" className="bg-[#6633cc] hover:bg-[#6633cc]/90 text-white">
-                <Calendar className="h-5 w-5 mr-2" /> Book Free Consultation
-              </Button>
-            </a>
-            <Link href="/pricing">
-              <Button size="lg" variant="outline" className="border-white bg-white/20 text-white hover:bg-white/30">
-                View Pricing <ChevronRight className="h-5 w-5 ml-2" />
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
-    </div>
+      <Section title="Watch what is outside your network" wide>
+        <ServiceCards cards={[
+          { mark: "sentry", title: "Digital risk protection (PurpleSentry)", text: "Three plans, Watch, Brand and Protect. No agents and no installation.", href: "/services/digital-risk-protection", linkText: "Digital risk protection" },
+          { title: "Dark web monitoring", text: "Leaked credentials and mentions on dark web, Telegram and leak sites.", href: "/services/digital-risk-protection/dark-web-monitoring", linkText: "Dark web monitoring" },
+          { title: "Brand protection", text: "Look-alike domains, phishing sites, social impersonation, fake apps and takedowns.", href: "/services/digital-risk-protection/brand-protection", linkText: "Brand protection" },
+          { title: "Attack surface management", text: "Your internet-facing assets watched, with an assessment twice a year.", href: "/services/digital-risk-protection/attack-surface-management", linkText: "Attack surface management" },
+        ]} />
+      </Section>
+
+      <Section title="Test your defences" tone="tint" wide>
+        <ServiceCards cards={[
+          { mark: "vapt", title: "Penetration testing (PurpleVAPT)", text: "Done by our in-house team, including configuration review and breach and attack simulation.", href: "/services/penetration-testing", linkText: "Penetration testing" },
+          { title: "Red teaming", text: "An exercise that shows whether your defences notice and stop a determined attacker.", href: "/services/penetration-testing/red-teaming", linkText: "Red teaming" },
+        ]} />
+      </Section>
+
+      <Section title="Run your security controls" wide>
+        <p className="max-w-3xl">
+          We operate these for you. See how they fit together under{" "}
+          <PageLink href="/services/managed-infrastructure">managed security infrastructure</PageLink>.
+        </p>
+        <ServiceCards cards={[
+          { mark: "firewall", title: "Managed firewall", text: "Policy changes and firmware handled for you.", href: "/services/managed-infrastructure/managed-firewall", linkText: "Managed firewall" },
+          { mark: "waf", title: "Managed WAF", text: "Web application and API protection in front of your sites.", href: "/services/managed-infrastructure/managed-waf", linkText: "Managed WAF" },
+          { mark: "email", title: "Email security", text: "Filtering, impersonation detection and removal of bad mail after delivery.", href: "/services/managed-infrastructure/email-security", linkText: "Email security" },
+          { mark: "backup", title: "Backup and disaster recovery", text: "Immutable or offsite copies, restores and recovery drills.", href: "/services/managed-infrastructure/backup-disaster-recovery", linkText: "Backup and disaster recovery" },
+          { mark: "identity", title: "Identity and access", text: "Accounts, sign-in and permissions kept under control.", href: "/services/managed-infrastructure/identity-access-management", linkText: "Identity and access management" },
+          { mark: "sase", title: "SASE and ZTNA", text: "Access to applications granted per user and device.", href: "/services/managed-infrastructure/sase-ztna", linkText: "SASE and ZTNA" },
+          { mark: "endpoint", title: "Endpoint management", text: "Devices patched and configured consistently.", href: "/services/managed-infrastructure/endpoint-management", linkText: "Endpoint management" },
+        ]} />
+      </Section>
+
+      <Section title="Small offices and one-off projects" tone="tint" wide>
+        <ServiceCards cards={[
+          { title: "Small office security (Protect Micro)", text: "A managed SonicWall firewall, hardware included, plus endpoint protection on five devices.", href: "/services/managed-infrastructure/small-office-security", linkText: "Small office security" },
+          { title: "Implementation projects", text: "Deployment of platforms such as Barracuda WAF, email protection and backup, with an optional managed service afterwards.", href: "/services/security-implementation", linkText: "Security implementation" },
+        ]} />
+      </Section>
+
+      <Section title="How the services connect">
+        <p>Falcon alerts feed PurpleSOC, so an attack that moves from a laptop to the network shows as one incident.</p>
+        <p>For PurpleSOC customers, findings from exposure reports and tests become detection rules.</p>
+      </Section>
+
+      <FaqSection items={[
+        {
+          question: "What is the difference between SOC and SIEM services?",
+          answer: <p>A <PageLink href="/services/managed-soc/what-is-a-soc">SOC</PageLink> is the team and process that investigates and responds. A SIEM is the platform that collects and correlates logs, which we also offer as <PageLink href="/services/managed-soc/siem-as-a-service">SIEM as a service</PageLink>.</p>,
+        },
+        {
+          question: "Can we start with one service and add others?",
+          answer: <p>Yes. Services are sold separately, and they connect to PurpleSOC when you add it.</p>,
+        },
+        {
+          question: "Do you work in Arabic?",
+          answer: <p>Yes. On managed EDR, for example, findings are checked with your team in Arabic or English.</p>,
+        },
+      ]} />
+
+      <ExposureCta title="Not sure where to start?" />
+    </main>
   );
 }

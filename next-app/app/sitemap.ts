@@ -2,50 +2,13 @@ import type { MetadataRoute } from "next";
 import { getAllPosts, blogCategories, isCategoryIndexable } from "@/lib/blog";
 import { getAllEvents } from "@/lib/events";
 import { EVENT_RECORDS } from "@/lib/events/archive";
+import { ROUTES, isPublic } from "@/lib/site-routes";
 
 const BASE = "https://www.purpleguard.io";
 
-// Date (YYYY-MM-DD) each page's content last changed: its text, links or
-// structured data. Update it in the same commit as the content change. Do not
-// touch it for site-wide or cosmetic edits (colours, headers, footer): Google
-// stops trusting lastmod when it moves without a real change. The build cannot
-// read these from git, because Vercel clones only the latest commits.
-const PAGES: Record<string, string> = {
-  "": "2026-12-24",
-  "/services": "2026-03-29",
-  "/services/purple-x": "2026-03-29",
-  "/services/managed-x": "2026-03-29",
-  "/solutions": "2026-03-29",
-
-  "/services/purple-x/purplevapt": "2026-04-10",
-  "/services/purple-x/purplesoc": "2026-07-09",
-  "/services/purple-x/purplesentinel": "2026-03-29",
-  "/services/purple-x/purplesentry": "2026-03-29",
-  "/services/purple-x/purplestrike": "2026-03-29",
-  "/services/purple-x/purpleconfig": "2026-03-29",
-  "/services/purple-x/purplereveal": "2026-03-29",
-
-  "/services/managed-x/managed-endpoint": "2026-03-29",
-  "/services/managed-x/managed-edr": "2026-03-29",
-  "/services/managed-x/managed-firewall": "2026-03-29",
-  "/services/managed-x/managed-waf": "2026-03-29",
-  "/services/managed-x/managed-email-security": "2026-03-29",
-  "/services/managed-x/managed-backup-bcdr": "2026-03-29",
-  "/services/managed-x/managed-identity": "2026-03-29",
-  "/services/managed-x/managed-sase-ztna": "2026-03-29",
-
-  "/solutions/compliance-audit-readiness": "2026-03-29",
-  "/solutions/ransomware-defense": "2026-03-29",
-  "/solutions/cloud-saas-security": "2026-03-29",
-  "/solutions/external-attack-surface-management": "2026-03-29",
-  "/solutions/zero-trust-secure-remote-access": "2026-03-29",
-
-  "/pricing": "2026-03-29",
-  "/about": "2026-12-24",
-  "/privacy": "2026-12-24",
-  "/terms": "2026-12-24",
-  "/reports/egypt-threat-report-2026": "2026-12-24",
-};
+// Page dates live in src/lib/site-routes.ts: the day each page's text, links or
+// structured data last changed. Do not touch them for site-wide or cosmetic
+// edits: Google stops trusting lastmod when it moves without a real change.
 
 // The hub and the pages built from src/lib/events/archive.ts.
 const EVENTS_UPDATED = "2026-12-24";
@@ -64,7 +27,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const events = await getAllEvents();
 
   return [
-    ...Object.entries(PAGES).map(([path, date]) => entry(path, date)),
+    ...Object.entries(ROUTES)
+      .filter(([path]) => isPublic(path))
+      .map(([path, route]) => entry(path, route.updated)),
 
     // The blog index has its own text, so it can be newer than the newest post.
     entry("/blog", ["2026-12-24", newest(posts) ?? ""].sort().at(-1)),
