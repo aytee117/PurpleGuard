@@ -243,6 +243,11 @@ export default function PrivacyContent() {
                 The events, reports and recordings you ask for, the report language you
                 choose, and whether you agreed to hear from us.
               </p>
+              <p>
+                When you register for an event, we also keep how you reached our site: the
+                link, post or email you came from, or the website that sent you. We use this
+                to see which invitations work.
+              </p>
               <hr className="divider" />
 
               <h3>Technical &amp; Usage</h3>
