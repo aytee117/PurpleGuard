@@ -320,7 +320,11 @@ export default function PrivacyContent() {
               <h3>Automatically When You Visit</h3>
               <p>
                 We use Google Analytics to collect aggregated, pseudonymous usage data
-                about how visitors interact with the website. Vercel and Cloudflare
+                about how visitors interact with the website. We also use Ahrefs Web Analytics,
+                which counts visits, link clicks and form submissions without cookies. It receives
+                the page address, the site you came from, your browser, language and screen size, and
+                uses your IP address to work out your country and city. Ahrefs says it does not store
+                the IP address, and it does not receive what you type into forms. Vercel and Cloudflare
                 process technical data, such as your IP address and browser, to deliver
                 and protect the site, and Cloudflare gives us page statistics. Some pages
                 also load small icons or video images from Google and YouTube,
@@ -413,6 +417,12 @@ export default function PrivacyContent() {
                   </a>
                 </li>
                 <li>
+                  <strong className="text-white">Ahrefs</strong> gives us page statistics without cookies. Data: technical data such as IP address (not stored, according to Ahrefs), browser, pages visited and links clicked.{" "}
+                  <a href="https://ahrefs.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">
+                    Privacy policy<span className="sr-only"> of Ahrefs</span>
+                  </a>
+                </li>
+                <li>
                   <strong className="text-white">Calendly</strong> schedules calls when you book a meeting. Data: name, email and meeting details.{" "}
                   <a href="https://calendly.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer">
                     Privacy policy<span className="sr-only"> of Calendly</span>
@@ -456,7 +466,8 @@ export default function PrivacyContent() {
               <p>
                 Google Analytics cookies that help us understand site usage in aggregate.
                 They are stored only if you accept analytics cookies. We do not allow
-                Google to use this data for advertising.
+                Google to use this data for advertising. Ahrefs Web Analytics sets no cookies, so it
+                runs whatever you choose here.
               </p>
 
               <h3>Other Websites</h3>
@@ -495,7 +506,7 @@ export default function PrivacyContent() {
                 Data may be accessed by our teams across the UAE, Egypt, and Saudi
                 Arabia. The third-party services listed in{" "}
                 <a href="#third-party">section 6</a> (Vercel, Cloudflare, Supabase, Resend,
-                Microsoft, Google, Calendly and Meta) may process data in the United States
+                Microsoft, Google, Ahrefs, Calendly and Meta) may process data in the United States
                 or other jurisdictions. Where
                 cross-border transfers occur, we apply appropriate safeguards consistent
                 with applicable data protection laws.
