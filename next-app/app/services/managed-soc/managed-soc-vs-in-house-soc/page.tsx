@@ -90,11 +90,13 @@ export default function ManagedVsInHouseSocPage() {
       </Section>
 
       <Section title="When is an in-house SOC the better choice?" tone="tint">
-        <p>Build your own if:</p>
+        <p>Build your own if most of these are true:</p>
         <BulletList
           items={[
             "your organisation is large enough to keep each shift fully staffed",
+            "you already have a security team with monitoring experience",
             "regulations bind you to keep the operations internal",
+            "your systems are unusual enough that outside analysts would struggle to read them",
           ]}
         />
       </Section>
