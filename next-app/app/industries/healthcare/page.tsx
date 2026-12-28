@@ -7,7 +7,7 @@ import { Sources } from "../_components/Sources";
 const PATH = "/industries/healthcare";
 const H1 = "Healthcare cybersecurity";
 const DESCRIPTION =
-  "Patient data, medical devices and portals, the health data rules in the UAE and Egypt, and first steps for clinics and hospitals.";
+  "Patient data, devices and portals, health data rules in the UAE and Egypt, the GAHAR information security standards, and where to start.";
 
 export const metadata = pageMetadata({
   path: PATH,
@@ -112,6 +112,11 @@ export default function HealthcarePage() {
               "Data on mental, physical or genetic health is sensitive personal data. Handling it needs a licence from the Personal Data Protection Center and, unless the law allows otherwise, written explicit consent (articles 1 and 12). A breach is reported to the Center within 72 hours (article 7).",
             ],
             [
+              "Egypt, hospitals seeking accreditation",
+              <a key="g" href="#gahar" className="font-medium text-[#6633cc] underline underline-offset-4 hover:text-[#5528ad]">GAHAR hospital accreditation standards, 2025 edition</a>,
+              "Confidentiality and security of patient information, record retention, system downtime and data backup.",
+            ],
+            [
               "Saudi Arabia, government hospitals and private hospitals that are critical national infrastructure",
               <PageLink key="e" href="/solutions/compliance-audit-readiness/nca-ecc">NCA Essential Cybersecurity Controls</PageLink>,
               "The controls cover government agencies and private operators of critical national infrastructure.",
@@ -133,7 +138,76 @@ export default function HealthcarePage() {
         />
       </Section>
 
-      <Section title="Ransomware in a hospital: decide before it happens">
+      <Section id="gahar" title="GAHAR information security standards for hospitals in Egypt" wide>
+        <p className="max-w-3xl">
+          GAHAR is Egypt’s General Authority for Healthcare Accreditation and Regulation. Its 2025 hospital
+          handbook has a chapter on information management and technology (IMT), and it applies to paper
+          records as well as electronic ones. These are the standards in it that touch security.
+        </p>
+        <CompareTable
+          caption="GAHAR hospital standards that touch information security"
+          head={["Standard", "What the hospital needs", "Where we can support"]}
+          rows={[
+            [
+              "IMT.05 Confidentiality and security",
+              "A policy on who can access which data, confidentiality agreements, privacy and cybersecurity procedures, protection for patient information sent by email or mobile, staff training and steps to follow after a breach.",
+              <><PageLink href="/services/managed-infrastructure/email-security">Email security</PageLink> and <PageLink href="/services/managed-soc">managed SOC</PageLink></>,
+            ],
+            [
+              "IMT.06 Integrity of data",
+              "Medical records protected from loss, destruction, tampering and unauthorised access, including in server rooms.",
+              <><PageLink href="/services/managed-soc/managed-edr">Managed EDR</PageLink> on servers and staff computers. Rooms and paper files stay with you.</>,
+            ],
+            [
+              "IMT.07 Retention",
+              "Retention times for each type of document, with rules for storage, access, encryption and destruction.",
+              "This one is yours: it depends on your records policy.",
+            ],
+            [
+              "IMT.10 Evaluating health IT",
+              "Systems assessed and tested before they are introduced, then evaluated in use, with defects corrected.",
+              <><PageLink href="/services/penetration-testing">Penetration testing</PageLink>, for the security part of that assessment</>,
+            ],
+            [
+              "IMT.11 Downtime",
+              "A programme for planned and unplanned downtime, with paper forms, a recovery process and trained staff, tested at least once a year.",
+              <PageLink key="d" href="/services/managed-infrastructure/backup-disaster-recovery">Backup and disaster recovery</PageLink>,
+            ],
+            [
+              "IMT.12 Data backup",
+              "Scheduled backups, restores that are tested, backup data secured at every stage and logs reviewed often.",
+              <PageLink key="b" href="/services/managed-infrastructure/backup-disaster-recovery">Backup and disaster recovery</PageLink>,
+            ],
+          ]}
+        />
+        <p className="max-w-3xl">
+          If you offer remote consultations, standard ACT.16 also asks your telemedicine programme to cover
+          the privacy and cybersecurity of patient information.
+        </p>
+        <h3 className="pt-3 text-xl font-semibold text-slate-900">What surveyors look at</h3>
+        <p className="max-w-3xl">
+          The handbook describes what a surveyor may check, and much of it is not technical: the approved
+          policy, the list of people allowed to open medical records, a signed confidentiality agreement in
+          each staff file, and the results of the yearly downtime test. Surveyors may also interview staff
+          and watch how passwords are used. Put the documents in order alongside the technology.
+        </p>
+        <p className="max-w-3xl">
+          Plan the breach procedure in IMT.05 together with Egypt’s data protection law, which the handbook
+          lists among its legal references: its 72-hour deadline is in the table above.
+        </p>
+        <p className="max-w-3xl">
+          The third column is PurpleGuard’s own reading, and GAHAR has not reviewed it. Our services can
+          support your preparation; they do not grant accreditation.
+        </p>
+        <Sources
+          checked="2026-12-28"
+          items={[
+            { label: "GAHAR Handbook for Hospital Accreditation Standards, 2025 edition (English), chapter 14 and standard ACT.16", href: "https://admin.gahar.gov.eg/uploads/media/gahar-handbook-for-hospital-accreditation-standards-2025--v3.pdf" },
+          ]}
+        />
+      </Section>
+
+      <Section title="Ransomware in a hospital: decide before it happens" tone="tint">
         <p>
           Agree these points while the wards are calm. Clinical decisions stay with the hospital
           throughout.
@@ -157,7 +231,7 @@ export default function HealthcarePage() {
         </p>
       </Section>
 
-      <Section title="Where to start, by size" tone="tint" wide>
+      <Section title="Where to start, by size" wide>
         <CompareTable
           caption="Starting point by size of provider"
           head={["You are", "Start with", "Why"]}
@@ -196,6 +270,16 @@ export default function HealthcarePage() {
 
       <FaqSection
         items={[
+          {
+            question: "Does GAHAR require a penetration test?",
+            answer: (
+              <p>
+                The 2025 hospital handbook does not name one. It asks for cybersecurity procedures (IMT.05)
+                and for health IT systems to be assessed and tested before they are introduced (IMT.10). A
+                penetration test is one way to gather evidence for the security side.
+              </p>
+            ),
+          },
           {
             question: "Can you help with ADHICS?",
             answer: (
