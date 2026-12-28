@@ -75,6 +75,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${plexSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Ahrefs Web Analytics: no cookies. Live site only, so previews are not counted. The key is public. */}
+        {process.env.VERCEL_ENV === "production" && (
+          <script src="https://analytics.ahrefs.com/analytics.js" data-key="E2vvwbwo1+IGcxfNKdMK/w" async />
+        )}
+      </head>
       <body>
         <Analytics />
         <VisitSource />
