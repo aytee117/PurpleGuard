@@ -168,15 +168,23 @@ export function StepList({ steps }: { steps: { title: string; text: ReactNode }[
   );
 }
 
-/** Numbered stages: left to right on wide screens, top to bottom on phones. */
-export function Timeline({ steps }: { steps: { title: string; text: ReactNode }[] }) {
+/** Numbered stages: left to right on wide screens, top to bottom on phones. `loop` marks a stage that feeds back to the start. */
+export function Timeline({ steps }: { steps: { title: string; text: ReactNode; loop?: boolean }[] }) {
   return (
     <ol className="grid md:auto-cols-fr md:grid-flow-col md:gap-6">
       {steps.map((step, i) => (
         <li key={step.title} className="relative flex items-center gap-5 pb-8 last:pb-0 md:flex-col md:items-center md:pb-0 md:text-center">
           {i > 0 && <span aria-hidden="true" className="absolute left-[23px] top-0 h-1/2 w-0.5 bg-[#ccb8f0] md:left-[calc(-50%-12px)] md:top-[23px] md:h-0.5 md:w-[calc(100%+24px)]" />}
           {i < steps.length - 1 && <span aria-hidden="true" className="absolute bottom-0 left-[23px] h-1/2 w-0.5 bg-[#ccb8f0] md:hidden" />}
-          <span aria-hidden="true" className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#6633cc] text-lg font-bold text-white">{i + 1}</span>
+          <span aria-hidden="true" className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#6633cc] text-lg font-bold text-white">
+            {i + 1}
+            {step.loop && (
+              <svg viewBox="0 0 72 72" fill="none" stroke="#6633cc" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="absolute -inset-3 h-[72px] w-[72px]">
+                <path d="M52 8.3A32 32 0 1 1 20 8.3" />
+                <path d="M11 8.5l9.5-.6L17.5 17" />
+              </svg>
+            )}
+          </span>
           <div>
             <h3 className="text-xl font-semibold text-slate-900">{step.title}</h3>
             <div className="mt-1 text-base">{step.text}</div>
