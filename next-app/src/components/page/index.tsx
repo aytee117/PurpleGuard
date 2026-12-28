@@ -168,6 +168,25 @@ export function StepList({ steps }: { steps: { title: string; text: ReactNode }[
   );
 }
 
+/** Numbered stages: left to right on wide screens, top to bottom on phones. */
+export function Timeline({ steps }: { steps: { title: string; text: ReactNode }[] }) {
+  return (
+    <ol className="grid md:auto-cols-fr md:grid-flow-col md:gap-6">
+      {steps.map((step, i) => (
+        <li key={step.title} className="relative flex items-center gap-5 pb-8 last:pb-0 md:flex-col md:items-center md:pb-0 md:text-center">
+          {i > 0 && <span aria-hidden="true" className="absolute left-[23px] top-0 h-1/2 w-0.5 bg-[#ccb8f0] md:left-[calc(-50%-12px)] md:top-[23px] md:h-0.5 md:w-[calc(100%+24px)]" />}
+          {i < steps.length - 1 && <span aria-hidden="true" className="absolute bottom-0 left-[23px] h-1/2 w-0.5 bg-[#ccb8f0] md:hidden" />}
+          <span aria-hidden="true" className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#6633cc] text-lg font-bold text-white">{i + 1}</span>
+          <div>
+            <h3 className="text-xl font-semibold text-slate-900">{step.title}</h3>
+            <div className="mt-1 text-base">{step.text}</div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function CardGrid({ cards }: { cards: { title: string; text: ReactNode; href?: string }[] }) {
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
